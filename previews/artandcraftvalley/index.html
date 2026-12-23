@@ -50,12 +50,19 @@ h2{font-size:clamp(28px,3.4vw,40px)}
 .item .row button{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:10px 14px;font-weight:600}
 .item .row button:hover{background:var(--blue)}
 .small{font-size:15px}
+.ask{background:var(--sky);display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:30px;margin-top:48px;align-items:center}
+.ask h3{font-size:22px}.ask p{margin:8px 0 0}.ask label{font-weight:600;display:block;margin-bottom:6px}.askrow{display:flex;gap:10px}.askrow input{flex:1;min-width:0;font:inherit;padding:12px;border:2px solid var(--ink);border-radius:4px;color:inherit;background:#fff}
+.classes{background:var(--pink)}.classes .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink)}.slot:first-child{border-top:2px solid var(--ink)}
+.slot strong{display:block;font:700 19px/1.3 Hepta,serif}.slot button{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:12px 16px;font-weight:600;white-space:nowrap}
+.hrs{border-collapse:collapse;width:100%}.hrs th{text-align:left;font-weight:600;vertical-align:top;padding:4px 14px 4px 0}.hrs td{padding:4px 8px}.chg{background:var(--sun)}.chg th{padding-left:8px}
 .visit{background:var(--mint)}
 .visit .wrap{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px}
 .visit h3{font-size:19px;margin-bottom:8px}
 .visit p{margin:0}
 .visit a{color:inherit}
 .owner{border-top:10px solid var(--sun);padding:52px 0 64px}
+.owner ul{max-width:66ch;padding-left:22px}
 .owner ol{max-width:66ch;padding-left:22px}
 .owner li{margin:9px 0;padding-left:6px}
 .owner p{max-width:66ch}
@@ -80,8 +87,10 @@ dialog::backdrop{background:rgba(26,32,80,.55)}
 .zpic.big{cursor:zoom-out}.big .zin{width:220%;height:220%}
 .zbar{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}.zbar p{margin:2px 0 0;font-size:15px}.zbar h2{font-size:21px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:28px 16px}.visit .wrap{grid-template-columns:1fr;gap:26px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:28px 16px}.visit .wrap,.classes .wrap,.ask{grid-template-columns:1fr;gap:26px}}
+.ask>div{min-width:0}
 @media(max-width:700px){
+.ask{padding:24px 20px}.askrow{flex-direction:column}
 .wrap{padding:0 18px}.bar{gap:12px;padding-top:14px;padding-bottom:14px}.bar nav{display:none}.name{font-size:19px}
 .hero .wrap{grid-template-columns:1fr;gap:12px;padding-top:18px;padding-bottom:44px}.hero .ball{order:-1}.hero .ball svg{max-width:240px}.hero p{font-size:17px;margin:14px 0 20px}
 main section{padding:46px 0}.item .row{flex-wrap:wrap;gap:8px}.item .row button{width:100%}.item h3{font-size:17px}.item p{font-size:15px}}
@@ -90,7 +99,7 @@ main section{padding:46px 0}.item .row{flex-wrap:wrap;gap:8px}.item .row button{
 </head>
 <body>
 <div class="notice"><div class="wrap">Preview made by Corner Pixel for Art &amp; Craft Valley. This is not their official website, and nothing can be bought here.</div></div>
-<header><div class="wrap bar"><a class="name" href="#top">Art &amp; Craft Valley</a><nav aria-label="Main"><a href="#shop">Shop</a><a href="#visit">Visit us</a></nav><button class="bagbtn" id="open">Basket (<span id="count">0</span>)</button></div></header>
+<header><div class="wrap bar"><a class="name" href="#top">Art &amp; Craft Valley</a><nav aria-label="Main"><a href="#shop">Shop</a><a href="#classes">Classes</a><a href="#visit">Visit us</a></nav><button class="bagbtn" id="open">Basket (<span id="count">0</span>)</button></div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
 <div><h1>Wool, paint and buttons, posted from Coulsdon</h1>
@@ -101,13 +110,17 @@ main section{padding:46px 0}.item .row{flex-wrap:wrap;gap:8px}.item .row button{
 <section id="shop"><div class="wrap"><h2>In the shop</h2>
 <div class="filters" id="filters" role="group" aria-label="Filter products"></div>
 <div class="grid" id="grid"></div>
+<form class="ask" id="ask"><div><h3>Can't see what you need?</h3><p>Tell us the wool, shade or tool you're after and we'll check the shelves or try to order it in.</p></div><div><label for="want">What are you looking for?</label><div class="askrow"><input id="want" required maxlength="120" autocomplete="off"><button class="add">Ask the shop</button></div><p id="asked" role="status"></p></div></form>
 <p class="small" style="margin-top:34px">Products, prices and postage are examples. Your own stock and photos would go here.</p></div></section>
+<section class="classes" id="classes"><div class="wrap"><div><h2>Sewing and dressmaking classes</h2><p>Bring your machine and a project, a pattern or something to mend. Beginners are welcome.</p><p class="small">The £20 price is an example.</p></div><div id="slots"></div></div></section>
 <section class="visit" id="visit"><div class="wrap">
 <div><h2>Come and feel the wool</h2></div>
 <div><h3>Find us</h3><p>19 Chipstead Valley Road<br>Coulsdon, Surrey CR5 2RB<br><a href="tel:+442086603222">020 8660 3222</a></p></div>
-<div><h3>Opening hours</h3><p>Monday to Saturday, 9.30am to 4.30pm<br>Closed Sunday</p></div></div></section>
+<div><h3>This week's hours</h3><table class="hrs"><tr><th scope="row">Mon to Wed</th><td>9.30am to 4.30pm</td></tr><tr class="chg"><th scope="row">Thursday</th><td>11am to 4.30pm<br>Opening late (example)</td></tr><tr><th scope="row">Fri and Sat</th><td>9.30am to 4.30pm</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></table></div></div></section>
 </main>
-<footer class="owner"><div class="wrap"><h2>For the shop owner: how you'd get paid</h2>
+<footer class="owner"><div class="wrap"><h2>For the shop owner: what this could take off your hands</h2>
+<ul><li>Orders and payments arrive without a phone call.</li><li>Class places are booked and paid for online, at any time of day.</li><li>Stock questions come to your email, so you can answer when the shop is quiet.</li><li>When your hours change, you update them in one place on the site.</li></ul>
+<h2 style="margin-top:48px">For the shop owner: how you'd get paid</h2>
 <p>Customers would pay through Stripe, a secure card payment company. The money goes into your own account. Corner Pixel never holds it or sees card details.</p>
 <ol><li>Go to stripe.com and create an account with your business email.</li><li>Add your business details and proof of identity.</li><li>Add the bank account you want to be paid into.</li><li>Invite Corner Pixel to the account as a developer, so the shop can be connected. Never share your password.</li><li>We place a test order together before the shop opens.</li></ol>
 <p>Questions? Email <a href="mailto:cornerpixel.sites@gmail.com">cornerpixel.sites@gmail.com</a>.</p></div></footer>
@@ -139,7 +152,8 @@ btn:()=>v(`<rect x="34" y="14" width="132" height="172" rx="4" fill="#fff"/><pat
 fab:()=>v([['#2336a3',122],['#d2386c',86],['#ffc72e',50]].map(([c,y],i)=>`<rect x="${18+i*5}" y="${y}" width="${164-i*10}" height="40" rx="14" fill="${c}"/><path d="M${34+i*5} ${y+27}h${132-i*10}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>${Array.from({length:7},(_,k)=>`<circle cx="${40+i*5+k*19}" cy="${y+14}" r="3.6" fill="#fff"/>`).join('')}`).join('')),
 penc:()=>v(cols.slice(0,5).map((c,i)=>`<g transform="translate(${24+i*32} ${20+Math.abs(2-i)*11})"><path d="M0 34L12 0l12 34z" fill="#f4ead2"/><path d="M8 11L12 0l4 11z" fill="${c}"/><rect y="34" width="24" height="106" fill="${c}"/><rect x="8" y="34" width="8" height="106" fill="#fff" fill-opacity=".25"/></g>`).join(''))};
 const P=[['wool','Super chunky wool','200g ball, six shades',8.5,'Wool','#cfe0fa'],['water','Watercolour tin','Eight pans and a brush',14,'Art','#f3a6b8'],['pens','Paint marker set','Six bright colours',16.5,'Art','#c4e6d8'],['ink','Calligraphy set','Pen, nib and black ink',12,'Art','#ffc72e'],['scis','Fabric scissors','Sharp, soft-grip handles',9.5,'Haberdashery','#f3a6b8'],['btn','Card of mixed buttons','Six four-hole buttons',3.25,'Haberdashery','#cfe0fa'],['fab','Spotty cotton bundle','Three fat quarters',11,'Fabric','#c4e6d8'],['penc','Colouring pencils','Five soft-core pencils',6.75,'Art','#cfe0fa']];
-const by=k=>P.find(p=>p[0]===k);let cat='All',bag={},ship=3.5,paid=false;
+const C=[['cw','Wednesday sewing class','10.30am to 12.30pm',20,'Class','#f3a6b8'],['cs','Saturday morning sewing class','10.30am to 12.30pm',20,'Class','#f3a6b8'],['ca','Saturday afternoon sewing class','1.30pm to 3.30pm',20,'Class','#f3a6b8']];C.forEach(c=>art[c[0]]=art.scis);
+const by=k=>[...P,...C].find(p=>p[0]===k);let cat='All',bag={},ship=3.5,paid=false;
 function hero(){$('#heroBall').innerHTML=ball(SH[shade][1]);$('#shadeName').textContent=SH[shade][0];document.querySelectorAll('#shades button').forEach((b,i)=>b.setAttribute('aria-pressed',i===shade));const w=$('[data-pic=wool]');if(w)w.innerHTML=art.wool()}
 SH.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.style.background=s[1];b.setAttribute('aria-label',s[0]);b.onclick=()=>{shade=i;hero()};$('#shades').append(b)});
 ['All',...new Set(P.map(p=>p[4]))].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===cat);b.onclick=()=>{cat=c;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid()};$('#filters').append(b)});
@@ -147,14 +161,16 @@ function grid(){$('#grid').innerHTML=P.filter(p=>cat==='All'||p[4]===cat).map(p=
 function add(k){const id=k==='wool'?k+':'+shade:k;bag[id]=(bag[id]||0)+1;paid=false;draw();$('#say').textContent=by(k)[1]+' added to basket';if(!$('#bag').open)$('#bag').showModal()}
 function draw(){const ids=Object.keys(bag),n=ids.reduce((t,i)=>t+bag[i],0);$('#count').textContent=n;
 if(!n){$('#lines').innerHTML='<p>Your basket is empty. Add something from the shop to see how checkout works.</p>';$('#sum').innerHTML='';return}
-let sub=0;$('#lines').innerHTML=ids.map(i=>{const[k,s]=i.split(':'),p=by(k);sub+=p[3]*bag[i];return `<div class="line"><div class="th" style="background:${p[5]}">${k==='wool'?ball(SH[s][1]):art[k]()}</div><div><strong>${p[1]}</strong>${s!==undefined?', '+SH[s][0].toLowerCase():''}<div class="qty"><button data-q="${i}" data-d="-1" aria-label="Remove one">−</button>${bag[i]}<button data-q="${i}" data-d="1" aria-label="Add one">+</button></div></div><strong>${gbp(p[3]*bag[i])}</strong></div>`}).join('');
-$('#sum').innerHTML=`<fieldset class="ship"><legend>Delivery</legend><label><input type="radio" name="s" value="3.5" ${ship?'checked':''}>Post it to me, £3.50</label><label><input type="radio" name="s" value="0" ${ship?'':'checked'}>Collect from the shop, free</label></fieldset><div class="tot"><span>Total</span><span>${gbp(sub+ship)}</span></div><button class="add pay" id="pay">Go to payment</button>${paid?'<p class="done" role="status"><strong>This is where Stripe would open.</strong> Customers would pay by card on its secure page. No payment has been taken, because this is a preview.</p>':''}`}
+let sub=0;const goods=ids.some(i=>by(i.split(':')[0])[4]!=='Class'),post=goods?ship:0;$('#lines').innerHTML=ids.map(i=>{const[k,s]=i.split(':'),p=by(k);sub+=p[3]*bag[i];return `<div class="line"><div class="th" style="background:${p[5]}">${k==='wool'?ball(SH[s][1]):art[k]()}</div><div><strong>${p[1]}</strong>${s!==undefined?', '+SH[s][0].toLowerCase():''}<div class="qty"><button data-q="${i}" data-d="-1" aria-label="Remove one">−</button>${bag[i]}<button data-q="${i}" data-d="1" aria-label="Add one">+</button></div></div><strong>${gbp(p[3]*bag[i])}</strong></div>`}).join('');
+$('#sum').innerHTML=`${goods?`<fieldset class="ship"><legend>Delivery</legend><label><input type="radio" name="s" value="3.5" ${ship?'checked':''}>Post it to me, £3.50</label><label><input type="radio" name="s" value="0" ${ship?'':'checked'}>Collect from the shop, free</label></fieldset>`:'<p>Choosing a class date would come next.</p>'}<div class="tot"><span>Total</span><span>${gbp(sub+post)}</span></div><button class="add pay" id="pay">Go to payment</button>${paid?'<p class="done" role="status"><strong>This is where Stripe would open.</strong> Customers would pay by card on its secure page. No payment has been taken, because this is a preview.</p>':''}`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');if(a)add(a.dataset.add);if(q){const i=q.dataset.q;bag[i]+=+q.dataset.d;if(bag[i]<1)delete bag[i];paid=false;draw()}if(e.target.id==='pay'){paid=true;draw();$('.done').scrollIntoView({block:'nearest'})}if(e.target.id==='bag')$('#bag').close()});
 const zp=$('#zpic');function zt(e){const b=zp.getBoundingClientRect(),x=e.clientX?(e.clientX-b.left)/b.width:.5,y=e.clientY?(e.clientY-b.top)/b.height:.5;if(zp.classList.toggle('big')){zp.scrollLeft=(zp.scrollWidth-zp.clientWidth)*x;zp.scrollTop=(zp.scrollHeight-zp.clientHeight)*y}}
 zp.onclick=zt;zp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zt(e)}};$('#zx').onclick=()=>$('#zoom').close();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(b){const p=by(b.dataset.pic);zp.classList.remove('big');zp.style.background=p[5];$('#zin').innerHTML=art[p[0]]();$('#zT').textContent=p[1];$('#zoom').showModal()}if(e.target.id==='zoom')$('#zoom').close()});
 document.addEventListener('change',e=>{if(e.target.name==='s'){ship=+e.target.value;paid=false;draw()}});
 $('#open').onclick=()=>{draw();$('#bag').showModal()};$('#close').onclick=()=>$('#bag').close();$('#heroAdd').onclick=()=>add('wool');
+$('#slots').innerHTML=C.map(c=>`<div class="slot"><div><strong>${c[1].replace(' sewing class','')}</strong>${c[2]}, £${c[3]}</div><button data-add="${c[0]}" aria-label="Book ${c[1]}">Book a place</button></div>`).join('');
+$('#ask').onsubmit=e=>{e.preventDefault();$('#asked').textContent='This is a preview, so nothing was sent. On the finished site, this would go to the shop\'s email.'};
 grid();hero();draw();
 </script>
 </body></html>
