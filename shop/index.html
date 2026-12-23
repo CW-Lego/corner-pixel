@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Wick: example online shop by Corner Pixel</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#2b211c;--brown:#4a3529;--cream:#f8f2ea;--card:#fffaf4;--line:#eadfd2;--muted:#8a7a6d;--accent:#c8693a;--accent2:#a9532a;--ok:#3f8f5f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.serif{font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+.cpbar{background:#1f1813;color:#e9dccd;font-size:13.5px;text-align:center;padding:9px 14px}
+.cpbar b{color:#fff}.cpbar a{color:#f2b48f;font-weight:600}
+
+.announce{background:var(--accent);color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:7px 12px;letter-spacing:.2px}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(248,242,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand b{font-size:22px;letter-spacing:.3px}
+.nav{display:flex;gap:24px;font-size:14.5px}
+.nav a{text-decoration:none;color:var(--brown)}
+.nav a:hover{color:var(--accent2)}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14.5px;flex:none}
+.cartbtn .count{min-width:22px;height:22px;border-radius:999px;background:var(--accent);display:grid;place-items:center;font-size:12.5px;padding:0 6px}
+.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.12)}}
+@media(max-width:760px){.nav{display:none}}
+
+.hero{padding:56px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-size:12.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent2);font-weight:700}
+.hero h1{font-size:54px;line-height:1.04;letter-spacing:-.5px;margin:12px 0 16px}
+.hero p{font-size:18px;color:var(--brown);max-width:470px;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--accent2)}
+.btn.dark{background:var(--ink)}.btn.dark:hover{background:var(--brown)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.perks{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--muted)}
+.heroart{background:linear-gradient(160deg,#efe2d2,#e6d3be);border-radius:28px;aspect-ratio:1/0.85;display:grid;place-items:center;overflow:hidden}
+.heroart svg{width:88%;height:auto}
+.flame{transform-origin:50% 100%;animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.05,.96) rotate(-2deg)}60%{transform:scale(.97,1.04) rotate(2deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+
+.cats{padding:10px 0 6px}
+.cats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{border:0;border-radius:20px;padding:22px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);transition:transform .15s}
+.cat:hover{transform:translateY(-3px)}
+.cat b{font-size:20px;display:block}.cat small{color:var(--brown)}
+.cat svg{width:64px;flex:none}
+@media(max-width:720px){.cats .wrap{grid-template-columns:1fr}}
+
+.shop{padding:40px 0 70px}
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.shophead h2{font-size:34px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:40px}
+.search input{border:0;background:none;outline:none;width:170px;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--brown);border-radius:999px;padding:8px 15px;font-size:14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.search input{width:120px}}
+.none{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.prod:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(74,53,41,.1)}
+.pimg{aspect-ratio:1/1;display:grid;place-items:center;position:relative;border:0;width:100%}
+.pimg svg{width:62%;height:auto;transition:transform .3s}
+.prod:hover .pimg svg{transform:scale(1.05)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;font-size:11.5px;font-weight:700;padding:4px 10px;color:var(--accent2)}
+.quick{position:absolute;bottom:12px;left:50%;transform:translate(-50%,8px);opacity:0;background:#fff;border-radius:999px;font-size:12.5px;font-weight:600;padding:6px 12px;transition:.2s;color:var(--ink)}
+.prod:hover .quick{opacity:1;transform:translate(-50%,0)}
+.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pbody h3{font-size:17px}
+.pbody h3 button{all:unset;cursor:pointer}
+.pbody .desc{font-size:13.5px;color:var(--muted);flex:1}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.price{font-weight:800;font-size:17px}
+.price small{font-weight:500;color:var(--muted);font-size:12.5px}
+.add{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .15s}
+.add:hover{background:var(--accent2)}
+.add.done{background:var(--ok)}
+
+.story{background:var(--brown);color:#f3e7da;padding:64px 0}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story h2{font-size:36px;color:#fff;margin:10px 0 14px}
+.story p{color:#e2d3c3;margin-bottom:12px}
+.story .eyebrow{color:#f2b48f}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.facts div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}
+.facts b{display:block;font-size:26px;color:#fff}
+.facts span{font-size:14px;color:#d8c6b4}
+@media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
+
+.info{padding:50px 0}
+.info .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.info h3{font-size:18px;margin-bottom:4px}.info p{color:var(--muted);font-size:14.5px}
+@media(max-width:720px){.info .wrap{grid-template-columns:1fr}}
+
+.news{padding:0 0 60px}
+.news .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.news h3{font-size:24px}.news p{color:var(--muted)}
+.news form{display:flex;gap:8px;flex-wrap:wrap}
+.news input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-width:240px;background:#fff}
+footer{padding:30px 0 90px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(31,24,19,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+body.open .scrim,body.pv .scrim{opacity:1;pointer-events:auto}
+
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--cream);z-index:50;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+body.open .drawer{transform:none;box-shadow:-20px 0 40px rgba(0,0,0,.12)}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:22px}
+.x{background:none;border:0;font-size:28px;line-height:1;color:var(--brown)}
+.ship{padding:14px 22px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--brown)}
+.bar{height:7px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.items{flex:1;overflow:auto;padding:4px 22px}
+.empty{text-align:center;color:var(--muted);padding:60px 10px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.thumb{width:64px;height:64px;border-radius:12px;display:grid;place-items:center}
+.thumb svg{width:70%}
+.line h4{font-size:15px}
+.line small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;margin-top:6px;background:#fff}
+.qty button{background:none;border:0;width:30px;height:30px;font-size:16px;color:var(--brown)}
+.qty span{min-width:24px;text-align:center;font-size:14px;font-weight:600}
+.lp{text-align:right;font-weight:700}
+.rm{display:block;background:none;border:0;color:var(--muted);font-size:12.5px;text-decoration:underline;margin-top:6px;margin-left:auto}
+.dfoot{padding:16px 22px 20px;border-top:1px solid var(--line);background:var(--card)}
+.wrapopt{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:10px;color:var(--brown)}
+.wrapopt input{width:18px;height:18px;accent-color:var(--accent)}
+.code{display:flex;gap:8px;margin-bottom:6px}
+.code input{flex:1;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;text-transform:uppercase}
+.code button{border:0;border-radius:10px;padding:0 14px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
+.codemsg{font-size:12.5px;min-height:18px;margin-bottom:6px}
+.codemsg.ok{color:var(--ok)}.codemsg.bad{color:#b4412b}
+.sumrow{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:5px;color:var(--brown)}
+.sumrow.disc{color:var(--ok)}
+.sumrow.total{font-size:18px;font-weight:800;color:var(--ink);margin:10px 0 14px}
+.checkout{width:100%}
+.checkout[disabled]{opacity:.5;cursor:not-allowed}
+.secure{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+
+/* product view */
+.pview{position:fixed;inset:0;display:grid;place-items:center;z-index:55;padding:18px;pointer-events:none}
+.pcard{background:var(--cream);border-radius:24px;max-width:860px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(20px) scale(.98);transition:.25s;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+body.pv .pview{pointer-events:auto}
+body.pv .pcard{opacity:1;transform:none}
+.pv-img{display:grid;place-items:center;min-height:360px;position:relative}
+.pv-img svg{width:60%}
+.pv-body{padding:30px;position:relative}
+.pv-body .x{position:absolute;top:14px;right:16px}
+.pv-body h3{font-size:30px;margin:6px 0 4px}
+.pv-price{font-size:22px;font-weight:800;margin-bottom:12px}
+.pv-body p{color:var(--brown);margin-bottom:14px}
+.notes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.notes span{background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:12.5px;padding:4px 10px;color:var(--brown)}
+.opt-l{font-size:13px;font-weight:700;margin-bottom:8px}
+.sizes{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.size{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;text-align:left;font-size:13.5px;color:var(--ink)}
+.size b{display:block}.size small{color:var(--muted)}
+.size.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pv-buy{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.pv-buy .qty{margin:0;height:48px}
+.pv-buy .qty button{height:46px;width:36px}
+.pv-buy .btn{flex:1;height:48px}
+.spec{border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+@media(max-width:720px){.pcard{grid-template-columns:1fr}.pv-img{min-height:230px}.pv-body{padding:22px}.pv-body h3{font-size:24px}}
+
+/* checkout */
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;background:rgba(31,24,19,.55);padding:18px}
+.modal.show{display:grid}
+.mbox{background:#fff;border-radius:22px;max-width:480px;width:100%;padding:26px;max-height:92vh;overflow:auto}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--accent)}
+.mbox h3{font-size:24px;margin-bottom:4px}
+.mbox .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrid label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.fgrid .full{grid-column:1/-1}
+.fgrid input{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.payrow{border:1.5px dashed var(--line);border-radius:14px;padding:16px;margin:6px 0 14px;font-size:14px;color:var(--brown);background:var(--cream)}
+.payrow b{display:block;color:var(--ink);margin-bottom:4px}
+.osum{background:var(--cream);border-radius:14px;padding:14px;margin-bottom:14px;font-size:14px}
+.osum div{display:flex;justify-content:space-between;margin:3px 0}
+.mbtns{display:flex;gap:10px}.mbtns .btn{flex:1}
+.tick{width:58px;height:58px;border-radius:50%;background:#e7f4ec;display:grid;place-items:center;margin:0 auto 12px}
+.center{text-align:center}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:70;transition:transform .3s ease;box-shadow:0 10px 30px rgba(0,0,0,.2);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:35;display:none}
+.mbar button{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:720px){body.has .mbar{display:block}.toast{bottom:82px}}
+</style>
+</head>
+<body>
+
+<div class="cpbar"><b>Example online shop by Corner Pixel.</b> Ember &amp; Wick is made up and nothing is really for sale. <a href="https://cornerpixel.netlify.app/#prices">See prices</a></div>
+<div class="announce">Free UK delivery on orders over £40 · Use code WELCOME10 for 10% off</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#2b211c"/><path d="M15 6c3 4 4 6 4 8.5a4 4 0 0 1-8 0C11 12 12.5 9.5 15 6z" fill="#f2a04a"/><rect x="11" y="18" width="8" height="7" rx="1.5" fill="#f8f2ea"/></svg>
+      <b class="serif">Ember &amp; Wick</b>
+    </a>
+    <nav class="nav"><a href="#shop" data-jump="candle">Candles</a><a href="#shop" data-jump="melt">Wax melts</a><a href="#shop" data-jump="gift">Gift sets</a><a href="#story">Our story</a><a href="#info">Delivery</a></nav>
+    <button class="cartbtn" id="cartBtn" aria-label="Open basket">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      Basket <span class="count" id="count">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Hand-poured in small batches</span>
+      <h1 class="serif">Candles that make a house feel like home.</h1>
+      <p>Soy wax candles, wax melts and gift sets in cosy, natural scents. Order online and we'll post it to your door.</p>
+      <a class="btn" href="#shop">Shop candles</a>
+      <div class="perks"><span>✦ Free delivery over £40</span><span>✦ Gift wrapping</span><span>✦ Secure checkout</span></div>
+    </div>
+    <div class="heroart" aria-hidden="true">
+      <svg viewBox="0 0 400 320">
+        <ellipse cx="200" cy="292" rx="170" ry="14" fill="#cdb79f"/>
+        <circle cx="115" cy="128" r="46" fill="#f2a04a" opacity=".16"/>
+        <g transform="translate(70 120)"><rect x="0" y="40" width="90" height="130" rx="14" fill="#fffaf4"/><rect x="0" y="40" width="90" height="26" rx="10" fill="#efe2d2"/><rect x="18" y="90" width="54" height="40" rx="4" fill="#4a3529"/><text x="45" y="115" text-anchor="middle" font-family="Georgia" font-size="11" fill="#f8f2ea">E&amp;W</text><path d="M45 40v-14" stroke="#2b211c" stroke-width="3"/><path class="flame" d="M45 0c9 11 11 16 11 21a11 11 0 0 1-22 0c0-5 3-11 11-21z" fill="#f2a04a"/></g>
+        <g transform="translate(180 150)"><rect x="0" y="20" width="110" height="120" rx="16" fill="#c8693a"/><rect x="0" y="20" width="110" height="22" rx="12" fill="#e08a5c"/><rect x="25" y="62" width="60" height="38" rx="4" fill="#f8f2ea"/><text x="55" y="86" text-anchor="middle" font-family="Georgia" font-size="11" fill="#4a3529">E&amp;W</text><path d="M55 20V6" stroke="#2b211c" stroke-width="3"/></g>
+        <g transform="translate(300 190)"><rect x="0" y="10" width="62" height="90" rx="12" fill="#8fa58c"/><path d="M31 10V0" stroke="#2b211c" stroke-width="3"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="cats" aria-label="Shop by category">
+  <div class="wrap">
+    <button class="cat" data-jump="candle" style="background:#e8eee4"><span><b class="serif">Candles</b><small>Five signature scents</small></span><svg viewBox="0 0 60 60"><rect x="16" y="20" width="28" height="34" rx="6" fill="#8fa58c"/><path d="M30 4c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z" fill="#f2a04a"/></svg></button>
+    <button class="cat" data-jump="melt" style="background:#f5e3df"><span><b class="serif">Wax melts</b><small>For your wax burner</small></span><svg viewBox="0 0 60 60"><rect x="6" y="20" width="48" height="26" rx="6" fill="#d99a8f"/><rect x="11" y="25" width="11" height="16" rx="3" fill="#fff" opacity=".5"/><rect x="25" y="25" width="11" height="16" rx="3" fill="#fff" opacity=".5"/><rect x="39" y="25" width="11" height="16" rx="3" fill="#fff" opacity=".5"/></svg></button>
+    <button class="cat" data-jump="gift" style="background:#efe2d2"><span><b class="serif">Gift sets</b><small>Wrapped and ready to give</small></span><svg viewBox="0 0 60 60"><rect x="8" y="22" width="44" height="32" rx="4" fill="#4a3529"/><rect x="6" y="16" width="48" height="9" rx="3" fill="#5e4434"/><rect x="27" y="16" width="6" height="38" fill="#c8693a"/></svg></button>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shophead">
+      <div><span class="eyebrow">Shop</span><h2 class="serif">Our candles</h2></div>
+      <div class="tools">
+        <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a7a6d" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search scents" aria-label="Search products"></label>
+        <div class="filters" id="filters">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="candle">Candles</button>
+          <button class="chip" data-f="melt">Wax melts</button>
+          <button class="chip" data-f="gift">Gift sets</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Our story</span>
+      <h2 class="serif">Made by hand, one small batch at a time</h2>
+      <p>Every Ember &amp; Wick candle is hand-poured with natural soy wax and a cotton wick, then left to cure so the scent fills the room properly.</p>
+      <p>We pack every order by hand in recyclable packaging, and we'll happily add a gift note for you.</p>
+    </div>
+    <div class="facts">
+      <div><b>100%</b><span>Natural soy wax</span></div>
+      <div><b>Up to 50h</b><span>Burn time per candle</span></div>
+      <div><b>Cotton</b><span>Lead-free wicks</span></div>
+      <div><b>Plastic-free</b><span>Recyclable packaging</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div><h3 class="serif">Delivery</h3><p>Posted within 2 working days. Free UK delivery on orders over £40, otherwise £3.95.</p></div>
+    <div><h3 class="serif">Gift wrapping</h3><p>Tick gift wrap in your basket and we'll wrap it in kraft paper with a ribbon and your note.</p></div>
+    <div><h3 class="serif">Secure checkout</h3><p>Pay by card, Apple Pay or Google Pay on a secure payment page. Card details never touch this website.</p></div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <div class="box">
+      <div><h3 class="serif">Get 10% off your first order</h3><p>Join our list for new scents and restock alerts.</p></div>
+      <form id="newsForm"><input type="email" required placeholder="Your email" aria-label="Your email"><button class="btn dark" type="submit">Sign up</button></form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© Ember &amp; Wick (example shop)</span><span>Designed by <a href="https://cornerpixel.netlify.app">Corner Pixel</a></span></div></footer>
+
+<div class="mbar"><button id="mbarBtn"><span id="mbarCount">View basket</span><span id="mbarTot">£0.00</span></button></div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="Basket">
+  <div class="dhead"><h3 class="serif">Your basket</h3><button class="x" id="closeCart" aria-label="Close basket">×</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="dfoot">
+    <label class="wrapopt"><input type="checkbox" id="giftwrap"> Add gift wrapping and a note (+£2.50)</label>
+    <div class="code"><input id="codeIn" placeholder="Discount code" aria-label="Discount code"><button id="codeBtn">Apply</button></div>
+    <div class="codemsg" id="codeMsg"></div>
+    <div class="sumrow"><span>Subtotal</span><span id="sub">£0.00</span></div>
+    <div class="sumrow disc" id="discRow" hidden><span id="discLabel">Discount</span><span id="disc">−£0.00</span></div>
+    <div class="sumrow" id="wrapRow" hidden><span>Gift wrapping</span><span>£2.50</span></div>
+    <div class="sumrow"><span>Delivery</span><span id="del">£0.00</span></div>
+    <div class="sumrow total"><span>Total</span><span id="tot">£0.00</span></div>
+    <button class="btn checkout" id="checkout" disabled>Checkout</button>
+    <p class="secure">🔒 Secure payment by card, Apple Pay or Google Pay</p>
+  </div>
+</aside>
+
+<div class="pview" id="pview" aria-hidden="true">
+  <div class="pcard" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="pv-img" id="pvImg"></div>
+    <div class="pv-body">
+      <button class="x" id="pvClose" aria-label="Close">×</button>
+      <span class="eyebrow" id="pvType"></span>
+      <h3 class="serif" id="pvName"></h3>
+      <div class="pv-price" id="pvPrice"></div>
+      <p id="pvDesc"></p>
+      <div class="notes" id="pvNotes"></div>
+      <div id="pvSizeWrap"><div class="opt-l">Size</div><div class="sizes" id="pvSizes"></div></div>
+      <div class="pv-buy">
+        <span class="qty"><button id="pvMinus" aria-label="One less">−</button><span id="pvQty">1</span><button id="pvPlus" aria-label="One more">+</button></span>
+        <button class="btn" id="pvAdd">Add to basket</button>
+      </div>
+      <div class="spec" id="pvSpec"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const C = {wax:"#fffaf4", amber:"#c8693a", sage:"#8fa58c", plum:"#7d5a73", navy:"#3d4a63", rose:"#d99a8f", cream:"#f1e4cf"};
+const CANDLE_SIZES = [{k:"s", label:"Small", note:"180g · 25h burn", add:0}, {k:"l", label:"Large", note:"300g · 50h burn", add:8}];
+const PRODUCTS = [
+  {id:"fig",   name:"Fig & Cedar",       type:"candle", price:18,  desc:"Warm fig with a woody cedar finish.",        long:"Ripe fig and soft cedarwood, finished with a little black pepper. Cosy without being too sweet, perfect for the living room.", notes:["Fig","Cedarwood","Black pepper"], jar:C.sage,  bg:"#e8eee4", tag:"Bestseller"},
+  {id:"amber", name:"Amber Evenings",    type:"candle", price:18,  desc:"Golden amber, vanilla and a hint of smoke.", long:"Warm amber and creamy vanilla with a soft smoky edge. Like a log fire on a winter evening.", notes:["Amber","Vanilla","Smoke"], jar:C.amber, bg:"#f4e1d4"},
+  {id:"linen", name:"Fresh Linen",       type:"candle", price:16,  desc:"Clean cotton and soft white musk.",          long:"Freshly washed cotton, white musk and a touch of lily. Light and clean, great for bedrooms and bathrooms.", notes:["Cotton","White musk","Lily"], jar:C.wax, bg:"#efe9e1"},
+  {id:"plum",  name:"Winter Plum",       type:"candle", price:20,  desc:"Spiced plum, clove and cinnamon.",           long:"Dark plum, clove and cinnamon with orange peel. Our Christmas favourite, back for the season.", notes:["Plum","Clove","Cinnamon"], jar:C.plum, bg:"#ece2ea", tag:"Seasonal"},
+  {id:"sea",   name:"Sea Salt & Sage",   type:"candle", price:18,  desc:"Coastal air with fresh herbs.",              long:"Sea salt, sage and driftwood. Fresh and calming, like a walk along the coast.", notes:["Sea salt","Sage","Driftwood"], jar:C.navy, bg:"#e1e6ee"},
+  {id:"melt1", name:"Vanilla Wax Melts", type:"melt",   price:6.5, desc:"Six snap-bar cubes for your wax burner.",    long:"Six snap-off cubes of creamy vanilla and tonka bean. Use one or two cubes at a time in an electric or tealight wax burner.", notes:["Vanilla","Tonka"], jar:C.cream, bg:"#f5ecdc", melt:true},
+  {id:"melt2", name:"Rose Wax Melts",    type:"melt",   price:6.5, desc:"Soft rose petals and peony.",                long:"Six snap-off cubes of rose petals and peony with a hint of pear. Soft, floral and pretty.", notes:["Rose","Peony","Pear"], jar:C.rose, bg:"#f5e3df", melt:true},
+  {id:"gift",  name:"Cosy Night In Set", type:"gift",   price:38,  desc:"Two candles and wax melts in a gift box.",   long:"A small Fig & Cedar and a small Amber Evenings candle, plus a pack of vanilla wax melts, in a kraft gift box with a ribbon.", notes:["Gift box","Ribbon","Note card"], jar:C.amber, bg:"#efe2d2", gift:true, tag:"Gift"}
+];
+const TYPE_NAME = {candle:"Candle", melt:"Wax melts", gift:"Gift set"};
+const FREE_OVER = 40, DELIVERY = 3.95, WRAP = 2.5;
+const CODES = {WELCOME10: 0.10};
+const money = n => "£" + n.toFixed(2);
+const $ = id => document.getElementById(id);
+const byId = id => PRODUCTS.find(p => p.id === id);
+
+function art(p){
+  if (p.gift) return `<svg viewBox="0 0 120 120"><rect x="14" y="44" width="92" height="64" rx="8" fill="#4a3529"/><rect x="10" y="32" width="100" height="18" rx="6" fill="#5e4434"/><rect x="54" y="32" width="12" height="76" fill="${C.amber}"/><path d="M60 32c-14-16-30-8-20 0M60 32c14-16 30-8 20 0" fill="none" stroke="${C.amber}" stroke-width="6" stroke-linecap="round"/></svg>`;
+  if (p.melt) return `<svg viewBox="0 0 120 120"><rect x="14" y="40" width="92" height="52" rx="10" fill="${p.jar}" stroke="rgba(0,0,0,.08)"/>${[0,1,2].map(i=>`<rect x="${20+i*30}" y="46" width="24" height="18" rx="5" fill="rgba(255,255,255,.45)"/><rect x="${20+i*30}" y="68" width="24" height="18" rx="5" fill="rgba(255,255,255,.45)"/>`).join("")}</svg>`;
+  return `<svg viewBox="0 0 120 120"><path d="M60 8c7 9 9 13 9 17a9 9 0 0 1-18 0c0-4 2-8 9-17z" fill="#f2a04a"/><path d="M60 34v10" stroke="#2b211c" stroke-width="2.5"/><rect x="28" y="42" width="64" height="70" rx="12" fill="${p.jar}" stroke="rgba(0,0,0,.08)"/><rect x="28" y="42" width="64" height="14" rx="8" fill="rgba(255,255,255,.35)"/><rect x="40" y="70" width="40" height="24" rx="3" fill="#fffaf4"/><text x="60" y="86" text-anchor="middle" font-family="Georgia" font-size="9" fill="#4a3529">E&amp;W</text></svg>`;
+}
+
+/* state */
+let filter = "all", query = "";
+let cart = {}, code = "", giftwrap = false;
+try { const s = JSON.parse(localStorage.getItem("ew_state") || "{}"); cart = s.cart || {}; code = s.code || ""; giftwrap = !!s.giftwrap; } catch(e) {}
+function save(){ try { localStorage.setItem("ew_state", JSON.stringify({cart, code, giftwrap})); } catch(e) {} }
+
+const keyOf = (id, size) => size ? id + "|" + size : id;
+function unitPrice(key){ const [id, size] = key.split("|"); const p = byId(id); const s = CANDLE_SIZES.find(x => x.k === size); return p.price + (s ? s.add : 0); }
+function lineName(key){ const [id, size] = key.split("|"); const s = CANDLE_SIZES.find(x => x.k === size); return byId(id).name + (s ? ` · ${s.label}` : ""); }
+
+function addToCart(key, n){ cart[key] = (cart[key] || 0) + n; renderCart(); const b = $("cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+
+/* grid */
+function renderGrid(){
+  const list = PRODUCTS.filter(p => (filter === "all" || p.type === filter) && (!query || (p.name + " " + p.notes.join(" ")).toLowerCase().includes(query)));
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <article class="prod">
+      <button class="pimg" style="background:${p.bg}" data-view="${p.id}" aria-label="View ${p.name}">${p.tag ? `<span class="tag">${p.tag}</span>` : ""}${art(p)}<span class="quick">Quick view</span></button>
+      <div class="pbody">
+        <h3 class="serif"><button data-view="${p.id}">${p.name}</button></h3>
+        <p class="desc">${p.desc}</p>
+        <div class="prow"><span class="price">${p.type === "candle" ? "<small>from </small>" : ""}${money(p.price)}</span><button class="add" data-add="${p.id}">Add to basket</button></div>
+      </div>
+    </article>`).join("") : `<p class="none">No products match "${query}". Try another scent.</p>`;
+}
+function setFilter(f){ filter = f; document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.f === f)); renderGrid(); }
+
+/* totals */
+function totals(){
+  let count = 0, sub = 0;
+  for (const k in cart){ if (!byId(k.split("|")[0])) continue; count += cart[k]; sub += unitPrice(k) * cart[k]; }
+  const disc = CODES[code] ? Math.round(sub * CODES[code] * 100) / 100 : 0;
+  const wrap = giftwrap && count ? WRAP : 0;
+  const goods = sub - disc;
+  const del = count === 0 || goods >= FREE_OVER ? 0 : DELIVERY;
+  return {count, sub, disc, wrap, del, tot: goods + wrap + del, goods};
+}
+
+function renderCart(){
+  const t = totals();
+  $("count").textContent = t.count;
+  document.body.classList.toggle("has", t.count > 0);
+  $("mbarCount").textContent = `View basket (${t.count})`;
+  $("mbarTot").textContent = money(t.tot);
+  const keys = Object.keys(cart).filter(k => cart[k] > 0);
+  $("items").innerHTML = keys.length ? keys.map(k => {
+    const p = byId(k.split("|")[0]);
+    return `<div class="line">
+      <div class="thumb" style="background:${p.bg}">${art(p)}</div>
+      <div><h4 class="serif">${lineName(k)}</h4><small>${money(unitPrice(k))} each</small><br>
+        <span class="qty"><button data-dec="${k}" aria-label="One less">−</button><span>${cart[k]}</span><button data-inc="${k}" aria-label="One more">+</button></span>
+      </div>
+      <div class="lp">${money(unitPrice(k) * cart[k])}<button class="rm" data-rm="${k}">Remove</button></div>
+    </div>`;
+  }).join("") : `<div class="empty">Your basket is empty.<br>Add a candle to get started.</div>`;
+  const left = FREE_OVER - t.goods;
+  $("ship").innerHTML = (t.count === 0 ? `Free delivery on orders over ${money(FREE_OVER)}` : left > 0 ? `Spend <b>${money(left)}</b> more for free delivery` : `🎉 You've got <b>free delivery</b>`) + `<div class="bar"><i style="width:${Math.min(100, t.goods / FREE_OVER * 100)}%"></i></div>`;
+  $("sub").textContent = money(t.sub);
+  $("discRow").hidden = !t.disc; $("disc").textContent = "−" + money(t.disc); $("discLabel").textContent = `Discount (${code})`;
+  $("wrapRow").hidden = !t.wrap;
+  $("del").textContent = t.count === 0 ? money(0) : t.del === 0 ? "Free" : money(t.del);
+  $("tot").textContent = money(t.tot);
+  $("checkout").disabled = t.count === 0;
+  $("giftwrap").checked = giftwrap;
+  save();
+}
+
+/* toast */
+let toastTimer;
+function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1900); }
+
+/* drawer */
+function openCart(){ closeView(); document.body.classList.add("open"); }
+function closeCart(){ document.body.classList.remove("open"); }
+
+/* product view */
+let pv = {id:null, size:"s", qty:1};
+function openView(id){
+  const p = byId(id); pv = {id, size:"s", qty:1};
+  $("pvImg").style.background = p.bg; $("pvImg").innerHTML = art(p);
+  $("pvType").textContent = TYPE_NAME[p.type]; $("pvName").textContent = p.name; $("pvDesc").textContent = p.long;
+  $("pvNotes").innerHTML = p.notes.map(n => `<span>${n}</span>`).join("");
+  $("pvSizeWrap").hidden = p.type !== "candle";
+  $("pvSpec").innerHTML = p.type === "candle" ? "<span>Natural soy wax · cotton wick</span><span>Hand-poured in small batches</span><span>Posted within 2 working days</span>" : p.melt ? "<span>Six snap-off cubes · soy wax</span><span>Use 1 to 2 cubes at a time</span><span>Posted within 2 working days</span>" : "<span>Comes gift-wrapped with a note card</span><span>Posted within 2 working days</span>";
+  renderView();
+  document.body.classList.add("pv"); $("pview").setAttribute("aria-hidden", "false");
+}
+function renderView(){
+  const p = byId(pv.id);
+  if (p.type === "candle") $("pvSizes").innerHTML = CANDLE_SIZES.map(s => `<button class="size ${s.k === pv.size ? "on" : ""}" data-size="${s.k}"><b>${s.label} · ${money(p.price + s.add)}</b><small>${s.note}</small></button>`).join("");
+  const unit = p.price + (p.type === "candle" ? CANDLE_SIZES.find(s => s.k === pv.size).add : 0);
+  $("pvPrice").textContent = money(unit);
+  $("pvQty").textContent = pv.qty;
+  $("pvAdd").textContent = `Add to basket · ${money(unit * pv.qty)}`;
+}
+function closeView(){ document.body.classList.remove("pv"); $("pview").setAttribute("aria-hidden", "true"); }
+
+/* checkout */
+let order = {};
+function showStep(n){
+  const t = totals();
+  const steps = `<div class="steps">${[1,2,3].map(i => `<span class="${i <= n ? "on" : ""}"></span>`).join("")}</div>`;
+  const sum = `<div class="osum"><div><span>${t.count} item${t.count === 1 ? "" : "s"}</span><span>${money(t.sub)}</span></div>${t.disc ? `<div><span>Discount</span><span>−${money(t.disc)}</span></div>` : ""}${t.wrap ? `<div><span>Gift wrapping</span><span>${money(t.wrap)}</span></div>` : ""}<div><span>Delivery</span><span>${t.del ? money(t.del) : "Free"}</span></div><div><b>Total</b><b>${money(t.tot)}</b></div></div>`;
+  if (n === 1) $("mbox").innerHTML = `${steps}<h3 class="serif">Delivery details</h3><p class="sub">Step 1 of 3. This is a demo, so nothing you type is sent anywhere.</p>
+    <form id="f1" class="fgrid">
+      <label>First name<input required name="first" value="${order.first || ""}" autocomplete="off"></label>
+      <label>Last name<input required name="last" value="${order.last || ""}" autocomplete="off"></label>
+      <label class="full">Email<input required type="email" name="email" value="${order.email || ""}" autocomplete="off"></label>
+      <label class="full">Address<input required name="addr" value="${order.addr || ""}" autocomplete="off"></label>
+      <label>Town<input required name="town" value="${order.town || ""}" autocomplete="off"></label>
+      <label>Postcode<input required name="pc" value="${order.pc || ""}" autocomplete="off"></label>
+      <div class="full mbtns" style="margin-top:6px"><button type="button" class="btn line" data-close>Back to basket</button><button class="btn" type="submit">Continue</button></div>
+    </form>`;
+  if (n === 2) $("mbox").innerHTML = `${steps}<h3 class="serif">Payment</h3><p class="sub">Step 2 of 3</p>${sum}
+    <div class="payrow"><b>🔒 Secure payment page</b>On a real shop, the customer pays here by card, Apple Pay or Google Pay on a secure page run by a payment company like Shopify or Stripe. The money goes straight to the shop owner. Card details never touch the website.</div>
+    <div class="mbtns"><button class="btn line" data-step="1">Back</button><button class="btn" data-step="3">Place demo order</button></div>`;
+  if (n === 3){
+    const num = "EW" + Math.floor(10000 + Math.random() * 89999);
+    $("mbox").innerHTML = `<div class="center">${steps}<div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3f8f5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h3 class="serif">Thank you${order.first ? ", " + order.first.replace(/[<>&"]/g, "") : ""}!</h3><p class="sub">Demo order ${num}. On a real shop, a confirmation email would arrive now and the owner would get the order to pack and post.</p></div>${sum}
+      <button class="btn" style="width:100%" data-finish>Back to the shop</button>`;
+  }
+  $("modal").classList.add("show");
+}
+function closeModal(){ $("modal").classList.remove("show"); }
+
+/* events */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.add){
+    const p = byId(t.dataset.add);
+    addToCart(keyOf(p.id, p.type === "candle" ? "s" : ""), 1);
+    toast(`Added ${p.name}${p.type === "candle" ? " (small)" : ""}`);
+    t.textContent = "Added ✓"; t.classList.add("done");
+    setTimeout(() => { t.textContent = "Add to basket"; t.classList.remove("done"); }, 1200);
+  }
+  if (t.dataset.view) openView(t.dataset.view);
+  if (t.dataset.size){ pv.size = t.dataset.size; renderView(); }
+  if (t.dataset.inc){ cart[t.dataset.inc]++; renderCart(); }
+  if (t.dataset.dec){ cart[t.dataset.dec]--; if (cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; renderCart(); }
+  if (t.dataset.rm){ delete cart[t.dataset.rm]; renderCart(); }
+  if (t.dataset.f) setFilter(t.dataset.f);
+  if (t.dataset.jump){ setFilter(t.dataset.jump); if (t.tagName === "BUTTON") document.getElementById("shop").scrollIntoView({behavior:"smooth"}); }
+  if (t.dataset.step) showStep(+t.dataset.step);
+  if ("close" in t.dataset){ closeModal(); openCart(); }
+  if ("finish" in t.dataset){ cart = {}; code = ""; giftwrap = false; $("codeIn").value = ""; $("codeMsg").textContent = ""; renderCart(); closeModal(); }
+});
+$("pvMinus").onclick = () => { pv.qty = Math.max(1, pv.qty - 1); renderView(); };
+$("pvPlus").onclick = () => { pv.qty = Math.min(20, pv.qty + 1); renderView(); };
+$("pvAdd").onclick = () => { const p = byId(pv.id); addToCart(keyOf(p.id, p.type === "candle" ? pv.size : ""), pv.qty); closeView(); toast(`Added ${pv.qty} × ${p.name}`); };
+$("pvClose").onclick = closeView;
+$("pview").addEventListener("click", e => { if (e.target === $("pview")) closeView(); });
+$("cartBtn").onclick = openCart; $("mbarBtn").onclick = openCart;
+$("closeCart").onclick = closeCart;
+$("scrim").onclick = () => { closeCart(); closeView(); };
+$("giftwrap").onchange = e => { giftwrap = e.target.checked; renderCart(); };
+$("codeBtn").onclick = () => {
+  const c = $("codeIn").value.trim().toUpperCase();
+  if (CODES[c]){ code = c; $("codeMsg").className = "codemsg ok"; $("codeMsg").textContent = `✓ ${c} applied: ${CODES[c] * 100}% off`; }
+  else { code = ""; $("codeMsg").className = "codemsg bad"; $("codeMsg").textContent = c ? "That code isn't valid. Try WELCOME10." : ""; }
+  renderCart();
+};
+$("checkout").onclick = () => { closeCart(); showStep(1); };
+document.addEventListener("submit", e => {
+  if (e.target.id === "f1"){ e.preventDefault(); order = Object.fromEntries(new FormData(e.target)); showStep(2); }
+  if (e.target.id === "newsForm"){ e.preventDefault(); e.target.innerHTML = "<b>Thanks! (Demo: no email is sent.)</b>"; }
+});
+$("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ closeCart(); closeView(); closeModal(); } });
+
+if (code){ $("codeIn").value = code; $("codeMsg").className = "codemsg ok"; $("codeMsg").textContent = `✓ ${code} applied`; }
+renderGrid(); renderCart();
+</script>
+</body>
+</html>

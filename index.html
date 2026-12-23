@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Pixel</title>
+<meta name="claude:search" content="Website for Corner Pixel, a small web design service making simple websites for local shops such as barbers, cafés and salons, now with an AI assistant that answers customers and takes enquiries. A scroll story where a 3D hand made of pixel blocks taps each service, example sites, the AI assistant, prices, add-ons, how the free preview works, answers to common questions and a contact form. Black, white and orange-red design.">
+<meta name="description" content="Online shops and websites for independent businesses: sell your products online with add to basket and secure checkout, or get a fast website with an AI assistant. Free preview, pay only if you like it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: a confident little studio, friendly to shop owners
+   IDEA the pixel corner logo made of real blocks; sections stack like blocks
+   PICTURE 3D cube logo you can tilt and tap, filling the right of the first screen
+   COLOUR black ground for hero and contact, white middle, orange-red accent
+   TYPE Archivo Black + Inter
+   LAYOUT hero title bottom-left over 3D; then reasons, work, prices, steps, FAQ, contact */
+:root{color-scheme:light;--bg:#ffffff;--ink:#121212;--dark:#0b0b0c;--acc:#ff5a3c;--soft:#f5f3f1;--line:#e6e2de;--mute:#5d5955}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:var(--acc);color:#111;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h2{font-size:clamp(32px,4.6vw,52px)}
+.lead{color:var(--mute);font-size:18px;margin:14px 0 0;max-width:36em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);color:#f5f3f1}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.logo{font-family:"Archivo Black",sans-serif;font-size:20px;text-decoration:none;color:#f5f3f1}
+.logo b{color:var(--acc);font-weight:400}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:#e8e4e0}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#story">Corner <b>Pixel</b></a>
+<ul><li><a href="#aim">Our aim</a></li><li><a href="#work">Work</a></li><li><a href="#ai">AI assistant</a></li><li><a href="#prices">Prices</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul>
+<a class="btn" href="#contact">Free preview</a>
+</div></nav>
+
+<style>
+/* Scroll story: a hand built from pixel blocks taps each service */
+#story{position:relative;height:520vh;background:var(--dark);color:#f5f3f1}
+#story .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 70% 45%,rgba(124,77,255,.28),transparent 70%),radial-gradient(40% 35% at 80% 70%,rgba(255,90,60,.18),transparent 70%)}
+.panel{z-index:2;position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:min(560px,46vw);opacity:0;pointer-events:none;transition:opacity .25s}
+.panel.on{pointer-events:auto}
+.panel .k{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.panel .k i{display:inline-block;width:26px;height:2px;background:var(--acc)}
+.panel h1{font-size:clamp(42px,6.2vw,84px)}
+.panel h1 em,.panel h2 em{font-style:normal;color:var(--acc)}
+.panel h2{font-size:clamp(36px,5vw,64px)}
+.panel p{font-size:18px;color:#d9d4cf;margin:16px 0 22px;max-width:30em}
+.panel .price{font-family:"Archivo Black",sans-serif;font-size:22px;color:#fff}
+.panel .price small{font-family:Inter,sans-serif;font-size:15px;color:#a8a29e;margin-left:6px}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ghost{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid #f5f3f1;color:#f5f3f1;font-weight:700;text-decoration:none}
+.prog{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:3}
+.prog span{width:8px;height:8px;border-radius:50%;background:#3a3a40;transition:background .2s,transform .2s}
+.prog span.on{background:var(--acc);transform:scale(1.35)}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#a8a29e;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+.cue b{width:2px;height:28px;background:linear-gradient(var(--acc),transparent);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.nogl .panel{position:relative;top:auto;transform:none;opacity:1;max-width:640px;margin:0 0 64px;pointer-events:auto}
+.nogl #story{height:auto}.nogl #story .stick{position:relative;height:auto;padding:96px max(5vw,16px)}
+@media(max-width:760px){
+  #story .stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(11,11,12,0),rgba(11,11,12,.94) 42%);pointer-events:none;z-index:1}
+  .panel{left:16px;right:16px;top:auto;bottom:max(40px,6svh);transform:none;max-width:none}
+  .panel p{font-size:16px;margin:10px 0 14px}
+  .panel h1{font-size:clamp(36px,10vw,48px)}.panel h2{font-size:clamp(30px,8.6vw,40px)}
+  .panel .k{margin-bottom:8px}
+  .prog{top:90px;transform:none}
+  .cue{display:none}
+  .glow{background:radial-gradient(70% 40% at 50% 30%,rgba(124,77,255,.3),transparent 70%)}
+}
+</style>
+<section id="story" aria-label="What Corner Pixel does">
+<div class="stick">
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<div class="panel" data-i="0">
+<span class="k"><i></i>New studio · launch prices</span>
+<h1>Online shops that <em>sell</em> while you sleep</h1>
+<p>Online shops and websites for independent businesses, so customers can buy from you any time, not just when you're open. Free preview, and you only pay if you like it.</p>
+<div class="row"><a class="btn" href="#contact">Get a free preview</a><a class="ghost" href="#work">See examples</a></div>
+</div>
+<div class="panel" data-i="1">
+<span class="k"><i></i>01 · Online shops</span>
+<h2>Add to basket, <em>checkout, done</em></h2>
+<p>Your products online with photos, sizes, a basket, discount codes and secure card payments. The money goes straight to you. Websites without a shop start at £150.</p>
+<div class="price">from £499 <small>online shop</small></div>
+<div class="row"><a class="ghost" href="shop/">Try the demo shop</a></div>
+</div>
+<div class="panel" data-i="2">
+<span class="k"><i></i>02 · AI assistant</span>
+<h2>Answers customers <em>while you're busy</em></h2>
+<p>It reads each question and replies with real answers about your shop, then sends you the bookings and enquiries it collects.</p>
+<div class="price">£399 <small>full site + AI, then £15 a month</small></div>
+<div class="row"><a class="ghost" href="#ai">How it works</a></div>
+</div>
+<div class="panel" data-i="3">
+<span class="k"><i></i>03 · 3D showpieces</span>
+<h2>Make people <em>stop scrolling</em></h2>
+<p>A 3D centrepiece people can spin, tap and play with, like the hand on this page. Great for florists, cafés and anything that looks good up close.</p>
+<div class="price">from £100 <small>add-on</small></div>
+</div>
+<div class="panel" data-i="4">
+<span class="k"><i></i>Free, no obligation</span>
+<h2>See your new homepage <em>in 24 hours</em></h2>
+<p>Send your shop's name and I'll make a preview. You only pay if you like it. No phone calls needed.</p>
+<div class="row"><a class="btn" href="#contact">Get my free preview</a><a class="ghost" href="#prices">See prices</a></div>
+</div>
+<div class="prog" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="cue" aria-hidden="true">Scroll<b></b></div>
+</div>
+</section>
+
+<style>
+.aim{background:#fff}
+.aim .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.aim .k{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.aim .k i{display:inline-block;width:26px;height:2px;background:var(--acc)}
+.aim p{font-size:18px;margin:0 0 16px;color:#2b2825;max-width:36em}
+.aim ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.aim li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:17px}
+.aim li b{color:var(--acc);font-family:"Archivo Black",sans-serif;font-weight:400}
+.aim .sig{font-weight:700;margin-top:22px}
+@media(max-width:760px){.aim .wrap{grid-template-columns:minmax(0,1fr)}.aim p{font-size:17px}}
+</style>
+<section class="band aim" id="aim"><div class="wrap">
+<div><span class="k"><i></i>Our aim</span><h2>Help local shops win online, not just the big chains</h2></div>
+<div>
+<p>Chains have whole teams making their websites and online shops. Most independent shops have a Facebook page, an old site, or nothing at all, so customers who want to buy online end up ordering from the big brands instead.</p>
+<p>I started Corner Pixel to change that. My aim is to give every local shop a website as good as the big brands', at a price a small business can afford, without jargon, contracts or phone calls.</p>
+<ul>
+<li><b>1</b><span>Make it easy for customers to find you, trust you, and buy from you online.</span></li>
+<li><b>2</b><span>Keep it affordable: you see your site free before you pay a penny.</span></li>
+<li><b>3</b><span>Use new tools like AI so a one-person shop can answer customers like a big one.</span></li>
+</ul>
+<p class="sig">Legolas, founder of Corner Pixel</p>
+</div>
+</div></section>
+
+<style>
+.work{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:32px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.card div{padding:16px 18px}
+.card h3{font-size:22px}
+.card p{margin:4px 0 0;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.card.wide img{height:100%;aspect-ratio:auto;min-height:260px}.card.wide div{display:flex;flex-direction:column;justify-content:center;padding:26px 30px}.card.wide h3{font-size:28px}@media(max-width:760px){.card.wide{grid-template-columns:minmax(0,1fr)}.card.wide img{aspect-ratio:16/10;min-height:0}.card.wide div{padding:16px 18px}.card.wide h3{font-size:22px}}
+.card .new{display:inline-block;background:var(--acc);color:#111;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle;font-family:Inter,sans-serif}
+</style>
+<section class="band work" id="work"><div class="wrap">
+<h2>Example sites</h2>
+<p class="lead">Tap one to try it. Every site works on phones and is built around what customers need: products, prices and an easy way to buy or book.</p>
+<div class="cards">
+<a class="card wide" href="shop/"><img src="shop-shot.jpg" alt="Example online candle shop with add to basket and checkout"><div><h3>Online shop <span class="new">New</span></h3><p><b>Full shop example.</b> Products with sizes, quick view, search, a basket with discount codes and gift wrapping, and a step-by-step checkout. Try adding something to the basket.</p></div></a>
+<a class="card" href="barber/"><img src="barber-shot.jpg" alt="Example barber shop website with a 3D barber pole"><div><h3>Barber shop <span class="new">3D</span></h3><p><b>One-page example.</b> A spinning 3D barber pole and tools as you scroll, price list and online booking.</p></div></a>
+<a class="card" href="cafe/"><img src="cafe-shot.jpg" alt="Example café website with a 3D latte"><div><h3>Café <span class="new">3D</span></h3><p><b>One-page example.</b> A 3D latte with rising steam, full menu with vegan filters, table booking.</p></div></a>
+<a class="card" href="florist/"><img src="florist-shot.jpg" alt="Example florist website with a 3D bouquet"><div><h3>Florist <span class="new">3D + AI</span></h3><p><b>One-page example.</b> A 3D bouquet you can spin, an AI assistant you can chat to, same-day delivery.</p></div></a>
+</div>
+<p class="note">All four are demo sites for made-up businesses, built to show what yours could look like. Nothing in the demo shop is really for sale.</p>
+</div></section>
+
+<style>
+.ai{background:var(--dark);color:#f5f3f1}
+.ai .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ai .lead{color:#d9d4cf}
+.ai .eyebrow{display:inline-block;background:var(--acc);color:#111;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:16px}
+.ai ul{list-style:none;margin:28px 0 30px;padding:0;display:grid;gap:18px}
+.ai li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.ai li span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#1d1d20;border:1px solid #2e2e33;color:var(--acc);font-family:"Archivo Black",sans-serif}
+.ai li b{display:block;font-size:17px;margin-bottom:2px}
+.ai li p{margin:0;color:#bdb6b0}
+.ai .btn2{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid #f5f3f1;color:#f5f3f1;font-weight:700;text-decoration:none;margin-left:10px}
+.phone{background:#faf8f6;color:#1b1b1b;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);max-width:400px;justify-self:end;width:100%}
+.phone .top{background:#1f4a33;color:#fff;padding:14px 18px}
+.phone .top b{display:block}.phone .top small{opacity:.85;font-size:12.5px}
+.phone .chat{padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.45}
+.phone .m{max-width:86%;padding:10px 13px;border-radius:16px}
+.phone .you{align-self:flex-end;background:#1f4a33;color:#fff;border-bottom-right-radius:4px}
+.phone .bot{align-self:flex-start;background:#fff;border:1px solid #ece6e1;border-bottom-left-radius:4px}
+.phone .ok{align-self:center;background:#e9f8ee;color:#145c2c;border:1px solid #bfe8cc;font-size:13px;padding:6px 12px;border-radius:999px}
+.ai .small{font-size:14px;color:#a8a29e;margin-top:14px}
+@media(max-width:900px){.ai .wrap{grid-template-columns:minmax(0,1fr)}.phone{justify-self:start}}
+@media(max-width:480px){.ai .btn2{margin:12px 0 0}}
+</style>
+<section class="band ai" id="ai"><div class="wrap">
+<div>
+<span class="eyebrow">New</span>
+<h2>An AI assistant that works while you're busy</h2>
+<p class="lead">Add a chat assistant to your website. It reads each customer's question and gives a real answer about your shop, even at 11pm when you're closed.</p>
+<ul>
+<li><span>1</span><div><b>Answers real questions</b><p>"Can you deliver to Cheam today?" It checks your cut-off time and delivery areas and works out the answer.</p></div></li>
+<li><span>2</span><div><b>Takes bookings and enquiries</b><p>It collects the customer's name, contact details and what they want, then emails it straight to you.</p></div></li>
+<li><span>3</span><div><b>Recommends what to buy</b><p>Tell it a budget and an occasion and it suggests the right product from your price list.</p></div></li>
+</ul>
+<a class="btn" href="florist/?chat=open">Try it on the florist demo</a><a class="btn2" href="#prices">See the price</a>
+<p class="small">It only answers from your shop's information. If it isn't sure, it passes the question to you.</p>
+</div>
+<div class="phone" aria-label="Example chat with a florist's AI assistant">
+<div class="top"><b>Petal &amp; Stem</b><small>AI assistant · replies instantly</small></div>
+<div class="chat">
+<div class="m you">It's my mum's birthday tomorrow, budget about £40. Can you deliver to Wallington?</div>
+<div class="m bot">Happy birthday to your mum! The Sunshine bouquet (sunflowers and yellow roses, £38) would be lovely. Delivery to Wallington is £4.95, so £42.95 in total. Want me to send an order request?</div>
+<div class="m you">Yes please, I'm Sam, 07700 900123</div>
+<div class="m bot">Done, Sam: Sunshine bouquet to Wallington tomorrow. The shop will confirm by email shortly.</div>
+<div class="m ok">✓ Request sent to the shop</div>
+</div>
+</div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.plan .sub{font-size:14px;color:var(--mute);margin-top:-4px}.plan.hot .sub{color:#d9d4cf}
+@media(max-width:1100px) and (min-width:901px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan.hot{background:var(--dark);color:#f5f3f1;border-color:var(--dark)}
+.plan.hot .p small,.plan.hot li{color:#d9d4cf}
+.plan .tagx{align-self:flex-start;background:var(--acc);color:#111;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.plan h3{font-size:22px}
+.plan .p{font-family:"Archivo Black",sans-serif;font-size:44px;line-height:1}
+.plan .p small{font-family:Inter,sans-serif;font-size:16px;color:var(--mute)}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:4px 0}
+.extras{margin-top:22px;border:1px dashed var(--line);border-radius:16px;padding:20px 24px}
+.extras h3{font-size:20px;margin-bottom:10px}
+.extras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px}
+.extras li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.extras b{white-space:nowrap}
+@media(max-width:900px){.plans,.extras ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="prices"><div class="wrap">
+<h2>Simple prices</h2>
+<p class="lead">Corner Pixel is a new studio, so these are launch prices: well below what most agencies charge while I build up my portfolio. You still see a free preview first and only pay if you like it. No hidden extras, and your domain name (about £10 a year) is bought in your name, so it's always yours.</p>
+<div class="plans">
+<div class="plan"><h3>One-page site</h3><div class="p">£150</div><ul><li>Services and prices</li><li>Opening hours and map</li><li>Contact or booking request form</li><li>Works on every phone</li><li>Ready in 5 days</li></ul></div>
+<div class="plan"><h3>Full site</h3><div class="p">£300</div><ul><li>Up to 5 pages</li><li>Menu or price list with photos</li><li>Booking or enquiry form</li><li>Google listing set up</li><li>Two rounds of changes</li></ul></div>
+<div class="plan hot"><span class="tagx">New</span><h3>Online shop</h3><div class="p">£499</div><div class="sub">launch price, up to 20 products</div><ul><li>Products with photos, sizes and prices</li><li>Add to basket and secure checkout</li><li>Card, Apple Pay and Google Pay</li><li>Money goes straight to you</li><li>Delivery rates and discount codes</li><li>Works on every phone</li></ul></div>
+<div class="plan"><h3>Full site + AI assistant</h3><div class="p">£399</div><div class="sub">then £15 a month to keep the assistant running</div><ul><li>Everything in the full site</li><li>AI chat assistant trained on your shop</li><li>Answers questions 24/7</li><li>Sends you bookings and enquiries</li><li>Recommends products to customers</li></ul></div>
+<div class="plan"><h3>Care plan</h3><div class="p">£20 <small>a month</small></div><ul><li>Hosting kept running</li><li>Price and hours updates by message</li><li>Small changes the same day</li><li>Cancel any time</li></ul></div>
+</div>
+<div class="extras"><h3>Add-ons</h3><ul>
+<li><span>Booking calendar setup</span><b>£40</b></li>
+<li><span>Extra page</span><b>£30</b></li>
+<li><span>3D showpiece, like the one above</span><b>from £100</b></li>
+<li><span>10 more shop products</span><b>£30</b></li>
+<li><span>AI shopping assistant for your shop</span><b>£99 + £15/mo</b></li>
+</ul></div>
+</div></section>
+
+<style>
+.how{background:var(--soft)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{background:#fff;border-radius:16px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--acc);color:#111;font-family:"Archivo Black",sans-serif;margin-bottom:12px}
+.steps b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:19px;margin-bottom:4px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>Send a message</b>Fill in the short form below with your shop's name.</li>
+<li><b>Free preview</b>Within 24 hours you get a link to a preview of your new homepage.</li>
+<li><b>Like it? Pay</b>Pay by bank transfer and send your photos, prices and hours.</li>
+<li><b>Get your site</b>Your finished site goes live within 5 days.</li>
+</ol>
+</div></section>
+
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:"Archivo Black",sans-serif;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute)}
+@media(max-width:760px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+<h2>Questions</h2>
+<div>
+<details open><summary>Why are your prices lower than other web designers?</summary><p>Corner Pixel is new, and I'm building up a portfolio of local businesses. So for now I charge launch prices instead of agency prices. The quality isn't cut, and you see your free preview before you pay anything, so you can judge it for yourself.</p></details>
+<details><summary>What if I don't like the preview?</summary><p>Then you don't pay anything. Just reply "no thanks". You can also ask for changes to the preview first.</p></details>
+<details><summary>Do I own my website?</summary><p>Yes. You own your website, its content and your domain. If you ever want to move, I'll send you all the files.</p></details>
+<details><summary>Do we need to talk on the phone?</summary><p>No. Everything happens by email or message, so you can reply whenever suits you.</p></details>
+<details><summary>How do I pay?</summary><p>By bank transfer, after you've seen and liked your preview. You get a proper invoice with a reference number.</p></details>
+<details><summary>How do online payments work in my shop?</summary><p>Your shop runs on Shopify, a well-known shop platform, so payments go through its secure checkout and straight into your bank account. I never see or touch your money or your customers' card details. Shopify charges you a monthly fee and a small fee on each sale, paid directly to them. I'll show you their current plans before you decide.</p></details>
+<details><summary>Can I add products myself?</summary><p>Yes. Once your shop is set up you can add products, change prices and see your orders from the Shopify app on your phone. Or send me a message and I'll do it for you on the care plan.</p></details>
+<details><summary>Can customers book online?</summary><p>Yes. Every site can have a booking request form that emails you, or I can set up a booking calendar with automatic reminders.</p></details>
+<details><summary>Is the AI assistant a real AI?</summary><p>Yes. It reads what each customer actually asks and writes a reply, instead of picking from a list of set answers. It only uses your shop's information, like prices, hours and delivery areas, and it won't make things up.</p></details>
+<details><summary>What if the AI gets something wrong?</summary><p>It's told to say when it isn't sure and pass the question to you. You see every enquiry it sends, with the full chat attached, and I can update what it knows by message any time.</p></details>
+<details><summary>Why is there a monthly fee for the AI?</summary><p>The AI costs a little to run each time a customer chats. The £15 a month covers that, plus updates when your prices or hours change. Cancel any time and the rest of your website keeps working.</p></details>
+<details><summary>What do I need to send you?</summary><p>Your logo if you have one, a few photos, your prices and your opening hours. I'll do the rest.</p></details>
+</div>
+</div></section>
+
+<style>
+.contact{background:var(--dark);color:#f5f3f1}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.contact .lead{color:#d9d4cf}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#fff;color:var(--ink);padding:clamp(18px,3vw,28px);border-radius:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+.hp{position:absolute;left:-9999px}
+@media(max-width:760px){.contact .wrap,form{grid-template-columns:minmax(0,1fr)}}
+footer{background:#000;color:#bdb6b0;padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+<div><h2>Get your free preview</h2><p class="lead">Tell me your shop's name and I'll send you a preview of your new homepage within 24 hours. You only pay if you like it.</p></div>
+<form name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company-site">
+<input type="hidden" name="form-name" value="enquiry">
+<p class="hp"><label>Leave this empty<input name="company-site"></label></p>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Shop name<input name="shop" required></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Type of business<select name="type"><option>Shop selling products</option><option>Barber or hair salon</option><option>Café or restaurant</option><option>Nails or beauty</option><option>Florist</option><option>Other</option></select></label>
+<label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Not sure yet</option></select></label>
+<label class="full">Who recommended Corner Pixel? <span style="font-weight:400;color:var(--mute)">(optional)</span><input name="referrer" placeholder="Friend's name, if someone told you about us"></label>
+<label class="full">Anything else?<textarea name="message" rows="3" placeholder="For example: we already have a website but it doesn't work on phones"></textarea></label>
+<div class="full"><button class="btn" type="submit">Send</button></div>
+</form>
+</div></section>
+
+<footer><div class="wrap"><span>© Corner Pixel</span><span>Online shops and websites for independent businesses · cornerpixel.sites@gmail.com</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const story=document.getElementById('story'),cv=document.getElementById('stage');
+const panels=[...story.querySelectorAll('.panel')],dots=[...story.querySelectorAll('.prog span')],cue=story.querySelector('.cue');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=t=>{t=clamp(t);return t*t*(3-2*t)};
+let seg=0;
+function readScroll(){const r=story.getBoundingClientRect();const span=r.height-innerHeight;seg=clamp(-r.top/span)*4;
+  panels.forEach((p,i)=>{const o=clamp(1-Math.abs(seg-i)*2.2);p.style.opacity=o;p.classList.toggle('on',o>.5)});
+  const s=Math.round(seg);dots.forEach((d,i)=>d.classList.toggle('on',i===s));cue.style.opacity=seg<.15?1:0}
+addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);readScroll();
+
+let gl=null;try{gl=window.THREE&&(cv.getContext('webgl')||cv.getContext('experimental-webgl'))}catch(e){}
+if(!gl){document.documentElement.classList.add('nogl')}else{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));R.setClearColor(0x0b0b0c,0);
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x0b0b0c,13,26);
+const C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,0,13);
+S.add(new THREE.AmbientLight(0xffffff,.42));
+const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(4,6,9);S.add(key);
+const rim=new THREE.PointLight(0x7c4dff,2.2,18);rim.position.set(-5,3,-2);S.add(rim);
+const hot=new THREE.PointLight(0xff5a3c,0,7);S.add(hot);
+const world=new THREE.Group();S.add(world);
+
+// ---- curved screen showing example sites
+const loader=new THREE.TextureLoader();
+function chatTexture(){const c=document.createElement('canvas');c.width=800;c.height=500;const g=c.getContext('2d');
+  g.fillStyle='#faf8f6';g.fillRect(0,0,800,500);g.fillStyle='#1f4a33';g.fillRect(0,0,800,70);
+  g.fillStyle='#fff';g.font='bold 28px Inter,Arial';g.fillText('Petal & Stem',28,45);g.font='18px Inter,Arial';g.globalAlpha=.85;g.fillText('AI assistant · replies instantly',230,44);g.globalAlpha=1;
+  const bub=(x,y,w,h,you,lines)=>{g.fillStyle=you?'#1f4a33':'#fff';g.strokeStyle='#e5ded8';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,22):g.rect(x,y,w,h);g.fill();if(!you)g.stroke();
+    g.fillStyle=you?'#fff':'#1b1b1b';g.font='22px Inter,Arial';lines.forEach((l,i)=>g.fillText(l,x+22,y+38+i*30))};
+  bub(330,100,440,80,1,["Birthday tomorrow, about £40.","Can you deliver to Wallington?"]);
+  bub(30,205,520,110,0,["The Sunshine bouquet (£38) is perfect.","Delivery to Wallington is £4.95,","so £42.95 in total. Shall I order it?"]);
+  bub(470,340,300,52,1,["Yes please!"]);
+  g.fillStyle='#e9f8ee';g.beginPath();g.roundRect?g.roundRect(250,420,300,46,23):g.rect(250,420,300,46);g.fill();g.fillStyle='#145c2c';g.font='20px Inter,Arial';g.fillText('✓ Request sent to the shop',272,450);
+  const t=new THREE.CanvasTexture(c);return t}
+const texs=[null,loader.load('barber-shot.jpg'),chatTexture(),loader.load('florist-shot.jpg'),null];
+const sg=new THREE.PlaneGeometry(6.4,4,40,1),Rr=7,pos=sg.attributes.position;
+for(let i=0;i<pos.count;i++){const x=pos.getX(i);pos.setX(i,Rr*Math.sin(x/Rr));pos.setZ(i,-Rr*(1-Math.cos(x/Rr)))}
+sg.computeVertexNormals();
+const screenMat=new THREE.MeshBasicMaterial({map:texs[1],transparent:true,opacity:0,side:THREE.DoubleSide,fog:false});
+const screen=new THREE.Mesh(sg,screenMat);screen.position.set(0,.05,-3.2);world.add(screen);
+const frameMat=new THREE.MeshBasicMaterial({color:0x7c4dff,transparent:true,opacity:0,side:THREE.DoubleSide});
+const frame=new THREE.Mesh(sg,frameMat);frame.scale.set(1.025,1.04,1);frame.position.set(0,.05,-3.23);world.add(frame);
+
+// ---- glowing service tiles
+function tileTex(label,sub){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,256,256);gr.addColorStop(0,'#2a1f5c');gr.addColorStop(1,'#12121a');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=6;g.strokeRect(10,10,236,236);
+  g.fillStyle='#fff';g.textAlign='center';g.font='bold 92px "Archivo Black",Arial Black,Arial';g.fillText(label,128,148);
+  g.font='600 26px Inter,Arial';g.fillStyle='#ff8a70';g.fillText(sub,128,205);return new THREE.CanvasTexture(c)}
+const tileDefs=[['</>','WEBSITES'],['AI','ASSISTANT'],['3D','SHOWPIECE'],['24h','PREVIEW']];
+const tileGeo=new THREE.BoxGeometry(1.15,1.15,.16);
+const tiles=tileDefs.map((d,i)=>{const side=new THREE.MeshStandardMaterial({color:0x1b1630,emissive:0x2a1a66,emissiveIntensity:.6,roughness:.4});
+  const face=new THREE.MeshStandardMaterial({map:tileTex(d[0],d[1]),emissive:0xffffff,emissiveMap:null,emissiveIntensity:0,roughness:.35});
+  const m=new THREE.Mesh(tileGeo,[side,side,side,side,face,side]);
+  const a=(-0.5+i/3);m.position.set(a*4,1.62+Math.cos(a*2.2)*.42,.4-Math.abs(a)*.6);m.rotation.y=-a*.5;
+  m.userData={face,side,base:m.position.clone(),ph:i*1.3};world.add(m);return m});
+
+// ---- light beams
+const beams=[];const beamGeo=new THREE.PlaneGeometry(.07,1);beamGeo.translate(0,.5,0);
+for(let i=0;i<14;i++){const b=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({color:i%3?0xff5a3c:0xb49cff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  b.rotation.z=i/14*Math.PI*2;world.add(b);beams.push(b)}
+let beamT=99,beamAt=null;
+function fireBeams(tile){if(reduce)return;beamT=0;beamAt=tile.position.clone()}
+
+// ---- hand made of pixel blocks (voxels)
+const cells=[];const add=(x,y,z)=>cells.push([x,y,z]);
+for(let x=0;x<=2;x++)for(let y=-3;y<=-1;y++)for(let z=0;z<2;z++)add(x,y,z);      // wrist
+for(let x=0;x<=3;x++)for(let y=0;y<=4;y++)for(let z=0;z<2;z++)add(x,y,z);        // palm
+for(let y=5;y<=10;y++)for(let z=0;z<2;z++)add(0,y,z);                            // index finger (next to the thumb), pointing
+[1,2].forEach(x=>{add(x,5,0);add(x,5,1);add(x,5,2);add(x,4,2)});                 // middle + ring fingers curled
+add(3,5,0);add(3,5,1);add(3,5,2);                                                // little finger curled
+[[-1,1],[-1,2],[-2,2],[-2,3],[-3,3]].forEach(([x,y])=>{add(x,y,0);add(x,y,1)});  // thumb, out to the side
+const V=.27,cx=1,cy=3;
+const hand=new THREE.Group();world.add(hand);
+const skin=new THREE.MeshStandardMaterial({color:0xf3ede7,roughness:.45,metalness:.05,emissive:0x1a1030,emissiveIntensity:.5});
+const skin2=new THREE.MeshStandardMaterial({color:0xd9d0c8,roughness:.5,emissive:0x1a1030,emissiveIntensity:.5});
+const tipMat=new THREE.MeshStandardMaterial({color:0xff5a3c,emissive:0xff5a3c,emissiveIntensity:.6,roughness:.3});
+const cg=new THREE.BoxGeometry(V*.92,V*.92,V*.92);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const cubes=cells.map(([x,y,z])=>{const tip=x===0&&y===10;const m=new THREE.Mesh(cg,tip?tipMat:((x+y+z)%3?skin:skin2));
+  const home=new THREE.Vector3((x-cx)*V,(y-cy)*V,(z-.5)*V);
+  const dir=new THREE.Vector3(rnd()*.9-.2,rnd()-.5,rnd()-.3).normalize();
+  m.userData={home,start:home.clone().add(dir.multiplyScalar(2.5+rnd()*3.5)),rot:new THREE.Euler(rnd()*6,rnd()*6,rnd()*6),delay:(y+3)/13*.45+rnd()*.12};
+  hand.add(m);return m});
+const tipLocal=new THREE.Vector3((0-cx)*V,(10.5-cy)*V,0);
+
+// ---- floating background pixels
+const dust=[];for(let i=0;i<46;i++){const d=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.12),new THREE.MeshBasicMaterial({color:i%3?0x5b46c9:0xff5a3c,transparent:true,opacity:.7}));
+  d.position.set((rnd()-.5)*20,(rnd()-.5)*12,-3-rnd()*9);d.userData={s:.2+rnd()*.5,o:rnd()*6};S.add(d);dust.push(d)}
+
+// ---- layout
+let mobile=false;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
+  mobile=w<760;
+  if(mobile){world.position.set(0,1.15,0);world.scale.setScalar(Math.min(.6,w/640))}
+  else if(w<1100){world.position.set(2.5,.1,0);world.scale.setScalar(.82)}
+  else{world.position.set(3.25,-.15,0);world.scale.setScalar(.92)}}
+new ResizeObserver(size).observe(cv);size();
+let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(story);
+let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+
+const rest=new THREE.Vector3(.3,-1.1,1.2),tmp=new THREE.Vector3(),tgt=new THREE.Vector3();
+let lastBeam=-1,curTex=1;const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!visible)return;
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  // assemble the hand as the page starts scrolling (and a little on load)
+  const build=Math.max(sm(seg/0.8),reduce?1:sm((t-.3)/2.2)*.35);
+  cubes.forEach(c=>{const u=c.userData,e=sm((build-u.delay)/(1-.57));c.position.lerpVectors(u.start,u.home,e);
+    c.rotation.set(u.rot.x*(1-e),u.rot.y*(1-e),u.rot.z*(1-e))});
+  // where the fingertip should be: resting, then each tile in turn
+  const i=Math.floor(seg),f=seg-i;
+  const tileTip=k=>tmp.copy(tiles[k].userData.base).add(new THREE.Vector3(0,-.78,.32));
+  let a,b,k;
+  if(seg<1){a=rest.clone();b=tileTip(0).clone();k=sm((seg-.35)/.65)}
+  else{const s0=Math.min(i,4)-1,s1=Math.min(i+1,4)-1;a=tileTip(s0).clone();b=tileTip(Math.min(s1,3)).clone();k=i>=4?0:sm((f-.55)/.4)}
+  tgt.lerpVectors(a,b,k);
+  const tap=seg>=1?Math.sin(Math.PI*clamp((f-.04)/.34)):0;
+  tgt.z+=tap*.28;tgt.y+=tap*.12;
+  if(!reduce)tgt.y+=Math.sin(t*1.3)*.05;
+  hand.rotation.set(-.12+my*.1,(-.25+mx*.3)+(seg<1?.35*(1-seg):0),-(tgt.x)*.06);
+  hand.updateMatrixWorld();
+  const off=tipLocal.clone().applyEuler(hand.rotation);
+  hand.position.lerp(tgt.clone().sub(off),seg<1?1:.25);
+  // active tile glow + beams
+  const act=seg>=.6?Math.min(Math.max(Math.round(seg)-1,0),3):-1;
+  tiles.forEach((m,j)=>{const on=j===act;const u=m.userData;
+    u.face.emissiveIntensity+=((on?.35:0)-u.face.emissiveIntensity)*.12;u.side.emissiveIntensity+=((on?1.6:.5)-u.side.emissiveIntensity)*.12;
+    const s=1+(on?.14:0);m.scale.lerp(tmp.set(s,s,s),.12);
+    m.position.y=u.base.y+(reduce?0:Math.sin(t*.9+u.ph)*.06);
+    m.rotation.x=(reduce?0:Math.sin(t*.7+u.ph)*.06)+my*.08});
+  if(act>=0){hot.intensity+=(3-hot.intensity)*.1;hot.position.lerp(tiles[act].position.clone().add(new THREE.Vector3(0,-.4,1)).add(world.position),.1)}else hot.intensity*=.9;
+  if(seg>=1&&tap>.92&&lastBeam!==i){lastBeam=i;fireBeams(tiles[Math.min(i-1,3)])}
+  if(seg<.9)lastBeam=-1;
+  beamT+=dt;beams.forEach((bm,j)=>{if(!beamAt||beamT>1.4){bm.material.opacity=0;return}
+    const e=beamT/1.4;bm.position.copy(beamAt);bm.position.z-=.1;bm.scale.set(1,.4+e*(3.5+(j%4)),1);bm.rotation.z=j/14*Math.PI*2+e*.3;bm.material.opacity=(1-e)*.85});
+  // curved screen: shows the example for the current step
+  const s=Math.round(seg);
+  if(texs[s]&&s!==curTex&&screenMat.opacity<.05){screenMat.map=texs[s];screenMat.needsUpdate=true;curTex=s}
+  const so=texs[s]&&s===curTex?clamp(1-Math.abs(seg-s)*2.4)*.95:0;
+  screenMat.opacity+=(so-screenMat.opacity)*.15;frameMat.opacity=screenMat.opacity*.55;
+  screen.rotation.y=mx*.12;frame.rotation.y=screen.rotation.y;
+  if(!reduce)dust.forEach(d=>{d.position.y+=Math.sin(t*d.userData.s+d.userData.o)*.003;d.rotation.x+=.004;d.rotation.y+=.005});
+  C.position.x+=(mx*.6-C.position.x)*.05;C.position.y+=(-my*.4-C.position.y)*.05;C.lookAt(0,0,0);
+  R.render(S,C)})();
+}
+}
+</script>
+
+</body>
+</html>

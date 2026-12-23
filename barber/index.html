@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blade and Co. Barbers</title>
+<meta name="claude:search" content="Example website for a made-up local barber shop called Blade and Co. Barbers. It shows services with prices, opening hours, a booking form, where to find the shop and contact details. Dark cinematic design with a 3D spinning barber pole and chrome scissors, razor and comb that come forward as you scroll, then a light price board, hours and booking form. A portfolio sample of a small business website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE occasion: a confident local shop window
+   IDEA a classic barbershop window: painted sign lettering, striped pole, a chair in the light
+   PICTURE an illustrated chair and pole in a lit window, full width under the sign
+   COLOUR barber red ground band, white, near-black ink; night is the shop after closing
+   TYPE Oswald (sign painting) + Inter
+   LAYOUT sign across top, scene below, then price board, hours, booking; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121011);--ink:light-dark(#151214,#f3efef);--red:light-dark(#c8102e,#e0273f);--soft:light-dark(#f6efe9,#1d191a);--line:light-dark(#e3d9d3,#332c2d);--mute:light-dark(#5c5354,#b9b0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.demo{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.cpbar{background:#111;color:#eee;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;padding:9px 14px}.cpbar b{color:#fff}.cpbar a{color:#ffd34d;font-weight:700;text-decoration:none;white-space:nowrap}</style><div class="cpbar"><b>Example site by Corner Pixel</b> · the shop is made up · this is a <b>one-page site</b> + 3D + online booking. A full site has separate pages (menu, gallery, about, contact). <a href="/#prices">See prices →</a></div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(14,12,13,.92);backdrop-filter:blur(8px);color:#f3efef}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;text-decoration:none}
+.logo b{color:var(--red)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:600;font-size:15px}
+nav .btn{min-height:40px;font-size:15px}
+@media(max-width:600px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#story">Blade <b>&amp;</b> Co.</a>
+<ul><li><a href="#prices">Prices</a></li><li><a href="#hours">Hours</a></li><li><a href="#find">Find us</a></li></ul>
+<a class="btn" href="#book">Book a cut</a>
+</div></nav>
+
+<style>
+#story{position:relative;height:440vh;background:#0e0c0d;color:#f3efef}
+#story .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+#story .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 55% at 72% 50%,rgba(200,16,46,.28),transparent 70%),radial-gradient(35% 40% at 85% 75%,rgba(31,60,136,.25),transparent 70%)}
+.panel{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:min(560px,46vw);opacity:0;pointer-events:none;transition:opacity .25s}
+.panel.on{pointer-events:auto}
+.panel .k{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ff5468;margin-bottom:14px}
+.panel .k i{display:inline-block;width:26px;height:2px;background:#ff5468}
+.panel h1{font-size:clamp(48px,7vw,96px);text-transform:uppercase;letter-spacing:.01em}
+.panel h2{font-size:clamp(38px,5.4vw,72px);text-transform:uppercase;letter-spacing:.01em}
+.panel h1 em,.panel h2 em{font-style:normal;color:#ff5468}
+.panel p{font-size:18px;color:#d6cfcf;margin:16px 0 22px;max-width:30em}
+.panel .price{font-family:Oswald,sans-serif;font-size:26px}
+.panel .price small{font-family:Inter,sans-serif;font-size:15px;color:#a99f9f;margin-left:6px}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap}
+.panel .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:#c9c0c0}
+.panel .facts b{display:block;font-family:Oswald,sans-serif;font-size:28px;color:#fff;font-weight:500}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #f3efef;color:#f3efef;font-weight:600;text-decoration:none}
+.prog{position:absolute;z-index:3;right:max(3vw,14px);top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.prog span{width:8px;height:8px;border-radius:50%;background:#3a3335;transition:background .2s,transform .2s}
+.prog span.on{background:#ff5468;transform:scale(1.35)}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#a99f9f;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+.cue b{width:2px;height:28px;background:linear-gradient(#ff5468,transparent);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.nogl #story{height:auto}.nogl #story .stick{position:relative;height:auto;padding:96px max(5vw,16px)}
+.nogl .panel{position:relative;top:auto;transform:none;opacity:1;max-width:640px;margin:0 0 64px;pointer-events:auto}
+@media(max-width:760px){
+  #story .stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(14,12,13,0),rgba(14,12,13,.95) 42%);pointer-events:none;z-index:1}
+  .panel{left:16px;right:16px;top:auto;bottom:max(36px,5svh);transform:none;max-width:none}
+  .panel p{font-size:16px;margin:10px 0 14px}
+  .panel h1{font-size:clamp(40px,11vw,54px)}.panel h2{font-size:clamp(32px,9vw,44px)}
+  .panel .facts{gap:18px;margin-top:16px}.panel .facts b{font-size:22px}
+  .prog{top:84px;transform:none}.cue{display:none}
+}
+</style>
+<section id="story" aria-label="Blade and Co. Barbers">
+<div class="stick">
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<div class="panel" data-i="0">
+<span class="k"><i></i>Blade &amp; Co. · Sutton High Street</span>
+<h1>Sharp cuts on the <em>high street</em></h1>
+<p>Skin fades, beard trims and classic cuts. Book online in a minute, or just walk in.</p>
+<div class="row"><a class="btn" href="#book">Book your chair</a><a class="ghost" href="#prices">See prices</a></div>
+<div class="facts"><div><b>£18</b>Men's cut</div><div><b>7 days</b>Open every week</div><div><b>Walk-ins</b>Always welcome</div></div>
+</div>
+<div class="panel" data-i="1">
+<span class="k"><i></i>01 · Cuts</span>
+<h2>Fades, classics &amp; <em>kids' cuts</em></h2>
+<p>Scissor or clipper, finished with a sharp line-up and a hot towel. Under 12s get £3 off, Monday to Thursday.</p>
+<div class="price">from £14 <small>kids' cut · men's cut £18</small></div>
+</div>
+<div class="panel" data-i="2">
+<span class="k"><i></i>02 · Beards</span>
+<h2>Beard trims &amp; <em>hot towel shaves</em></h2>
+<p>Straight razor, two hot towels and ten quiet minutes. Shape, line-up and beard oil included.</p>
+<div class="price">from £10 <small>beard trim · hot towel shave £22</small></div>
+</div>
+<div class="panel" data-i="3">
+<span class="k"><i></i>03 · Book</span>
+<h2>Book in a minute, or <em>walk in</em></h2>
+<p>Pick a time online and we'll text you to confirm. Open seven days, late till 8pm Thursday and Friday.</p>
+<div class="row"><a class="btn" href="#book">Book a chair</a><a class="ghost" href="#hours">Opening hours</a></div>
+</div>
+<div class="prog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="cue" aria-hidden="true">Scroll<b></b></div>
+</div>
+</section>
+
+<style>
+.prices .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+.prices h2,.hours h2,.book h2,.find h2{font-size:clamp(32px,4.4vw,48px)}
+.prices .lead{color:var(--mute);margin:12px 0 0}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px}
+.board li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.board h3{font-size:22px;font-weight:500}
+.board .p{font-family:Oswald,sans-serif;font-size:22px;color:var(--red);white-space:nowrap}
+.board small{grid-column:1/-1;color:var(--mute);font-size:14px}
+@media(max-width:760px){.prices .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band prices" id="prices"><div class="wrap">
+<div><h2>Price list</h2><p class="lead">Card or cash. Under 12s get £3 off any cut, Monday to Thursday.</p></div>
+<ul class="board" id="board"></ul>
+</div></section>
+
+<style>
+.hours{background:var(--soft)}
+.hours .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.week{display:grid;gap:6px;margin-top:20px}
+.day{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:16px;padding:6px 10px;border-radius:10px}
+.day.today{background:var(--red);color:#fff;font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--line);position:relative}
+.bar i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--ink)}
+.day.today .bar{background:rgba(255,255,255,.3)}.day.today .bar i{background:#fff}
+.day span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+.note h3{font-size:26px;margin-bottom:8px}
+.note p{margin:0 0 10px}
+@media(max-width:760px){.hours .wrap{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:5.5em minmax(0,1fr) auto}}
+</style>
+<section class="band hours" id="hours"><div class="wrap">
+<div><h2>Opening hours</h2><div class="week" id="week"></div></div>
+<div class="note">
+<h3>Busy times</h3>
+<p>Saturday mornings fill up fast. Book ahead, or come in after 3pm on a weekday for the shortest wait.</p>
+<p>Running late? Call us and we'll hold your slot for 10 minutes.</p>
+</div>
+</div></section>
+
+<style>
+.book .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--soft);padding:clamp(18px,3vw,32px);border-radius:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#done{grid-column:1/-1;margin:0;font-weight:600;color:var(--red);min-height:1.5em}
+@media(max-width:760px){.book .wrap,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band book" id="book"><div class="wrap">
+<div><h2>Book a chair</h2><p class="demo" style="font-size:15px;margin-top:12px">Pick a service and a time. We'll text you to confirm.</p></div>
+<form id="f" novalidate>
+<label>Service<select id="svc"></select></label>
+<label>Day<select id="dayp"></select></label>
+<div class="full"><span style="font-weight:600;font-size:15px">Time</span><div class="slots" id="slots" style="margin-top:6px"></div></div>
+<label>Your name<input id="nm" autocomplete="name" placeholder="Jordan Smith"></label>
+<label>Mobile<input id="ph" type="tel" autocomplete="tel" placeholder="07700 900123"></label>
+<div class="full"><button class="btn" type="submit">Request booking</button></div>
+<p id="done" role="status"></p>
+</form>
+</div></section>
+
+<style>
+.find .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:24px}
+.find .card{border-top:4px solid var(--red);padding-top:16px}
+.find h3{font-size:22px;margin-bottom:6px}
+.find p{margin:0}
+@media(max-width:760px){.find .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:#151214;color:#f3efef;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<section class="band find" id="find"><div style="max-width:1240px;margin:0 auto">
+<h2>Find us</h2>
+<div class="wrap" style="margin-left:0;margin-right:0">
+<div class="card"><h3>Address</h3><p>12 High Street<br>Sutton SM1 0AA</p></div>
+<div class="card"><h3>Call or text</h3><p>020 7946 0123</p></div>
+<div class="card"><h3>Getting here</h3><p>Two minutes from Sutton station. Free parking on Sunday.</p></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<span>© Blade &amp; Co. Barbers</span>
+<span>Example website. The business, address and phone number are made up. Site by <a href="/">Corner Pixel</a>.</span>
+</div></footer>
+
+<script>
+{
+const svcs=[["Men's cut","£18","Scissor or clipper, wash and style",30],["Skin fade","£20","Foil-shaver finish, sharp line-up",40],["Kids' cut","£14","Under 12s",25],["Beard trim","£10","Shape, line-up and hot towel",20],["Cut and beard","£26","The full works",50],["Hot towel shave","£22","Straight razor, two towels",35]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('board').innerHTML=svcs.map(s=>`<li><h3>${esc(s[0])}</h3><span class="p">${s[1]}</span><small>${esc(s[2])} · ${s[3]} min</small></li>`).join('');
+const hrs=[["Monday",9,19],["Tuesday",9,19],["Wednesday",9,19],["Thursday",9,20],["Friday",9,20],["Saturday",8,18],["Sunday",10,16]];
+const fmt=h=>(h>12?h-12:h)+(h>=12?"pm":"am");
+const today=(new Date().getDay()+6)%7;
+document.getElementById('week').innerHTML=hrs.map((d,i)=>`<div class="day${i===today?' today':''}"><span>${d[0]}</span><span class="bar"><i style="left:${(d[1]-7)/14*100}%;right:${(21-d[2])/14*100}%"></i></span><span>${fmt(d[1])} to ${fmt(d[2])}</span></div>`).join('');
+document.getElementById('svc').innerHTML=svcs.map((s,i)=>`<option value="${i}">${esc(s[0])} · ${s[1]}</option>`).join('');
+const dp=document.getElementById('dayp');
+const opts=[];for(let k=0;k<7;k++){const d=new Date();d.setDate(d.getDate()+k);opts.push(`<option value="${k}">${k===0?'Today':k===1?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</option>`)}
+dp.innerHTML=opts.join('');
+let pick=null;
+const slots=document.getElementById('slots');
+const draw=()=>{const k=+dp.value;const d=new Date();d.setDate(d.getDate()+k);const h=hrs[(d.getDay()+6)%7];const t=[];for(let x=h[1];x<h[2];x++){t.push(x+':00');t.push(x+':30')}
+const taken=new Set(t.filter((_,i)=>(i*7+k*3)%5===0));
+slots.innerHTML=t.map(s=>`<button type="button" ${taken.has(s)?'disabled style="opacity:.35;text-decoration:line-through"':''} aria-pressed="${s===pick}">${s}</button>`).join('')};
+slots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;pick=b.textContent;draw()});
+dp.addEventListener('change',()=>{pick=null;draw()});
+draw();
+const done=document.getElementById('done');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+if(!pick){done.textContent='Choose a time first.';return}
+if(!nm||ph.replace(/\D/g,'').length<10){done.textContent='Add your name and a mobile number.';return}
+done.textContent=`Thanks ${nm}. This is a demo site, so nothing was booked, but a real one would text you to confirm ${pick} ${dp.options[dp.selectedIndex].text.toLowerCase()}.`});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const story=document.getElementById('story'),cv=document.getElementById('stage');
+const panels=[...story.querySelectorAll('.panel')],dots=[...story.querySelectorAll('.prog span')],cue=story.querySelector('.cue');
+const N=panels.length-1,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=t=>{t=clamp(t);return t*t*(3-2*t)};
+let seg=0;
+function readScroll(){const r=story.getBoundingClientRect();seg=clamp(-r.top/(r.height-innerHeight))*N;
+  panels.forEach((p,i)=>{const o=clamp(1-Math.abs(seg-i)*2.2);p.style.opacity=o;p.classList.toggle('on',o>.5)});
+  const s=Math.round(seg);dots.forEach((d,i)=>d.classList.toggle('on',i===s));cue.style.opacity=seg<.12?1:0}
+addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);readScroll();
+let gl=null;try{gl=window.THREE&&(cv.getContext('webgl')||cv.getContext('experimental-webgl'))}catch(e){}
+if(!gl){document.documentElement.classList.add('nogl')}else{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();
+const C=new THREE.PerspectiveCamera(34,1,.1,100);C.position.set(0,0,10);
+
+// studio reflections for chrome
+const envScene=new THREE.Scene();
+{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#2a2526');gr.addColorStop(.5,'#0c0a0b');gr.addColorStop(1,'#1a1213');g.fillStyle=gr;g.fillRect(0,0,512,256);
+ g.fillStyle='#fff';g.fillRect(60,40,70,150);g.fillRect(330,30,40,170);g.fillStyle='#ff4a5e';g.fillRect(200,60,30,120);g.fillStyle='#6f8cff';g.fillRect(440,70,24,110);
+ const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;envScene.background=t}
+const pm=new THREE.PMREMGenerator(R);const env=pm.fromScene(envScene,.02).texture;S.environment=env;
+
+S.add(new THREE.AmbientLight(0xffffff,.25));
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,6,8);S.add(key);
+const redL=new THREE.PointLight(0xff2e48,2.2,16);redL.position.set(-4,1,3);S.add(redL);
+const blueL=new THREE.PointLight(0x4f6dff,1.6,16);blueL.position.set(5,-2,2);S.add(blueL);
+const world=new THREE.Group();S.add(world);
+const chrome=new THREE.MeshStandardMaterial({color:0xe8ebef,metalness:1,roughness:.18});
+const black=new THREE.MeshStandardMaterial({color:0x141214,metalness:.2,roughness:.45});
+const red=new THREE.MeshStandardMaterial({color:0xc8102e,metalness:.3,roughness:.35});
+
+// barber pole
+const pole=new THREE.Group();world.add(pole);
+const sc=document.createElement('canvas');sc.width=256;sc.height=512;{const g=sc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,512);
+ g.save();g.translate(128,256);g.rotate(-.6);for(let i=-12;i<12;i++){g.fillStyle=i%2?'#c8102e':'#1f3c88';g.fillRect(-500,i*64,1000,i%2?30:18)}g.restore()}
+const stripes=new THREE.CanvasTexture(sc);stripes.wrapS=stripes.wrapT=THREE.RepeatWrapping;stripes.repeat.set(1,2);stripes.encoding=THREE.sRGBEncoding;
+const core=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,3.2,48,1,true),new THREE.MeshStandardMaterial({map:stripes,roughness:.4,emissive:0xffffff,emissiveMap:stripes,emissiveIntensity:.25}));pole.add(core);
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,3.2,48,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.14,roughness:.05,metalness:0}));pole.add(glass);
+[1.72,-1.72].forEach(y=>{const cap=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.26,48),chrome);cap.position.y=y;pole.add(cap)});
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.34,32,24),chrome);ball.position.y=2.05;pole.add(ball);
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.7,24),chrome);stem.position.y=-2.15;pole.add(stem);
+pole.position.set(.6,0,-.6);
+
+// scissors
+function bladeGeo(){const s=new THREE.Shape();s.moveTo(0,-.05);s.lineTo(1.55,-.01);s.quadraticCurveTo(1.62,.02,1.5,.05);s.lineTo(0,.09);s.lineTo(-.1,.02);s.closePath();
+  return new THREE.ExtrudeGeometry(s,{depth:.035,bevelEnabled:true,bevelThickness:.01,bevelSize:.012,bevelSegments:2})}
+const scissors=new THREE.Group();const bg=bladeGeo();
+const half=(flip)=>{const h=new THREE.Group();const b=new THREE.Mesh(bg,chrome);if(flip){b.scale.y=-1}h.add(b);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.55,.07,.04),chrome);arm.position.set(-.32,flip?-.06:.06,.02);arm.rotation.z=flip?.35:-.35;h.add(arm);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.2,.05,16,40),flip?black:red);ring.position.set(-.72,flip?-.26:.26,.02);h.add(ring);
+  h.position.z=flip?.045:0;return h};
+const sA=half(false),sB=half(true);scissors.add(sA,sB);
+const screw=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.14,16),chrome);screw.rotation.x=Math.PI/2;screw.position.z=.04;scissors.add(screw);
+world.add(scissors);
+
+// comb
+const comb=new THREE.Group();const spine=new THREE.Mesh(new THREE.BoxGeometry(1.7,.22,.06),black);comb.add(spine);
+const tooth=new THREE.BoxGeometry(.035,.32,.05);for(let i=0;i<30;i++){const t=new THREE.Mesh(tooth,black);t.position.set(-.8+i*.055,-.27-(i>14?0:.0),0);comb.add(t)}
+world.add(comb);
+
+// straight razor
+const razor=new THREE.Group();
+{const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(1.1,0);s.quadraticCurveTo(1.25,.02,1.25,.18);s.lineTo(1.2,.32);s.lineTo(.05,.26);s.closePath();
+ const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.03,bevelEnabled:true,bevelThickness:.008,bevelSize:.01,bevelSegments:2}),chrome);
+ const bladePivot=new THREE.Group();bladePivot.add(blade);razor.add(bladePivot);razor.userData.blade=bladePivot;
+ const handle=new THREE.Mesh(new THREE.BoxGeometry(1.35,.2,.09),new THREE.MeshStandardMaterial({color:0x3b2016,roughness:.5,metalness:.1}));handle.position.set(-.62,.12,-.02);razor.add(handle);
+ const pin=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.16,12),chrome);pin.rotation.x=Math.PI/2;pin.position.set(.02,.13,.02);razor.add(pin)}
+world.add(razor);
+
+// floating sparks
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const dust=[];for(let i=0;i<50;i++){const d=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.06),new THREE.MeshBasicMaterial({color:i%3?0xff3b52:0x5a73ff,transparent:true,opacity:.7}));
+ d.position.set((rnd()-.5)*18,(rnd()-.5)*10,-2-rnd()*8);d.userData={s:.2+rnd()*.5,o:rnd()*6};S.add(d);dust.push(d)}
+
+// where each tool sits: [home, focus]
+const tools=[
+ {g:scissors,home:[-1.55,1.05,.4],homeR:[.2,-.3,.5],step:1},
+ {g:razor,home:[-1.3,-1.25,.7],homeR:[-.2,.4,-.25],step:2},
+ {g:comb,home:[1.9,-.95,.5],homeR:[.25,-.5,.35],step:9}];
+const focus=new THREE.Vector3(-.4,.05,2.4),tmpV=new THREE.Vector3();
+
+let mobile=false;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();mobile=w<760;
+ if(mobile){world.position.set(0,1.05,0);world.scale.setScalar(Math.min(.58,w/660))}
+ else if(w<1100){world.position.set(2.3,0,0);world.scale.setScalar(.85)}else{world.position.set(2.9,0,0);world.scale.setScalar(1)}}
+new ResizeObserver(size).observe(cv);size();
+let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(story);
+let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+
+ // colours were picked as on-screen (sRGB) values: convert once so they show true
+ {const seen=new Set();S.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{if(seen.has(m))return;seen.add(m);
+   if(m.color&&!m.map)m.color.convertSRGBToLinear();if(m.emissive&&!m.emissiveMap)m.emissive.convertSRGBToLinear()})})}
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!visible)return;
+ const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ stripes.offset.y-=dt*(reduce?0:.18);
+ const intro=reduce?1:sm(t/1.4);
+ // pole: big and centred on the last step
+ const pf=sm(1-Math.abs(seg-3)*1.6);
+ pole.rotation.y=t*.3*(reduce?0:1);pole.position.set(.6-pf*.8,-pf*.1,-.6+pf*.5);pole.scale.setScalar((.6+.4*intro)*(1+pf*.06));
+ tools.forEach((o,i)=>{const f=sm(1-Math.abs(seg-o.step)*1.6);const g=o.g;
+   const hx=o.home[0],hy=o.home[1]+(reduce?0:Math.sin(t*.9+i*2)*.08),hz=o.home[2];
+   const away=pf*.8+(seg>.5&&f<.1?.15:0);
+   tmpV.set(hx+(hx>0?away:-away),hy,hz-away*1.5).lerp(focus,f);
+   g.position.lerp(tmpV,.12);
+   const sc=(.85+.15*intro)*(1+f*.55)*(1-away*.25);g.scale.lerp(tmpV.set(sc,sc,sc),.12);
+   g.rotation.x+=((o.homeR[0]*(1-f)+my*.2)-g.rotation.x)*.08;
+   g.rotation.y+=((o.homeR[1]*(1-f)+(f?Math.sin(t*.6)*.25:0)+mx*.3)-g.rotation.y)*.08;
+   g.rotation.z+=((o.homeR[2]*(1-f)+(i===1?-.15:0)*f)-g.rotation.z)*.08});
+ // scissors snip when in focus, razor opens
+ const sf=sm(1-Math.abs(seg-1)*1.6);const open=.06+(.32+(reduce?0:Math.sin(t*5)*.18))*sf+.18*(1-sf);
+ sA.rotation.z=open;sB.rotation.z=-open;
+ const rf=sm(1-Math.abs(seg-2)*1.6);razor.userData.blade.rotation.z=-(.15+2.2*(1-rf))*0+(1-rf)*-.9;
+ redL.intensity=2.2+sf*1.5;blueL.intensity=1.6+rf*1.5;
+ if(!reduce)dust.forEach(d=>{d.position.y+=Math.sin(t*d.userData.s+d.userData.o)*.003;d.rotation.x+=.004;d.rotation.y+=.005});
+ C.position.x+=(mx*.5-C.position.x)*.05;C.position.y+=(-my*.35-C.position.y)*.05;C.lookAt(0,0,0);
+ R.render(S,C)})();
+}
+}
+</script>
+
+<style>
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+{const els=[...document.querySelectorAll('main > section, body > section:not(#story)')];
+ if('IntersectionObserver' in window){els.forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(e=>io.observe(e))}}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal and Stem Florist</title>
+<meta name="claude:search" content="Example website for a made-up florist called Petal and Stem. A 3D bouquet of tulips in a vase that you can spin, a shop of bouquets with prices and occasion filters, same-day delivery areas and cut-off time, an order request form, opening hours and contact details. Blush pink and deep green design. A portfolio sample of a 3D small business website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: a gentle, joyful flower shop
+   IDEA a shop window with one perfect bouquet under a spotlight
+   PICTURE a 3D bouquet of tulips in a glass-green vase, spinning slowly, drag to turn
+   COLOUR blush pink ground, deep stem green, white; one hot pink accent
+   TYPE DM Serif Display + Inter
+   LAYOUT title left, bouquet right; phones: bouquet on top, title below */
+:root{color-scheme:light;--bg:#ffffff;--ink:#17261d;--pink:#f8d6dc;--hot:#e2386b;--green:#1f4a33;--soft:#fdf1f3;--line:#ecdfe2;--mute:#5b6b61}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--green);border:2px solid var(--green)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chips button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h2{font-size:clamp(34px,4.6vw,54px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.cpbar{background:#111;color:#eee;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;padding:9px 14px}.cpbar b{color:#fff}.cpbar a{color:#ffd34d;font-weight:700;text-decoration:none;white-space:nowrap}</style><div class="cpbar"><b>Example site by Corner Pixel</b> · the shop is made up · this is a <b>one-page site</b> + 3D + AI assistant. A full site has separate pages (menu, gallery, about, contact). <a href="/#prices">See prices →</a></div>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:"DM Serif Display",serif;font-size:24px;text-decoration:none;color:var(--green)}
+.logo i{font-style:normal;color:var(--hot)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#top">Petal <i>&amp;</i> Stem</a>
+<ul><li><a href="#shop">Bouquets</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#visit">Visit</a></li></ul>
+<a class="btn" href="#order">Order flowers</a>
+</div></nav>
+
+<style>
+.hero{background:var(--pink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:min(86svh,760px)}
+.hero .copy{padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(32px,5vw,64px) 0;position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,6.4vw,84px);color:var(--green)}
+.hero p{font-size:18px;margin:18px 0 24px;max-width:28em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.badge b{color:var(--hot)}
+.scene{position:relative;height:100%;min-height:440px}
+#stage{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.spin{position:absolute;right:16px;bottom:16px;font-size:13px;color:var(--green);background:rgba(255,255,255,.75);border-radius:999px;padding:5px 12px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.scene{order:-1;min-height:min(95vw,420px)}.hero .copy{padding:8px 0 40px}}
+@media(max-width:800px){.hero{padding:0 16px}}
+@media(min-width:801px){.hero{padding-left:max(5vw,16px)}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div class="copy">
+<span class="badge">Order by <b>1pm</b> for same-day delivery</span>
+<h1>Fresh flowers, made with love in Sutton</h1>
+<p>Hand-tied bouquets for birthdays, thank-yous and just because. Delivered across Sutton, Cheam and Carshalton.</p>
+<div class="cta"><a class="btn" href="#shop">See bouquets</a><a class="btn alt" href="#order">Ask for something special</a></div>
+</div>
+<div class="scene"><canvas id="stage" aria-label="A 3D bouquet of pink and white tulips in a green vase. Drag to turn it."></canvas><span class="spin">Drag to turn the bouquet</span></div>
+</div></header>
+
+<style>
+.shop .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green);font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.bq{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.bq .art{aspect-ratio:4/3;display:block;width:100%}
+.bq div{padding:14px 16px 18px}
+.bq h3{font-size:22px}
+.bq p{margin:4px 0 10px;color:var(--mute);font-size:15px}
+.bq .row{display:flex;justify-content:space-between;align-items:center}
+.bq .price{font-weight:700;font-size:18px;white-space:nowrap}
+.bq a{font-weight:700;color:var(--hot);text-decoration:none}
+</style>
+<section class="band shop" id="shop"><div class="wrap">
+<div class="head"><h2>Bouquets</h2><div class="chips" id="chips"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.delivery{background:var(--green);color:#fff}
+.delivery .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.delivery p{color:#d8e6dc}
+.areas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.areas li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.2);padding:10px 0;font-size:17px}
+.areas b{white-space:nowrap;color:var(--pink)}
+.cutoff{font-family:"DM Serif Display",serif;font-size:clamp(26px,3vw,34px);color:#fff;margin:14px 0 0}
+@media(max-width:760px){.delivery .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band delivery" id="delivery"><div class="wrap">
+<div><h2>Same-day delivery</h2><p class="cutoff" id="cut"></p><p>Order before 1pm, Monday to Saturday, and we deliver the same afternoon. Orders after 1pm arrive the next day.</p></div>
+<ul class="areas">
+<li><span>Sutton town centre</span><b>Free</b></li>
+<li><span>Cheam, Belmont</span><b>£4.95</b></li>
+<li><span>Carshalton, Wallington</span><b>£4.95</b></li>
+<li><span>Morden, Worcester Park</span><b>£6.95</b></li>
+<li><span>Collect from the shop</span><b>Free</b></li>
+</ul>
+</div></section>
+
+<style>
+.order .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--soft);padding:clamp(18px,3vw,30px);border-radius:20px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+#msg{grid-column:1/-1;margin:0;font-weight:700;color:var(--hot);min-height:1.5em}
+@media(max-width:760px){.order .wrap,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band order" id="order"><div class="wrap">
+<div><h2>Order flowers</h2><p style="color:var(--mute);margin-top:12px">Pick a bouquet or tell us what you'd like. We'll confirm by email within the hour during opening times.</p></div>
+<form id="f" novalidate>
+<label>Bouquet<select id="pick"></select></label>
+<label>Delivery date<input id="dt" type="date"></label>
+<label>Your name<input id="nm" autocomplete="name" placeholder="Sam Taylor"></label>
+<label>Email<input id="em" type="email" autocomplete="email" placeholder="sam@example.com"></label>
+<label class="full">Card message<textarea id="card" rows="3" placeholder="Happy birthday Mum, love Sam x"></textarea></label>
+<div class="full"><button class="btn" type="submit">Send order request</button></div>
+<p id="msg" role="status"></p>
+</form>
+</div></section>
+
+<style>
+.visit{background:var(--soft)}
+.visit .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:24px}
+.visit .card{border-top:4px solid var(--hot);padding-top:14px}
+.visit h3{font-size:22px;margin-bottom:6px}
+.visit p{margin:0}
+.visit table{border-collapse:collapse;width:100%}.visit td{padding:2px 0}.visit td:last-child{text-align:right;white-space:nowrap}
+@media(max-width:760px){.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#e6efe9;padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<section class="band visit" id="visit"><div style="max-width:1240px;margin:0 auto">
+<h2>Visit the shop</h2>
+<div class="wrap" style="margin-left:0;margin-right:0">
+<div class="card"><h3>Address</h3><p>8 Cheam Road<br>Sutton SM1 0ZZ</p></div>
+<div class="card"><h3>Opening hours</h3><table><tr><td>Mon to Fri</td><td>8:30am to 6pm</td></tr><tr><td>Saturday</td><td>8:30am to 5pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
+<div class="card"><h3>Contact</h3><p>020 7946 0789<br>hello@petalandstem.example</p></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© Petal &amp; Stem</span><span>Example website. The florist, address and contact details are made up. Site by <a href="/">Corner Pixel</a>.</span></div></footer>
+
+<script>
+{
+const B=[["Pink Tulip Hand-Tie","Fifteen pink and white tulips, wrapped in kraft paper",35,"birthday","#f3a3b6","#fff"],
+["Sunday Garden","Roses, stocks and eucalyptus in soft peach",45,"thanks","#f6b48f","#fde3c8"],
+["Big Hug","Our biggest bouquet, with lilies and roses",65,"love","#e2386b","#f8d6dc"],
+["Little Posy","A small posy for a desk or bedside",22,"thanks","#c9b6f2","#fff"],
+["Sunshine","Sunflowers and yellow roses",38,"birthday","#ffcf3f","#fff4c4"],
+["Red Roses x12","A dozen red roses with greenery",55,"love","#b5122e","#f3c1c9"],
+["Get Well Soon","Bright gerberas in a small vase",32,"sympathy","#ff8a3d","#ffe0cc"],
+["White Lilies","Calm white lilies and greenery",48,"sympathy","#f4f4ef","#dfe9e2"]];
+const tags={all:"All",birthday:"Birthday",love:"Love",thanks:"Thank you",sympathy:"Get well and sympathy"};
+let f="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=(c1,c2)=>`<svg class="art" viewBox="0 0 240 180" aria-hidden="true"><rect width="240" height="180" fill="${c2}"/><path d="M95 180 L110 110 L130 110 L145 180Z" fill="#1f4a33"/>${[[-40,-10],[-20,-30],[0,-38],[20,-30],[40,-10],[-28,8],[28,8],[0,-10]].map(([x,y],i)=>`<g transform="translate(${120+x} ${95+y})"><path d="M0 18 Q-3 30 0 40" stroke="#2f6b4a" stroke-width="3" fill="none"/><ellipse rx="15" ry="18" fill="${c1}"/><ellipse rx="9" ry="16" cx="-4" fill="#fff" opacity=".18"/></g>`).join('')}<path d="M80 120 L120 105 L160 120 L150 140 L90 140Z" fill="#c9a77c"/></svg>`;
+const ch=document.getElementById('chips'),gr=document.getElementById('grid');
+const draw=()=>{ch.innerHTML=Object.entries(tags).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${f===k}">${v}</button>`).join('');
+gr.innerHTML=B.filter(b=>f==="all"||b[3]===f).map(b=>`<article class="bq">${art(b[4],b[5])}<div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><div class="row"><span class="price">£${b[2]}</span><a href="#order" data-b="${esc(b[0])}">Order</a></div></div></article>`).join('')};
+ch.addEventListener('click',e=>{const t=e.target.closest('button');if(t){f=t.dataset.f;draw()}});
+const pick=document.getElementById('pick');pick.innerHTML=B.map(b=>`<option>${esc(b[0])} · £${b[2]}</option>`).join('')+'<option>Something special (tell us below)</option>';
+gr.addEventListener('click',e=>{const a=e.target.closest('a[data-b]');if(a){const i=B.findIndex(b=>b[0]===a.dataset.b);if(i>=0)pick.selectedIndex=i}});
+draw();
+const now=new Date(),p=n=>String(n).padStart(2,'0');document.getElementById('dt').value=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}`;
+const left=13*60-(now.getHours()*60+now.getMinutes());
+document.getElementById('cut').textContent=now.getDay()!==0&&left>0?`Order in the next ${Math.floor(left/60)}h ${left%60}m for delivery today`:'Order now for delivery tomorrow';
+const msg=document.getElementById('msg');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim();
+if(!nm||!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Add your name and email.';return}
+msg.textContent=`Thanks ${nm}. This is a demo site, so nothing was ordered, but a real one would email you to confirm.`});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const cv=document.getElementById('stage');
+if(window.THREE){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x000000,0);
+const S=new THREE.Scene();
+const C=new THREE.PerspectiveCamera(34,1,0.1,100);C.position.set(0,2.4,13);C.lookAt(0,1.3,0);
+S.add(new THREE.HemisphereLight(0xffffff,0xf2c3cc,0.9));
+const sun=new THREE.DirectionalLight(0xffffff,0.9);sun.position.set(4,8,6);S.add(sun);
+const back=new THREE.DirectionalLight(0xe2386b,0.35);back.position.set(-6,3,-6);S.add(back);
+const bouquet=new THREE.Group();S.add(bouquet);
+// vase
+const vp=[];for(let i=0;i<=20;i++){const t=i/20;vp.push(new THREE.Vector2(0.55+0.55*Math.sin(t*Math.PI*0.95)-0.15*t,t*2.4-1.6))}
+const vase=new THREE.Mesh(new THREE.LatheGeometry(vp,48),new THREE.MeshPhysicalMaterial({color:0x2f6b4a,roughness:.15,metalness:0,transmission:0,clearcoat:1,opacity:.92,transparent:true,side:THREE.DoubleSide}));
+bouquet.add(vase);
+const water=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.02,32),new THREE.MeshStandardMaterial({color:0xbfe3d0,transparent:true,opacity:.7}));water.position.y=0.25;bouquet.add(water);
+// tulip head from a lathe profile
+const tp=[];for(let i=0;i<=16;i++){const t=i/16;tp.push(new THREE.Vector2(Math.sin(t*Math.PI*0.92)*0.42*(1-0.15*t)+0.02,t*0.95))}
+const headGeo=new THREE.LatheGeometry(tp,7);
+const cols=[0xe2386b,0xf3a3b6,0xffffff,0xf06a92,0xf8d6dc,0xe2386b,0xffffff,0xf3a3b6,0xf06a92];
+const stemMat=new THREE.MeshStandardMaterial({color:0x2f6b4a,roughness:.7});
+const leafMat=new THREE.MeshStandardMaterial({color:0x3d8a5c,roughness:.6,side:THREE.DoubleSide});
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const heads=[];
+cols.forEach((c,i)=>{
+  const a=i/cols.length*Math.PI*2,r=i===0?0:0.55+rnd()*0.35;
+  const top=new THREE.Vector3(Math.cos(a)*r*1.6,2.6+rnd()*0.9-(r*0.3),Math.sin(a)*r*1.6);
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(Math.cos(a)*0.12,-1.2,Math.sin(a)*0.12),new THREE.Vector3(Math.cos(a)*0.3,0.6,Math.sin(a)*0.3),top]);
+  bouquet.add(new THREE.Mesh(new THREE.TubeGeometry(curve,24,0.045,6,false),stemMat));
+  const h=new THREE.Mesh(headGeo,new THREE.MeshStandardMaterial({color:c,roughness:.45,flatShading:true,side:THREE.DoubleSide}));
+  h.position.copy(top);h.lookAt(top.clone().add(top.clone().sub(new THREE.Vector3(0,0.4,0)).normalize()));h.rotateX(Math.PI/2);
+  h.userData={base:h.rotation.clone(),ph:rnd()*6};bouquet.add(h);heads.push(h);
+  if(i%2===0){const lg=new THREE.PlaneGeometry(0.28,1.3,1,6);const pos=lg.attributes.position;
+    for(let k=0;k<pos.count;k++){const y=pos.getY(k);pos.setX(k,pos.getX(k)*(1-Math.abs(y)/0.8));pos.setZ(k,(y+0.65)**2*0.25)}lg.computeVertexNormals();
+    const lf=new THREE.Mesh(lg,leafMat);lf.position.set(Math.cos(a)*0.45,1.05,Math.sin(a)*0.45);lf.rotation.y=-a+Math.PI/2;lf.rotation.z=(rnd()-.5)*.6;bouquet.add(lf)}
+});
+// soft shadow disc
+const sh=new THREE.Mesh(new THREE.CircleGeometry(1.4,32),new THREE.MeshBasicMaterial({color:0x9a5a68,transparent:true,opacity:.18}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.62;S.add(sh);
+bouquet.position.y=-0.2;
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
+let rot=0,vel=reduce?0:0.25,drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x;drag.x=e.clientX;rot+=dx*0.012;vel=dx*0.6}});
+cv.addEventListener('pointerup',()=>{drag=null});
+const clock=new THREE.Clock();
+(function loop(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  if(vis){if(!drag){rot+=vel*dt;vel+=((reduce?0:0.25)-vel)*dt*1.5}
+  bouquet.rotation.y=rot;
+  if(!reduce)heads.forEach(h=>{h.rotation.z=h.userData.base.z+Math.sin(t*1.2+h.userData.ph)*0.04});
+  R.render(S,C)}
+  requestAnimationFrame(loop)})();
+}
+}
+</script>
+
+<!-- AI assistant: enquiries it collects arrive as Netlify form "chat-enquiry" -->
+<form name="chat-enquiry" data-netlify="true" netlify-honeypot="company-site" hidden style="display:none">
+<input name="company-site"><input name="name"><input name="contact"><textarea name="request"></textarea><textarea name="transcript"></textarea>
+</form>
+<script src="/assets/cp-chat.js" defer
+  data-endpoint="https://cornerpixel-chat.nhwong2020lego.workers.dev"
+  data-shop="petal-and-stem"
+  data-name="Petal &amp; Stem"
+  data-accent="#1f4a33"
+  data-greeting="Hi! I'm the Petal & Stem assistant 🌷 Ask me anything: which bouquet suits your budget, whether we can deliver today, or I can take an order request for you."
+  data-suggestions="Can you deliver to Cheam today?|Something for a birthday under £40|Order flowers"
+  data-note="Demo shop by Corner Pixel · AI answers can occasionally be wrong"></script>
+<style>
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+{const els=[...document.querySelectorAll('main > section, body > section:not(#story)')];
+ if('IntersectionObserver' in window){els.forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(e=>io.observe(e))}}
+</script>
+
+</body>
+</html>

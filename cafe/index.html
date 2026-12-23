@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Fern Café</title>
+<meta name="claude:search" content="Example website for a made-up neighbourhood café called Little Fern Café. It has a full menu with prices and filters, opening hours, a table and order enquiry form, and where to find the café. Sunny yellow and deep fern green design with an illustrated coffee cup, croissant and plant on a counter. A portfolio sample of a small business website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: a friendly corner café, warm and sunny
+   IDEA a chalk menu board and a sunny counter: the menu is the main content
+   PICTURE an illustrated counter with a big latte, croissant and a fern, full bleed band
+   COLOUR sunflower yellow ground band, deep fern green ink and fields, tomato accent
+   TYPE Young Serif (shop sign) + Figtree
+   LAYOUT title over a wide counter scene, then menu board with filters, hours, order form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a13);--ink:light-dark(#163222,#eef5ea);--sun:light-dark(#ffcf3f,#e8b62c);--fern:light-dark(#1f4a33,#2f6b4a);--tom:light-dark(#d9452b,#f0654b);--soft:light-dark(#f3f7ef,#162619);--line:light-dark(#dbe5d4,#2a3d2f);--mute:light-dark(#4d6455,#a9bfae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--fern);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chips button:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.cpbar{background:#111;color:#eee;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;padding:9px 14px}.cpbar b{color:#fff}.cpbar a{color:#ffd34d;font-weight:700;text-decoration:none;white-space:nowrap}</style><div class="cpbar"><b>Example site by Corner Pixel</b> · the shop is made up · this is a <b>one-page site</b> + 3D + table booking. A full site has separate pages (menu, gallery, about, contact). <a href="/#prices">See prices →</a></div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(15,34,24,.92);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-family:"Young Serif",serif;font-size:22px;text-decoration:none;color:#f4f1e6}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:#f4f1e6}
+nav .btn{background:#ffcf3f;color:#163222}
+nav .btn{min-height:40px;font-size:15px}
+@media(max-width:600px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#story">Little Fern</a>
+<ul><li><a href="#menu">Menu</a></li><li><a href="#hours">Hours</a></li><li><a href="#visit">Visit</a></li></ul>
+<a class="btn" href="#order">Book or order</a>
+</div></nav>
+
+<style>
+#story{position:relative;height:440vh;background:#0f2218;color:#f4f1e6}
+#story .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+#story .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 55% at 70% 48%,rgba(255,207,63,.22),transparent 70%),radial-gradient(35% 35% at 82% 78%,rgba(217,69,43,.16),transparent 70%)}
+.panel{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:min(560px,46vw);opacity:0;pointer-events:none;transition:opacity .25s}
+.panel.on{pointer-events:auto}
+.panel .k{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffcf3f;margin-bottom:14px}
+.panel .k i{display:inline-block;width:26px;height:2px;background:#ffcf3f}
+.panel h1{font-size:clamp(46px,6.6vw,90px)}
+.panel h2{font-size:clamp(38px,5.2vw,68px)}
+.panel h1 em,.panel h2 em{font-style:normal;color:#ffcf3f}
+.panel p{font-size:18px;color:#d9e3d6;margin:16px 0 22px;max-width:30em}
+.panel .price{font-family:"Young Serif",Georgia,serif;font-size:24px}
+.panel .price small{font-family:Figtree,sans-serif;font-size:15px;color:#a9bfae;margin-left:6px}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap}
+.panel .btn{background:#ffcf3f;color:#163222}
+.panel .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:#c4d3c6}
+.panel .facts b{display:block;font-family:"Young Serif",serif;font-size:26px;color:#fff;font-weight:400}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #f4f1e6;color:#f4f1e6;font-weight:700;text-decoration:none}
+.prog{position:absolute;z-index:3;right:max(3vw,14px);top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.prog span{width:8px;height:8px;border-radius:50%;background:#2c4636;transition:background .2s,transform .2s}
+.prog span.on{background:#ffcf3f;transform:scale(1.35)}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#a9bfae;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+.cue b{width:2px;height:28px;background:linear-gradient(#ffcf3f,transparent);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.nogl #story{height:auto}.nogl #story .stick{position:relative;height:auto;padding:96px max(5vw,16px)}
+.nogl .panel{position:relative;top:auto;transform:none;opacity:1;max-width:640px;margin:0 0 64px;pointer-events:auto}
+@media(max-width:760px){
+  #story .stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(15,34,24,0),rgba(15,34,24,.96) 42%);pointer-events:none;z-index:1}
+  .panel{left:16px;right:16px;top:auto;bottom:max(36px,5svh);transform:none;max-width:none}
+  .panel p{font-size:16px;margin:10px 0 14px}
+  .panel h1{font-size:clamp(38px,10.5vw,50px)}.panel h2{font-size:clamp(32px,9vw,42px)}
+  .panel .facts{gap:18px;margin-top:16px}.panel .facts b{font-size:21px}
+  .prog{top:84px;transform:none}.cue{display:none}
+}
+</style>
+<section id="story" aria-label="Little Fern Café">
+<div class="stick">
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<div class="panel" data-i="0">
+<span class="k"><i></i>Little Fern Café · Morden</span>
+<h1>Good coffee and <em>slow mornings</em></h1>
+<p>Flat whites, fresh bakes and all-day brunch, five minutes from the station.</p>
+<div class="row"><a class="btn" href="#menu">See the menu</a><a class="ghost" href="#order">Book a table</a></div>
+<div class="facts"><div><b>£3.40</b>Flat white</div><div><b>7:30am</b>Open weekdays</div><div><b>Veggie &amp; vegan</b>Every day</div></div>
+</div>
+<div class="panel" data-i="1">
+<span class="k"><i></i>01 · Coffee</span>
+<h2>Single origin, <em>made properly</em></h2>
+<p>Espresso, silky flat whites, oat lattes and iced caramel. Any milk, at no extra cost.</p>
+<div class="price">from £2.40 <small>espresso · flat white £3.40</small></div>
+</div>
+<div class="panel" data-i="2">
+<span class="k"><i></i>02 · Bakes</span>
+<h2>Out of the oven <em>every morning</em></h2>
+<p>Butter croissants, cardamom cinnamon buns and banana bread, baked here before we open.</p>
+<div class="price">from £2.60 <small>butter croissant · cinnamon bun £3.20</small></div>
+</div>
+<div class="panel" data-i="3">
+<span class="k"><i></i>03 · Book</span>
+<h2>Book a table or <em>order ahead</em></h2>
+<p>Tables for up to 8. Order ahead to skip the queue, or ask about cakes for parties.</p>
+<div class="row"><a class="btn" href="#order">Book or order</a><a class="ghost" href="#hours">Opening hours</a></div>
+</div>
+<div class="prog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="cue" aria-hidden="true">Scroll<b></b></div>
+</div>
+</section>
+
+<style>
+.menu .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.menu h2,.hours h2,.order h2,.visit h2{font-size:clamp(32px,4.4vw,48px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--fern);background:transparent;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--fern);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 48px}
+.grp h3{font-size:26px;color:var(--fern);margin:8px 0 4px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:700}
+.item .p{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.item small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--tom);margin-left:6px}
+.empty{color:var(--mute)}
+</style>
+<section class="band menu" id="menu"><div class="wrap">
+<div class="head"><h2>Menu</h2><div class="chips" id="chips"></div></div>
+<div class="cols" id="cols"></div>
+</div></section>
+
+<style>
+.hours{background:var(--fern);color:#eef5ea}
+.hours .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hours table{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--sun);font-weight:700}
+.hours .big{font-family:"Young Serif",serif;font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:16px 0 0}
+@media(max-width:760px){.hours .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hours" id="hours"><div class="wrap">
+<div><h2>Opening hours</h2><p class="big" id="now"></p></div>
+<table><tbody id="tb"></tbody></table>
+</div></section>
+
+<style>
+.order .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--soft);padding:clamp(18px,3vw,32px);border-radius:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Figtree,sans-serif;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+#msg{grid-column:1/-1;margin:0;font-weight:700;color:var(--tom);min-height:1.5em}
+@media(max-width:760px){.order .wrap,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band order" id="order"><div class="wrap">
+<div><h2>Book a table or order ahead</h2><p style="color:var(--mute);margin-top:12px">Tables for up to 8. Order ahead and skip the queue, or ask about cakes for parties.</p></div>
+<form id="f" novalidate>
+<label>What for?<select id="kind"><option>Table booking</option><option>Order ahead to collect</option><option>Celebration cake</option></select></label>
+<label>People<input id="ppl" type="number" min="1" max="8" value="2" inputmode="numeric"></label>
+<label>Date<input id="dt" type="date"></label>
+<label>Time<input id="tm" type="time" value="11:00"></label>
+<label>Your name<input id="nm" autocomplete="name" placeholder="Priya Shah"></label>
+<label>Mobile<input id="ph" type="tel" autocomplete="tel" placeholder="07700 900456"></label>
+<label class="full">Anything else?<textarea id="nt" rows="3" placeholder="High chair needed, oat milk please"></textarea></label>
+<div class="full"><button class="btn" type="submit">Send request</button></div>
+<p id="msg" role="status"></p>
+</form>
+</div></section>
+
+<style>
+.visit .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:24px}
+.visit .card{border-top:4px solid var(--sun);padding-top:16px}
+.visit h3{font-size:22px;margin-bottom:6px}
+.visit p{margin:0}
+@media(max-width:760px){.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:#163222;color:#eef5ea;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<section class="band visit" id="visit"><div style="max-width:1240px;margin:0 auto">
+<h2>Visit us</h2>
+<div class="wrap" style="margin-left:0;margin-right:0">
+<div class="card"><h3>Address</h3><p>4 Station Parade<br>Morden SM4 0ZZ</p></div>
+<div class="card"><h3>Call</h3><p>020 7946 0456</p></div>
+<div class="card"><h3>Good to know</h3><p>Dogs welcome, step-free entrance, free Wi-Fi and a baby-change.</p></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<span>© Little Fern Café</span>
+<span>Example website. The café, address and phone number are made up. Site by <a href="/">Corner Pixel</a>.</span>
+</div></footer>
+
+<script>
+{
+const menu=[
+["Coffee","Espresso","£2.40","Single origin, changes monthly",[]],
+["Coffee","Flat white","£3.40","Double shot, silky milk",[]],
+["Coffee","Oat latte","£3.70","Any milk at no extra cost",["vg"]],
+["Coffee","Iced caramel latte","£4.10","Homemade caramel",[]],
+["Coffee","Hot chocolate","£3.50","With marshmallows on request",[]],
+["Brunch","Full English","£10.50","Eggs, bacon, sausage, beans, mushrooms, toast",[]],
+["Brunch","Smashed avocado","£8.90","Sourdough, chilli, lime, poached eggs",["v"]],
+["Brunch","Shakshuka","£9.50","Baked eggs, peppers, feta, flatbread",["v"]],
+["Brunch","Vegan breakfast","£9.90","Tofu scramble, beans, mushrooms, hash brown",["vg"]],
+["Brunch","Buttermilk pancakes","£8.20","Berries, maple, whipped butter",["v"]],
+["Bakes","Butter croissant","£2.60","Baked here every morning",["v"]],
+["Bakes","Cinnamon bun","£3.20","Cardamom sugar glaze",["v"]],
+["Bakes","Banana bread","£3.00","Toasted with butter",["v"]],
+["Bakes","Orange polenta cake","£3.80","Naturally gluten free",["v","gf"]],
+["Lunch","Chicken pesto toastie","£7.50","Mozzarella, rocket, sourdough",[]],
+["Lunch","Tomato soup","£6.20","With bread, swap for gluten-free",["vg"]],
+["Lunch","Halloumi wrap","£7.90","Hummus, pickled onion, slaw",["v"]]];
+const tags={v:"Veggie",vg:"Vegan",gf:"Gluten free"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let f="all";
+const chips=[["all","Everything"],["v","Veggie"],["vg","Vegan"],["gf","Gluten free"]];
+const ch=document.getElementById('chips'),cols=document.getElementById('cols');
+const draw=()=>{
+ch.innerHTML=chips.map(c=>`<button type="button" data-f="${c[0]}" aria-pressed="${f===c[0]}">${c[1]}</button>`).join('');
+const list=menu.filter(m=>f==="all"||m[4].includes(f)||(f==="v"&&m[4].includes("vg")));
+const groups=[...new Set(list.map(m=>m[0]))];
+cols.innerHTML=groups.length?groups.map(g=>`<div class="grp"><h3>${g}</h3>${list.filter(m=>m[0]===g).map(m=>`<div class="item"><b>${esc(m[1])}${m[4].map(t=>`<span class="tag">${tags[t]}</span>`).join('')}</b><span class="p">${m[2]}</span><small>${esc(m[3])}</small></div>`).join('')}</div>`).join(''):'<p class="empty">Nothing matches that filter.</p>'};
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;draw()});
+draw();
+const hrs=[["Monday",7.5,16],["Tuesday",7.5,16],["Wednesday",7.5,16],["Thursday",7.5,16],["Friday",7.5,17],["Saturday",8,17],["Sunday",9,15]];
+const fmt=h=>{const m=h%1?':30':'';const H=Math.floor(h);return (H>12?H-12:H)+m+(H>=12?'pm':'am')};
+const now=new Date(),di=(now.getDay()+6)%7,hr=now.getHours()+now.getMinutes()/60;
+document.getElementById('tb').innerHTML=hrs.map((d,i)=>`<tr class="${i===di?'today':''}"><td>${d[0]}</td><td>${fmt(d[1])} to ${fmt(d[2])}</td></tr>`).join('');
+const t=hrs[di];
+document.getElementById('now').textContent=hr>=t[1]&&hr<t[2]?`Open now, until ${fmt(t[2])} today.`:hr<t[1]?`Opens at ${fmt(t[1])} today.`:`Closed now. Open tomorrow from ${fmt(hrs[(di+1)%7][1])}.`;
+const dt=document.getElementById('dt');const p=n=>String(n).padStart(2,'0');dt.value=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}`;
+const msg=document.getElementById('msg');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim(),ppl=+document.getElementById('ppl').value;
+if(!nm||ph.replace(/\D/g,'').length<10){msg.textContent='Add your name and a mobile number.';return}
+if(!(ppl>=1&&ppl<=8)){msg.textContent='Tables are for 1 to 8 people.';return}
+msg.textContent=`Thanks ${nm}. This is a demo site, so nothing was sent, but a real one would message you to confirm.`});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const story=document.getElementById('story'),cv=document.getElementById('stage');
+const panels=[...story.querySelectorAll('.panel')],dots=[...story.querySelectorAll('.prog span')],cue=story.querySelector('.cue');
+const N=panels.length-1,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=t=>{t=clamp(t);return t*t*(3-2*t)};
+let seg=0;
+function readScroll(){const r=story.getBoundingClientRect();seg=clamp(-r.top/(r.height-innerHeight))*N;
+  panels.forEach((p,i)=>{const o=clamp(1-Math.abs(seg-i)*2.2);p.style.opacity=o;p.classList.toggle('on',o>.5)});
+  const s=Math.round(seg);dots.forEach((d,i)=>d.classList.toggle('on',i===s));cue.style.opacity=seg<.12?1:0}
+addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);readScroll();
+let gl=null;try{gl=window.THREE&&(cv.getContext('webgl')||cv.getContext('experimental-webgl'))}catch(e){}
+if(!gl){document.documentElement.classList.add('nogl')}else{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();
+const C=new THREE.PerspectiveCamera(34,1,.1,100);C.position.set(0,1.2,10);
+const envScene=new THREE.Scene();
+{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#fff3cf');gr.addColorStop(.45,'#3c5a45');gr.addColorStop(1,'#0f2218');g.fillStyle=gr;g.fillRect(0,0,512,256);
+ g.fillStyle='#fffbe8';g.fillRect(90,30,90,90);g.fillRect(340,40,60,70);
+ const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;envScene.background=t}
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(envScene,.03).texture;
+S.add(new THREE.AmbientLight(0xffffff,.3));
+const key=new THREE.DirectionalLight(0xfff1d0,1.3);key.position.set(4,7,6);S.add(key);
+const warm=new THREE.PointLight(0xffb43a,2,14);warm.position.set(-3,2,4);S.add(warm);
+const world=new THREE.Group();S.add(world);
+const ceramic=new THREE.MeshPhysicalMaterial({color:0xf6f2e9,roughness:.25,clearcoat:.8,clearcoatRoughness:.15});
+const greenGlaze=new THREE.MeshPhysicalMaterial({color:0x1f4a33,roughness:.3,clearcoat:.7});
+
+// cup
+const cup=new THREE.Group();world.add(cup);
+const prof=[[0,0],[.52,0],[.6,.06],[.7,.5],[.78,1.05],[.82,1.22],[.78,1.24],[.7,1.08],[.62,.55],[.52,.12],[0,.12]].map(p=>new THREE.Vector2(p[0],p[1]));
+const body=new THREE.Mesh(new THREE.LatheGeometry(prof,64),ceramic);cup.add(body);
+const band=new THREE.Mesh(new THREE.CylinderGeometry(.742,.705,.16,64,1,true),greenGlaze);band.position.y=.62;cup.add(band);
+const handle=new THREE.Mesh(new THREE.TorusGeometry(.3,.075,20,40,Math.PI*1.25),ceramic);handle.position.set(.82,.66,0);handle.rotation.z=-Math.PI*.62;cup.add(handle);
+// latte art on the coffee surface
+const lc=document.createElement('canvas');lc.width=lc.height=256;{const g=lc.getContext('2d');
+ const r=g.createRadialGradient(128,128,10,128,128,128);r.addColorStop(0,'#b8794a');r.addColorStop(.75,'#8a4f2b');r.addColorStop(1,'#5b311b');g.fillStyle=r;g.fillRect(0,0,256,256);
+ g.fillStyle='#f6e7cf';g.beginPath();g.moveTo(128,190);g.bezierCurveTo(40,130,70,60,128,95);g.bezierCurveTo(186,60,216,130,128,190);g.fill();
+ g.strokeStyle='#c99a6b';g.lineWidth=5;g.beginPath();g.moveTo(128,80);g.lineTo(128,200);g.stroke()}
+const lt=new THREE.CanvasTexture(lc);lt.encoding=THREE.sRGBEncoding;
+const coffee=new THREE.Mesh(new THREE.CircleGeometry(.74,64),new THREE.MeshStandardMaterial({map:lt,roughness:.35}));coffee.rotation.x=-Math.PI/2;coffee.position.y=1.12;cup.add(coffee);
+const saucer=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[1.1,0],[1.35,.12],[1.38,.16],[1.1,.08],[0,.06]].map(p=>new THREE.Vector2(p[0],p[1])),64),ceramic);saucer.position.y=-.08;cup.add(saucer);
+cup.position.set(.3,-.9,0);
+
+// steam
+const steam=[];const steamMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+for(let i=0;i<3;i++){const pts=[];for(let k=0;k<7;k++)pts.push(new THREE.Vector3(Math.sin(k*.9+i*2)*.14,k*.28,Math.cos(k*.7+i)*.08));
+ const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.022,8,false),steamMat.clone());m.position.set(-.25+i*.25,1.2,0);m.userData.ph=i*1.4;cup.add(m);steam.push(m)}
+
+// croissant: a crescent of layered, tapering golden pieces
+const croissant=new THREE.Group();
+const doughA=new THREE.MeshStandardMaterial({color:0xc2732e,roughness:.5,emissive:0x2a1200,emissiveIntensity:.3});
+const doughB=new THREE.MeshStandardMaterial({color:0xe0a04f,roughness:.55,emissive:0x2a1200,emissiveIntensity:.3});
+const pieceGeo=new THREE.SphereGeometry(1,28,20);
+for(let i=0;i<9;i++){const u=i/8,a=Math.PI*(.12+u*.76),sz=.1+Math.sin(u*Math.PI)*.24;
+ const m=new THREE.Mesh(pieceGeo,i%2?doughB:doughA);m.position.set(Math.cos(a)*.62,Math.sin(a)*.62-.35,(i%2?.03:0));
+ m.scale.set(sz*.75,sz*1.05,sz*.85);m.rotation.z=a;croissant.add(m)}
+world.add(croissant);
+
+// coffee beans
+let seed=9;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const beanMat=new THREE.MeshStandardMaterial({color:0x4a2714,roughness:.45,metalness:.05});
+const beanGeo=new THREE.SphereGeometry(.13,20,14);
+const beans=[];for(let i=0;i<14;i++){const b=new THREE.Mesh(beanGeo,beanMat);b.scale.set(1,.72,.55);b.userData={a:i/14*Math.PI*2,r:1.9+rnd()*.7,y:(rnd()-.4)*1.8,sp:.25+rnd()*.2,rx:rnd()*6,ry:rnd()*6};world.add(b);beans.push(b)}
+const dust=[];for(let i=0;i<40;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:i%3?0xffcf3f:0xf6e7cf,transparent:true,opacity:.6}));
+ d.position.set((rnd()-.5)*18,(rnd()-.5)*10,-2-rnd()*8);d.userData={s:.2+rnd()*.5,o:rnd()*6};S.add(d);dust.push(d)}
+
+const tmpV=new THREE.Vector3();
+let mobile=false;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();mobile=w<760;
+ if(mobile){world.position.set(0,1.25,0);world.scale.setScalar(Math.min(.62,w/630))}
+ else if(w<1100){world.position.set(2.3,.1,0);world.scale.setScalar(.85)}else{world.position.set(2.9,.1,0);world.scale.setScalar(1)}}
+new ResizeObserver(size).observe(cv);size();
+let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(story);
+let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+
+ // colours were picked as on-screen (sRGB) values: convert once so they show true
+ {const seen=new Set();S.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{if(seen.has(m))return;seen.add(m);
+   if(m.color&&!m.map)m.color.convertSRGBToLinear();if(m.emissive&&!m.emissiveMap)m.emissive.convertSRGBToLinear()})})}
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!visible)return;
+ const t=clock.getElapsedTime(),intro=reduce?1:sm(t/1.4);
+ const fCup=sm(1-Math.abs(seg-1)*1.6),fBake=sm(1-Math.abs(seg-2)*1.6),fBook=sm(1-Math.abs(seg-3)*1.6);
+ // cup: centre stage, comes forward for coffee, steps aside for bakes
+ tmpV.set(.3-fBake*1.6+fBook*.2,-.9+fCup*.15-fBake*.3,fCup*1.3-fBake*.8+fBook*.4);cup.position.lerp(tmpV,.1);
+ const cs=(.75+.25*intro)*(1+fCup*.25-fBake*.15);cup.scale.lerp(tmpV.set(cs,cs,cs),.1);
+ cup.rotation.y=(reduce?0:t*.25)+mx*.4;cup.rotation.x=.12+my*.1+fCup*.18;
+ // croissant: floats top-left, comes forward for bakes, sits on the saucer side for book
+ tmpV.set(-1.7+fBake*1.4+fBook*.5,1.3-fBake*.9-fBook*1.05,.3+fBake*1.6+fBook*.4);croissant.position.lerp(tmpV,.1);
+ const ks=(.6+.25*intro)*(1+fBake*.6);croissant.scale.lerp(tmpV.set(ks,ks,ks),.1);
+ croissant.rotation.set(-.35+fBake*.25+my*.1,(reduce?0:Math.sin(t*.5)*.3)+mx*.3,.4-fBake*.3);
+ // steam rises more when the coffee is in focus
+ steam.forEach((m,i)=>{const ph=(t*.35+m.userData.ph)%1;m.material.opacity=(reduce?.25:Math.sin(ph*Math.PI)*.2)*(.6+fCup*.6)*intro;m.position.y=1.2+(reduce?0:ph*.5);m.scale.setScalar(.9+ph*.4)});
+ beans.forEach(b=>{const u=b.userData;const a=u.a+(reduce?0:t*u.sp*.4);b.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.6+u.a)*.12,Math.sin(a)*u.r*.6-.3);
+   b.rotation.set(u.rx+t*.4,u.ry+t*.3,0);const s=(1-fBake*.35)*intro;b.scale.set(s,s*.72,s*.55)});
+ warm.intensity=2+fCup*1.2+fBake*1.4;
+ if(!reduce)dust.forEach(d=>{d.position.y+=Math.sin(t*d.userData.s+d.userData.o)*.003});
+ C.position.x+=(mx*.5-C.position.x)*.05;C.position.y+=(1.2-my*.35-C.position.y)*.05;C.lookAt(0,.3,0);
+ R.render(S,C)})();
+}
+}
+</script>
+
+<style>
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+{const els=[...document.querySelectorAll('main > section, body > section:not(#story)')];
+ if('IntersectionObserver' in window){els.forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(e=>io.observe(e))}}
+</script>
+
+</body>
+</html>
