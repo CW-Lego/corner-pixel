@@ -326,8 +326,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
 <div><h2>Get your free preview</h2><p class="lead">Tell me your shop's name and I'll send you a preview of your new homepage within 24 hours. You only pay if you like it.</p></div>
-<form name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company-site">
-<input type="hidden" name="form-name" value="enquiry">
+<form name="enquiry" id="enquiry">
 <p class="hp"><label>Leave this empty<input name="company-site"></label></p>
 <label>Your name<input name="name" required autocomplete="name"></label>
 <label>Shop name<input name="shop" required></label>
@@ -336,8 +335,18 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Not sure yet</option></select></label>
 <label class="full">Who recommended Corner Pixel? <span style="font-weight:400;color:var(--mute)">(optional)</span><input name="referrer" placeholder="Friend's name, if someone told you about us"></label>
 <label class="full">Anything else?<textarea name="message" rows="3" placeholder="For example: we already have a website but it doesn't work on phones"></textarea></label>
-<div class="full"><button class="btn" type="submit">Send</button></div>
+<div class="full"><button class="btn" type="submit">Send</button><p style="font-size:13px;color:var(--mute);margin:8px 0 0">This opens your email app with your message ready to send to cornerpixel.sites@gmail.com.</p></div>
 </form>
+<script>
+document.getElementById("enquiry").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=new FormData(this); if(f.get("company-site")) return;
+  var lines=["Name: "+f.get("name"),"Shop: "+f.get("shop"),"Email: "+f.get("email"),"Type of business: "+f.get("type"),"Interested in: "+f.get("interest")];
+  if(f.get("referrer")) lines.push("Recommended by: "+f.get("referrer"));
+  if(f.get("message")) lines.push("","Message:",f.get("message"));
+  location.href="mailto:cornerpixel.sites@gmail.com?subject="+encodeURIComponent("Free preview request: "+f.get("shop"))+"&body="+encodeURIComponent(lines.join("\n"));
+});
+</script>
 </div></section>
 
 <footer><div class="wrap"><span>© Corner Pixel</span><span>Online shops and websites for independent businesses · cornerpixel.sites@gmail.com</span></div></footer>
