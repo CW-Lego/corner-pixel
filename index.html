@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corner Pixel</title>
 <meta name="claude:search" content="Website for Corner Pixel, a small web design service making simple websites for local shops such as barbers, cafés and salons, now with an AI assistant that answers customers and takes enquiries. A scroll story where a 3D hand made of pixel blocks taps each service, example sites, the AI assistant, prices, add-ons, how the free preview works, answers to common questions and a contact form. Black, white and orange-red design.">
-<meta name="description" content="Online shops and websites for independent businesses: sell your products online with add to basket and secure checkout, or get a fast website with an AI assistant. Free preview, pay only if you like it.">
+<meta name="description" content="Online shops and websites for independent businesses: sell your products online with add to basket and secure checkout, or get a fast website with an AI assistant. Google listing care too. Free preview, pay only if you like it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -101,7 +101,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <h2>Add to basket, <em>checkout, done</em></h2>
 <p>Your products online with photos, sizes, a basket, discount codes and secure card payments. The money goes straight to you. Websites without a shop start at £150.</p>
 <div class="price">from £499 <small>online shop</small></div>
-<div class="row"><a class="ghost" href="shop/">Try the demo shop</a></div>
+<div class="row"><a class="ghost" href="homeware/">Try the demo shop</a></div>
 </div>
 <div class="panel" data-i="2">
 <span class="k"><i></i>02 · AI assistant</span>
@@ -155,7 +155,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 
 <style>
 .work{background:var(--soft)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:32px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:32px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:transform .2s}
 .card:hover{transform:translateY(-4px)}
 .card img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
@@ -163,7 +163,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .card h3{font-size:22px}
 .card p{margin:4px 0 0;color:var(--mute)}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.card.wide img{height:100%;aspect-ratio:auto;min-height:260px}.card.wide div{display:flex;flex-direction:column;justify-content:center;padding:26px 30px}.card.wide h3{font-size:28px}@media(max-width:760px){.card.wide{grid-template-columns:minmax(0,1fr)}.card.wide img{aspect-ratio:16/10;min-height:0}.card.wide div{padding:16px 18px}.card.wide h3{font-size:22px}}
 .card .new{display:inline-block;background:var(--acc);color:#111;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle;font-family:Inter,sans-serif}
 </style>
@@ -171,12 +171,13 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <h2>Example sites</h2>
 <p class="lead">Tap one to try it. Every site works on phones and is built around what customers need: products, prices and an easy way to buy or book.</p>
 <div class="cards">
-<a class="card wide" href="shop/"><img src="shop-shot.jpg" alt="Example online candle shop with add to basket and checkout"><div><h3>Online shop <span class="new">New</span></h3><p><b>Full shop example.</b> Products with sizes, quick view, search, a basket with discount codes and gift wrapping, and a step-by-step checkout. Try adding something to the basket.</p></div></a>
+<a class="card wide" href="homeware/"><img src="homeware-shot.jpg" alt="Example homeware shop with colourful mugs, vases and candles"><div><h3>Homeware and gift shop <span class="new">New</span></h3><p><b>Full shop example.</b> Pick a colour, add to the basket and place a pretend order. Then open "Shop owner view" at the bottom to see the order arrive and the stock go down.</p></div></a>
+<a class="card" href="shop/"><img src="shop-shot.jpg" alt="Example online candle shop with add to basket and checkout"><div><h3>Candle shop</h3><p><b>Full shop example.</b> Sizes, search, discount codes, gift wrapping and a step-by-step checkout.</p></div></a>
 <a class="card" href="barber/"><img src="barber-shot.jpg" alt="Example barber shop website with a 3D barber pole"><div><h3>Barber shop <span class="new">3D</span></h3><p><b>One-page example.</b> A spinning 3D barber pole and tools as you scroll, price list and online booking.</p></div></a>
 <a class="card" href="cafe/"><img src="cafe-shot.jpg" alt="Example café website with a 3D latte"><div><h3>Café <span class="new">3D</span></h3><p><b>One-page example.</b> A 3D latte with rising steam, full menu with vegan filters, table booking.</p></div></a>
 <a class="card" href="florist/"><img src="florist-shot.jpg" alt="Example florist website with a 3D bouquet"><div><h3>Florist <span class="new">3D + AI</span></h3><p><b>One-page example.</b> A 3D bouquet you can spin, an AI assistant you can chat to, same-day delivery.</p></div></a>
 </div>
-<p class="note">All four are demo sites for made-up businesses, built to show what yours could look like. Nothing in the demo shop is really for sale.</p>
+<p class="note">All five are demo sites for made-up businesses, built to show what yours could look like. Nothing in the demo shops is really for sale, and the homeware pictures are computer-made. Your site would use photos of your own products.</p>
 </div></section>
 
 <style>
@@ -243,7 +244,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .extras h3{font-size:20px;margin-bottom:10px}
 .extras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px}
 .extras li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
-.extras b{white-space:nowrap}
+.extras b{white-space:nowrap;flex:none}
 @media(max-width:900px){.plans,.extras ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="prices"><div class="wrap">
@@ -255,6 +256,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <div class="plan hot"><span class="tagx">New</span><h3>Online shop</h3><div class="p">£499</div><div class="sub">launch price, up to 20 products</div><ul><li>Products with photos, sizes and prices</li><li>Add to basket and secure checkout</li><li>Card, Apple Pay and Google Pay</li><li>Money goes straight to you</li><li>Delivery rates and discount codes</li><li>Works on every phone</li></ul></div>
 <div class="plan"><h3>Full site + AI assistant</h3><div class="p">£399</div><div class="sub">then £15 a month to keep the assistant running</div><ul><li>Everything in the full site</li><li>AI chat assistant trained on your shop</li><li>Answers questions 24/7</li><li>Sends you bookings and enquiries</li><li>Recommends products to customers</li></ul></div>
 <div class="plan"><h3>Care plan</h3><div class="p">£20 <small>a month</small></div><ul><li>Hosting kept running</li><li>Price and hours updates by message</li><li>Small changes the same day</li><li>Cancel any time</li></ul></div>
+<div class="plan"><span class="tagx">New</span><h3>Google listing care</h3><div class="p">£40 <small>a month</small></div><div class="sub">with or without a website from me</div><ul><li>Opening hours, photos and details kept right</li><li>Two posts a month about your products or offers</li><li>A reply written for each new review, for you to approve</li><li>A short monthly email with your views and clicks</li><li>Cancel any time</li></ul></div>
 </div>
 <div class="extras"><h3>Add-ons</h3><ul>
 <li><span>Booking calendar setup</span><b>£40</b></li>
@@ -301,12 +303,13 @@ details p{margin:10px 0 0;color:var(--mute)}
 <details><summary>Do I own my website?</summary><p>Yes. You own your website, its content and your domain. If you ever want to move, I'll send you all the files.</p></details>
 <details><summary>Do we need to talk on the phone?</summary><p>No. Everything happens by email or message, so you can reply whenever suits you.</p></details>
 <details><summary>How do I pay?</summary><p>By bank transfer, after you've seen and liked your preview. You get a proper invoice with a reference number.</p></details>
-<details><summary>How do online payments work in my shop?</summary><p>Your shop runs on Shopify, a well-known shop platform, so payments go through its secure checkout and straight into your bank account. I never see or touch your money or your customers' card details. Shopify charges you a monthly fee and a small fee on each sale, paid directly to them. I'll show you their current plans before you decide.</p></details>
-<details><summary>Can I add products myself?</summary><p>Yes. Once your shop is set up you can add products, change prices and see your orders from the Shopify app on your phone. Or send me a message and I'll do it for you on the care plan.</p></details>
+<details><summary>How do online payments work in my shop?</summary><p>Customers pay by card through Stripe or Shopify, and the money goes to your own account. I never see or touch it, or your customers' card details. Stripe suits smaller shops: it has no monthly fee and takes a small fee on each sale. Shopify has a monthly fee too, but gives you an app for running everything yourself. I'll show you what each costs before you decide.</p></details>
+<details><summary>Can I add products myself?</summary><p>With a Shopify shop, yes. You can add products, change prices and see your orders in the Shopify app on your phone. With a Stripe shop, you send me a message and I make the change for you on the care plan.</p></details>
 <details><summary>Can customers book online?</summary><p>Yes. Every site can have a booking request form that emails you, or I can set up a booking calendar with automatic reminders.</p></details>
 <details><summary>Is the AI assistant a real AI?</summary><p>Yes. It reads what each customer actually asks and writes a reply, instead of picking from a list of set answers. It only uses your shop's information, like prices, hours and delivery areas, and it won't make things up.</p></details>
 <details><summary>What if the AI gets something wrong?</summary><p>It's told to say when it isn't sure and pass the question to you. You see every enquiry it sends, with the full chat attached, and I can update what it knows by message any time.</p></details>
 <details><summary>Why is there a monthly fee for the AI?</summary><p>The AI costs a little to run each time a customer chats. The £15 a month covers that, plus updates when your prices or hours change. Cancel any time and the rest of your website keeps working.</p></details>
+<details><summary>Do you need my password for Google listing care?</summary><p>No, never share it. You add me as a manager on your Google Business Profile, and you can remove me whenever you like. You stay the owner. I can't promise a particular spot on Google, but a complete, up-to-date listing makes it easier for people nearby to choose you.</p></details>
 <details><summary>What do I need to send you?</summary><p>Your logo if you have one, a few photos, your prices and your opening hours. I'll do the rest.</p></details>
 </div>
 </div></section>
@@ -332,7 +335,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <label>Shop name<input name="shop" required></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Type of business<select name="type"><option>Shop selling products</option><option>Barber or hair salon</option><option>Café or restaurant</option><option>Nails or beauty</option><option>Florist</option><option>Other</option></select></label>
-<label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Not sure yet</option></select></label>
+<label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Google listing care (£40 a month)</option><option>Not sure yet</option></select></label>
 <label class="full">Who recommended Corner Pixel? <span style="font-weight:400;color:var(--mute)">(optional)</span><input name="referrer" placeholder="Friend's name, if someone told you about us"></label>
 <label class="full">Anything else?<textarea name="message" rows="3" placeholder="For example: we already have a website but it doesn't work on phones"></textarea></label>
 <div class="full"><button class="btn" type="submit">Send</button><p style="font-size:13px;color:var(--mute);margin:8px 0 0">This opens your email app with your message ready to send to cornerpixel.sites@gmail.com.</p></div>
