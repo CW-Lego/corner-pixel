@@ -91,9 +91,9 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="glow"></div>
 <div class="panel" data-i="0">
-<span class="k"><i></i>New studio · launch prices</span>
-<h1>Online shops that <em>sell</em> while you sleep</h1>
-<p>Online shops and websites for independent businesses, so customers can buy from you any time, not just when you're open. Free preview, and you only pay if you like it.</p>
+<span class="k"><i></i>Websites from £150</span>
+<h1>Every shop deserves a <em>great website</em></h1>
+<p>And it shouldn't cost a fortune. I build online shops and websites for independent businesses, so customers can buy from you any time. See a free preview first, and only pay if you like it.</p>
 <div class="row"><a class="btn" href="#contact">Get a free preview</a><a class="ghost" href="#work">See examples</a></div>
 </div>
 <div class="panel" data-i="1">
@@ -128,28 +128,39 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 </section>
 
 <style>
-.aim{background:#fff}
-.aim .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
-.aim .k{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.aim{background:radial-gradient(50% 60% at 85% 20%,rgba(124,77,255,.26),transparent 70%),radial-gradient(45% 50% at 10% 90%,rgba(255,90,60,.16),transparent 70%),var(--dark);color:#f5f3f1;overflow:clip}
+.aim .k{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
 .aim .k i{display:inline-block;width:26px;height:2px;background:var(--acc)}
-.aim p{font-size:18px;margin:0 0 16px;color:#2b2825;max-width:36em}
-.aim ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
-.aim li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:17px}
-.aim li b{color:var(--acc);font-family:"Archivo Black",sans-serif;font-weight:400}
-.aim .sig{font-weight:700;margin-top:22px}
-@media(max-width:760px){.aim .wrap{grid-template-columns:minmax(0,1fr)}.aim p{font-size:17px}}
+.aim h2{font-size:clamp(38px,6.6vw,88px);max-width:13em}
+.aim h2 span{opacity:var(--o,1)}
+.aim h2 em{font-style:normal;color:var(--acc)}
+.aim .shot{margin:clamp(36px,6vw,72px) 0;perspective:1400px}
+.aim .shot a{display:block;border-radius:20px;overflow:hidden;border:1px solid #3a3352;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 90px rgba(124,77,255,.22);transform:rotateX(var(--rx,0deg)) scale(var(--sc,1));transform-origin:50% 100%;will-change:transform}
+.aim .shot img{width:100%;height:auto}
+.aim .shot p{font-size:14px;color:#a8a29e;margin:14px 0 0}
+.aim .cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.aim .cols p{font-size:19px;margin:0 0 16px;color:#d9d4cf;max-width:34em}
+.aim ul{list-style:none;margin:0;padding:0}
+.aim li{padding:18px 0;border-top:1px solid #2e2e33;font-size:17px;color:#d9d4cf}
+.aim li b{display:block;color:#fff;font-size:19px;margin-bottom:2px}
+.aim .cols .sig{font-weight:700;color:#fff;margin-top:22px}
+@media(max-width:760px){.aim .cols{grid-template-columns:minmax(0,1fr)}.aim .cols p{font-size:17px}.aim .shot a{border-radius:14px}}
 </style>
 <section class="band aim" id="aim"><div class="wrap">
-<div><span class="k"><i></i>Our aim</span><h2>Help local shops win online, not just the big chains</h2></div>
+<span class="k"><i></i>Our aim</span>
+<h2 id="aimline">A good website shouldn't be a <em>luxury</em>.</h2>
+<div class="shot" id="aimshot"><a href="homeware/"><img src="homeware-shot.jpg" alt="Oddwick, an example online shop selling colourful mugs, vases and candles"></a><p>Oddwick, a demo online shop. Tap it to place a pretend order.</p></div>
+<div class="cols">
 <div>
-<p>Chains have whole teams making their websites and online shops. Most independent shops have a Facebook page, an old site, or nothing at all, so customers who want to buy online end up ordering from the big brands instead.</p>
-<p>I started Corner Pixel to change that. My aim is to give every local shop a website as good as the big brands', at a price a small business can afford, without jargon, contracts or phone calls.</p>
-<ul>
-<li><b>1</b><span>Make it easy for customers to find you, trust you, and buy from you online.</span></li>
-<li><b>2</b><span>Keep it affordable: you see your site free before you pay a penny.</span></li>
-<li><b>3</b><span>Use new tools like AI so a one-person shop can answer customers like a big one.</span></li>
-</ul>
+<p>Chains have whole teams making their websites. Many independent shops have a Facebook page, an old site, or nothing at all, so people who want to buy online end up at the big brands instead.</p>
+<p>I don't think your budget should decide whether customers can find you. So I started Corner Pixel, to give small shops a website as good as the big brands', at a price they can afford.</p>
 <p class="sig">Legolas, founder of Corner Pixel</p>
+</div>
+<ul>
+<li><b>Easy to buy from</b>Customers can find you, trust you and order online.</li>
+<li><b>Fair from the start</b>You see your site free before you pay a penny.</li>
+<li><b>Big-shop tools</b>AI helps a one-person shop answer customers like a big one.</li>
+</ul>
 </div>
 </div></section>
 
@@ -229,42 +240,45 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 </div></section>
 
 <style>
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.plan .sub{font-size:14px;color:var(--mute);margin-top:-4px}.plan.hot .sub{color:#d9d4cf}
-@media(max-width:1100px) and (min-width:901px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.plan{border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.plan.hot{background:var(--dark);color:#f5f3f1;border-color:var(--dark)}
-.plan.hot .p small,.plan.hot li{color:#d9d4cf}
-.plan .tagx{align-self:flex-start;background:var(--acc);color:#111;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
-.plan h3{font-size:22px}
-.plan .p{font-family:"Archivo Black",sans-serif;font-size:44px;line-height:1}
-.plan .p small{font-family:Inter,sans-serif;font-size:16px;color:var(--mute)}
-.plan ul{margin:0;padding-left:18px}.plan li{margin:4px 0}
-.extras{margin-top:22px;border:1px dashed var(--line);border-radius:16px;padding:20px 24px}
-.extras h3{font-size:20px;margin-bottom:10px}
-.extras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px}
-.extras li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
-.extras b{white-space:nowrap;flex:none}
-@media(max-width:900px){.plans,.extras ul{grid-template-columns:minmax(0,1fr)}}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--dark);color:#f5f3f1;border-radius:22px;padding:clamp(24px,4vw,48px);margin-top:36px}
+.feat h3{font-size:clamp(26px,3vw,36px)}
+.feat .p{font-family:"Archivo Black",sans-serif;font-size:clamp(64px,9vw,112px);line-height:1;color:var(--acc);margin:10px 0 6px}
+.feat .sub{color:#d9d4cf;margin:0 0 24px}
+.feat ul{list-style:none;margin:0;padding:0}
+.feat li{padding:13px 0;border-top:1px solid #2e2e33;font-size:17px}.feat li:first-child{border-top:0}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:26px}
+.plan h3{font-size:20px}
+.plan .p{font-family:"Archivo Black",sans-serif;font-size:40px;line-height:1;margin:12px 0}
+.plan p{margin:0;color:var(--mute)}
+.more{margin-top:20px}
+.more ul{list-style:none;margin:12px 0 0;padding:0}
+.more li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.more li span small{display:block;color:var(--mute);font-size:14px}
+.more li b{white-space:nowrap;flex:none}
+@media(max-width:900px){.feat,.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="prices"><div class="wrap">
-<h2>Simple prices</h2>
-<p class="lead">Corner Pixel is a new studio, so these are launch prices: well below what most agencies charge while I build up my portfolio. You still see a free preview first and only pay if you like it. No hidden extras, and your domain name (about £10 a year) is bought in your name, so it's always yours.</p>
-<div class="plans">
-<div class="plan"><h3>One-page site</h3><div class="p">£150</div><ul><li>Services and prices</li><li>Opening hours and map</li><li>Contact or booking request form</li><li>Works on every phone</li><li>Ready in 5 days</li></ul></div>
-<div class="plan"><h3>Full site</h3><div class="p">£300</div><ul><li>Up to 5 pages</li><li>Menu or price list with photos</li><li>Booking or enquiry form</li><li>Google listing set up</li><li>Two rounds of changes</li></ul></div>
-<div class="plan hot"><span class="tagx">New</span><h3>Online shop</h3><div class="p">£499</div><div class="sub">launch price, up to 20 products</div><ul><li>Products with photos, sizes and prices</li><li>Add to basket and secure checkout</li><li>Card, Apple Pay and Google Pay</li><li>Money goes straight to you</li><li>Delivery rates and discount codes</li><li>Works on every phone</li></ul></div>
-<div class="plan"><h3>Full site + AI assistant</h3><div class="p">£399</div><div class="sub">then £15 a month to keep the assistant running</div><ul><li>Everything in the full site</li><li>AI chat assistant trained on your shop</li><li>Answers questions 24/7</li><li>Sends you bookings and enquiries</li><li>Recommends products to customers</li></ul></div>
-<div class="plan"><h3>Care plan</h3><div class="p">£20 <small>a month</small></div><ul><li>Hosting kept running</li><li>Price and hours updates by message</li><li>Small changes the same day</li><li>Cancel any time</li></ul></div>
-<div class="plan"><span class="tagx">New</span><h3>Google listing care</h3><div class="p">£40 <small>a month</small></div><div class="sub">with or without a website from me</div><ul><li>Opening hours, photos and details kept right</li><li>Two posts a month about your products or offers</li><li>A reply written for each new review, for you to approve</li><li>A short monthly email with your views and clicks</li><li>Cancel any time</li></ul></div>
+<h2>Prices small shops can actually pay</h2>
+<p class="lead">I'm new and it's just me, so my costs are low and my prices are too. You see a free preview first and only pay if you like it. Your domain name (about £10 a year) is bought in your name, so it's always yours.</p>
+<div class="feat">
+<div><h3>Online shop</h3><div class="p">£499</div><p class="sub">Up to 20 products</p><a class="btn" href="#contact">Get a free preview</a></div>
+<ul><li>Products with photos, sizes and prices</li><li>Add to basket and secure checkout</li><li>Card, Apple Pay and Google Pay</li><li>Money goes straight to you</li><li>Delivery rates and discount codes</li><li>Works on every phone</li></ul>
 </div>
-<div class="extras"><h3>Add-ons</h3><ul>
+<div class="plans">
+<div class="plan"><h3>One-page site</h3><div class="p">£150</div><p>Services, prices, opening hours, map and a contact or booking form. Ready in 5 days.</p></div>
+<div class="plan"><h3>Full site</h3><div class="p">£300</div><p>Up to 5 pages, a menu or price list with photos, your Google listing set up and two rounds of changes.</p></div>
+<div class="plan"><h3>Full site + AI assistant</h3><div class="p">£399</div><p>Everything in the full site, plus an assistant that answers customers 24/7. Then £15 a month to keep it running.</p></div>
+</div>
+<details class="more"><summary>Monthly care and add-ons</summary><ul>
+<li><span>Care plan<small>Hosting kept running, price and hours updates, small changes the same day. Cancel any time.</small></span><b>£20/mo</b></li>
+<li><span>Google listing care<small>Details kept right, two posts a month, a reply written for each new review for you to approve, and a monthly email with your views and clicks. With or without a website from me. Cancel any time.</small></span><b>£40/mo</b></li>
+<li><span>AI shopping assistant for your shop</span><b>£99 + £15/mo</b></li>
+<li><span>3D showpiece, like the one at the top</span><b>from £100</b></li>
 <li><span>Booking calendar setup</span><b>£40</b></li>
 <li><span>Extra page</span><b>£30</b></li>
-<li><span>3D showpiece, like the one above</span><b>from £100</b></li>
 <li><span>10 more shop products</span><b>£30</b></li>
-<li><span>AI shopping assistant for your shop</span><b>£99 + £15/mo</b></li>
-</ul></div>
+</ul></details>
 </div></section>
 
 <style>
@@ -298,7 +312,7 @@ details p{margin:10px 0 0;color:var(--mute)}
 <section class="band faq" id="faq"><div class="wrap">
 <h2>Questions</h2>
 <div>
-<details open><summary>Why are your prices lower than other web designers?</summary><p>Corner Pixel is new, and I'm building up a portfolio of local businesses. So for now I charge launch prices instead of agency prices. The quality isn't cut, and you see your free preview before you pay anything, so you can judge it for yourself.</p></details>
+<details open><summary>Why are your prices lower than other web designers?</summary><p>I think every shop deserves a good website, so I keep prices where a small business can pay them. I'm also new and work on my own, so I don't have an agency's costs. The quality isn't cut, and you see your free preview before you pay anything, so you can judge it for yourself.</p></details>
 <details><summary>What if I don't like the preview?</summary><p>Then you don't pay anything. Just reply "no thanks". You can also ask for changes to the preview first.</p></details>
 <details><summary>Do I own my website?</summary><p>Yes. You own your website, its content and your domain. If you ever want to move, I'll send you all the files.</p></details>
 <details><summary>Do we need to talk on the phone?</summary><p>No. Everything happens by email or message, so you can reply whenever suits you.</p></details>
@@ -338,7 +352,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Google listing care (£40 a month)</option><option>Not sure yet</option></select></label>
 <label class="full">Who recommended Corner Pixel? <span style="font-weight:400;color:var(--mute)">(optional)</span><input name="referrer" placeholder="Friend's name, if someone told you about us"></label>
 <label class="full">Anything else?<textarea name="message" rows="3" placeholder="For example: we already have a website but it doesn't work on phones"></textarea></label>
-<div class="full"><button class="btn" type="submit">Send</button><p style="font-size:13px;color:var(--mute);margin:8px 0 0">This opens your email app with your message ready to send to cornerpixel.sites@gmail.com.</p></div>
+<div class="full"><button class="btn" type="submit">Send</button><p style="font-size:13px;color:var(--mute);margin:8px 0 0">I only use your details to reply to you. The form is delivered by FormSubmit.</p><p id="formmsg" role="status" style="margin:10px 0 0;font-weight:600"></p></div>
 </form>
 <script>
 document.getElementById("enquiry").addEventListener("submit",function(e){
@@ -347,13 +361,46 @@ document.getElementById("enquiry").addEventListener("submit",function(e){
   var lines=["Name: "+f.get("name"),"Shop: "+f.get("shop"),"Email: "+f.get("email"),"Type of business: "+f.get("type"),"Interested in: "+f.get("interest")];
   if(f.get("referrer")) lines.push("Recommended by: "+f.get("referrer"));
   if(f.get("message")) lines.push("","Message:",f.get("message"));
-  location.href="mailto:cornerpixel.sites@gmail.com?subject="+encodeURIComponent("Free preview request: "+f.get("shop"))+"&body="+encodeURIComponent(lines.join("\n"));
+  var form=this,msg=document.getElementById("formmsg"),btn=form.querySelector("button");
+  var subject="Free preview request: "+f.get("shop");
+  btn.disabled=true;btn.textContent="Sending…";msg.textContent="";
+  var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},15000);
+  fetch("https://formsubmit.co/ajax/cornerpixel.sites@gmail.com",{method:"POST",signal:ctl.signal,
+    headers:{"Content-Type":"application/json",Accept:"application/json"},
+    body:JSON.stringify({_subject:subject,_template:"table",_replyto:f.get("email"),name:f.get("name"),shop:f.get("shop"),email:f.get("email"),type:f.get("type"),interest:f.get("interest"),referrer:f.get("referrer"),message:f.get("message")})
+  }).then(function(r){return r.json()}).then(function(d){
+    if(String(d.success)!=="true") throw 0;
+    form.reset();msg.textContent="Thanks, I've got it. I'll email your preview within 24 hours.";
+  }).catch(function(){
+    msg.textContent="That didn't send. ";
+    var a=document.createElement("a");a.textContent="Send it by email instead";
+    a.href="mailto:cornerpixel.sites@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+    msg.appendChild(a);
+  }).finally(function(){clearTimeout(timer);btn.disabled=false;btn.textContent="Send"});
 });
 </script>
 </div></section>
 
-<footer><div class="wrap"><span>© Corner Pixel</span><span>Online shops and websites for independent businesses · cornerpixel.sites@gmail.com</span></div></footer>
+<footer><div class="wrap"><span>© Corner Pixel</span><span>Online shops and websites for independent businesses · cornerpixel.sites@gmail.com</span><a href="https://www.instagram.com/cornerpixel.uk/" target="_blank" rel="noopener">Instagram @cornerpixel.uk</a></div></footer>
 
+<script>
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var shot=document.getElementById("aimshot"),h=document.getElementById("aimline"),words=[];
+  [].slice.call(h.childNodes).forEach(function(n){
+    if(n.nodeType!==3){var w=document.createElement("span");h.replaceChild(w,n);w.appendChild(n);words.push(w);return}
+    var fr=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(function(t){if(!t.trim()){fr.appendChild(document.createTextNode(t));return}
+      var sp=document.createElement("span");sp.textContent=t;fr.appendChild(sp);words.push(sp)});
+    h.replaceChild(fr,n)});
+  var c=function(v){return Math.max(0,Math.min(1,v))};
+  function go(){var H=innerHeight,p=c((H*.92-h.getBoundingClientRect().top)/(H*.5));
+    words.forEach(function(w,i){w.style.setProperty("--o",.15+.85*c(p*words.length-i))});
+    var q=c((H-shot.getBoundingClientRect().top)/(H*.75));
+    shot.style.setProperty("--rx",(1-q)*22+"deg");shot.style.setProperty("--sc",.88+.12*q)}
+  addEventListener("scroll",go,{passive:true});addEventListener("resize",go);go();
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -391,7 +438,7 @@ function chatTexture(){const c=document.createElement('canvas');c.width=800;c.he
   bub(470,340,300,52,1,["Yes please!"]);
   g.fillStyle='#e9f8ee';g.beginPath();g.roundRect?g.roundRect(250,420,300,46,23):g.rect(250,420,300,46);g.fill();g.fillStyle='#145c2c';g.font='20px Inter,Arial';g.fillText('✓ Request sent to the shop',272,450);
   const t=new THREE.CanvasTexture(c);return t}
-const texs=[null,loader.load('barber-shot.jpg'),chatTexture(),loader.load('florist-shot.jpg'),null];
+const texs=[null,loader.load('homeware-shot.jpg',t=>{t.repeat.x=.91;t.offset.x=.045}),chatTexture(),loader.load('florist-shot.jpg'),null];
 const sg=new THREE.PlaneGeometry(6.4,4,40,1),Rr=7,pos=sg.attributes.position;
 for(let i=0;i<pos.count;i++){const x=pos.getX(i);pos.setX(i,Rr*Math.sin(x/Rr));pos.setZ(i,-Rr*(1-Math.cos(x/Rr)))}
 sg.computeVertexNormals();
