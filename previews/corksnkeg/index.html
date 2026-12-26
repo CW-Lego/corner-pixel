@@ -67,7 +67,7 @@ footer{background:#f6d3c8}
 <fieldset><legend>Would you like a board waiting?</legend><div class="bd" id="fb"></div></fieldset></form>
 <aside class="tick" aria-live="polite"><h3>Your evening</h3><p class="big" id="sm"></p><p id="on"></p><p id="tt"></p><button id="go">Ask for this table</button><small id="fine">We'd confirm by email. You choose your wine when you arrive, and pay in the shop.</small></aside></div></section>
 <section class="visit" id="visit"><div class="wrap"><div><h2>Pop in and meet Barry and the team</h2><p class="lead">We opened in July 2023 and won Best Local Business that same year.</p><address>16 High Street, Carshalton SM5 3AG<br><a href="tel:+442087732265">020 8773 2265</a></address></div><table><tr><td>Monday</td><td>Closed</td></tr><tr><td>Tuesday to Thursday</td><td>3pm to 9pm</td></tr><tr><td>Friday</td><td>3pm to 10.30pm</td></tr><tr><td>Saturday</td><td>12pm to 10.30pm</td></tr><tr><td>Sunday</td><td>12pm to 5pm</td></tr></table></div></section></main>
-<footer id="about-preview"><div class="wrap"><div><strong>About this preview</strong><p>I'm Legolas from <a href="https://cornerpixel.pages.dev">Corner Pixel</a>. I made this to show how people could see what's on and ask for a table without phoning. It doesn't sell alcohol online. Facts about the business come from the current Corks N Keg website. The pictures are computer-drawn, and the real site would use your own photos and prices.</p></div><p>Nothing can be booked here and no details are collected. If you're from Corks N Keg and would like this taken down, email <a href="mailto:cornerpixel.sites@gmail.com">cornerpixel.sites@gmail.com</a>.</p></div></footer>
+<footer id="about-preview"><div class="wrap"><div><strong>About this preview</strong><p>I'm Legolas from <a href="https://cornerpixel.pages.dev">Corner Pixel</a>. I made this to show how people could see what's on and ask for a table without phoning. It doesn't sell alcohol online. Facts about the business come from the current Corks N Keg website. The pictures are computer-drawn and the blurred evening background is a free stock photo, not your bar, and the real site would use your own photos and prices.</p></div><p>Nothing can be booked here and no details are collected. If you're from Corks N Keg and would like this taken down, email <a href="mailto:cornerpixel.sites@gmail.com">cornerpixel.sites@gmail.com</a>.</p></div></footer>
 <div id="live" aria-live="polite"></div>
 <script>
 const H={0:[12,17],2:[15,21],3:[15,21],4:[15,21],5:[15,22.5],6:[12,22.5]},BD=[['cheese','Cheese board',16],['meat','Charcuterie board',18],['veg','Veggie board',15]];
@@ -89,5 +89,7 @@ window.onScene=(p,n)=>{caps.forEach(c=>{const o=Math.max(0,Math.min(1,Math.min((
 const nt=document.querySelector('.note'),nh=()=>document.documentElement.style.setProperty('--nh',nt.offsetHeight+'px');nh();addEventListener('resize',nh);
 addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>lg.offsetTop+lg.offsetHeight-100),{passive:true});
 </script>
+<img id="room" src="room.webp" alt="" style="display:none">
 <script src="scene.js" defer></script>
+<script src="light.js" defer></script>
 </body></html>
