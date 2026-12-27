@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Howards of Stratford · Preview by Corner Pixel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe7;--ink:#1c1a17;--acc:#1f3a3a;--acc2:#b89b5e;--onacc:#fff;--card:#fff;--card2:#e6e0d3;--disp:'Cormorant';--body:'Lato';--dw:700;--r:2px;--bars:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.disp{font-family:var(--disp),Georgia,serif;font-weight:var(--dw,600);line-height:1.02;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.note{position:relative;z-index:60;background:#111;color:#fff;font-size:13px;text-align:center;padding:7px 14px;line-height:1.4}
+.note b{color:var(--acc2)}
+
+header{position:fixed;left:0;right:0;top:var(--nh,34px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,40px);transition:background .4s,color .4s,top .3s}
+header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);top:0;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+header.light{color:#fff}
+.brand{font-family:var(--disp),serif;font-size:21px;font-weight:var(--dw,600);text-decoration:none;white-space:nowrap}
+.brand small{font-family:var(--body),sans-serif;font-size:12px;font-weight:500;opacity:.7;margin-left:8px;letter-spacing:.02em}
+nav{display:flex;gap:6px;align-items:center}
+nav a{text-decoration:none;font-size:15px;padding:6px 10px;border-radius:99px}
+nav a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.cartb{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:15px}
+.cartb .n{background:var(--onacc);color:var(--acc);min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;font-size:13px}
+.cartb.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.12)}}
+
+/* hero */
+.hero{position:relative;height:250vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--sky)}
+.zoomer{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.7,0,.3,1)}
+.hero.go .zoomer{transform:scale(7)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:calc(11vh * (1 - var(--bars)));background:#000;z-index:5}
+.bars::before{top:0}.bars::after{bottom:0}
+.lines{position:absolute;left:0;right:0;bottom:26vh;z-index:6;text-align:center;color:#fff;padding:0 20px;pointer-events:none}
+.lines p{position:absolute;left:0;right:0;bottom:0;font-family:var(--disp),serif;font-size:clamp(26px,4.4vw,54px);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;text-shadow:0 2px 30px rgba(0,0,0,.45);padding:0 18px}
+.lines p.on{opacity:1;transform:none}
+.enter{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:7;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity .6s;pointer-events:none}
+.enter.on{opacity:1;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:99px;background:var(--acc);color:var(--onacc);font-weight:600;text-decoration:none;font-size:16px}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.4)}
+.hint{position:absolute;left:50%;bottom:16vh;transform:translateX(-50%);z-index:6;color:#fff;font-size:13px;opacity:.85;transition:opacity .4s;text-align:center}
+.sell{position:absolute;left:0;right:0;top:calc(var(--nh,34px) + 74px);z-index:6;text-align:center;color:var(--hw,#fff);font-size:clamp(15px,1.6vw,19px);font-weight:600;padding:0 24px;text-wrap:balance;transition:opacity .4s}
+.corner{position:absolute;top:calc(var(--nh,34px) + 30px);z-index:6;color:var(--hw,#fff);font-size:12px;letter-spacing:.02em;opacity:.8}
+.corner.cl{left:clamp(16px,4vw,40px);top:auto;bottom:calc(11vh + 18px)}.corner.cr{right:clamp(16px,4vw,40px);top:auto;bottom:calc(11vh + 18px);text-align:right}
+.stat{position:absolute;right:clamp(16px,4vw,40px);bottom:calc(11vh + 14px);z-index:6;width:250px;background:rgba(10,10,12,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;color:#fff;font-size:12px;line-height:1.35;transition:opacity .4s}
+.stat b{display:block;font-family:var(--disp),serif;font-size:15px;margin-bottom:4px}
+.stat div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px solid rgba(255,255,255,.14)}.stat span:first-child{opacity:.7;white-space:nowrap}.stat span:last-child{text-align:right}
+h1,h2,h3,p{text-wrap:balance}
+.flash{position:fixed;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:70;transition:opacity .5s}
+.flash.on{opacity:1}
+
+/* chapters */
+.chapters{position:relative}
+.cstage{position:sticky;top:0;height:100vh;overflow:hidden}
+.track{display:flex;height:100%;will-change:transform}
+.ch{flex:0 0 100vw;height:100%;position:relative;overflow:hidden;display:grid;place-items:center}
+.ch svg{position:absolute;inset:0;width:100%;height:100%}
+.ctext{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:780px;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.ctext.on{opacity:1;transform:none}
+.ctext h2{font-size:clamp(40px,7vw,92px)}
+.ctext p{font-size:clamp(17px,2vw,21px);margin-top:14px;opacity:.9}
+.cprog{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.cprog span{width:34px;height:4px;border-radius:4px;background:currentColor;opacity:.25;transition:opacity .3s}
+.cprog span.on{opacity:.9}
+
+/* sections */
+section.wrap{padding:clamp(70px,10vw,120px) clamp(18px,5vw,56px)}
+.inner{max-width:1180px;margin:0 auto}
+.kick{font-size:15px;color:var(--acc);font-weight:600;margin-bottom:10px}
+h2.big{font-size:clamp(36px,5.4vw,64px);max-width:16ch}
+.lead{font-size:19px;max-width:60ch;margin-top:16px;opacity:.85}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 26px}
+.chip{padding:9px 16px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:99px;padding:8px 16px;min-width:0;flex:0 1 260px}
+.search input{border:0;background:none;font:inherit;color:inherit;outline:none;width:100%;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
+.prod{background:var(--card);border-radius:var(--r,18px);overflow:hidden;display:flex;flex-direction:column}
+.pimg{aspect-ratio:1/1;background:var(--tint);display:grid;place-items:center;position:relative;width:100%}
+.pimg svg{width:62%;height:62%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .pimg svg{transform:scale(1.07) rotate(-2deg)}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pbody h3{font-family:var(--disp),serif;font-size:21px;font-weight:var(--dw,600);line-height:1.2}
+.pbody .desc{font-size:15px;opacity:.75;flex:1}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-weight:700;font-size:18px}
+.add{padding:9px 14px;border-radius:99px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:14px}
+.none{grid-column:1/-1;opacity:.7;padding:30px 0}
+
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.story .pic{aspect-ratio:4/5;border-radius:var(--r,18px);background:var(--card);overflow:hidden;position:relative}
+.story .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:40px}
+.fact{background:var(--card);border-radius:var(--r,18px);padding:22px}
+.fact h3{font-family:var(--disp),serif;font-size:20px;font-weight:var(--dw,600);margin-bottom:6px}
+.fact p{font-size:15px;opacity:.8}
+footer{padding:40px clamp(18px,5vw,56px);font-size:14px;opacity:.75;text-align:center;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:81;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.dh h2{font-family:var(--disp),serif;font-size:26px;font-weight:var(--dw,600)}
+.x{font-size:28px;line-height:1;width:40px;height:40px}
+.lines-c{flex:1;overflow:auto;padding:10px 22px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.li .nm{font-weight:600}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.empty{opacity:.7;padding:30px 0}
+.df{padding:18px 22px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);display:grid;gap:12px}
+.opt{display:flex;gap:8px}
+.opt button{flex:1;padding:10px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:14px}
+.opt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;justify-content:space-between}
+.tot{font-weight:700;font-size:19px}
+.btn.full{justify-content:center;width:100%}
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(0,0,0,.5);padding:20px}
+.modal div{background:var(--bg);border-radius:20px;padding:30px;max-width:440px;text-align:center}
+.modal h3{font-family:var(--disp),serif;font-size:28px;font-weight:var(--dw,600);margin-bottom:10px}
+.modal p{margin-bottom:18px}
+
+@media (max-width:760px){
+  nav a{display:none}
+  .brand small{display:none}
+  .cartb .lbl{display:none}
+  .story{grid-template-columns:1fr}
+  .search{margin-left:0;flex:1 1 100%}
+  .hint{bottom:18vh}
+  .stat,.corner{display:none}
+  .lines{bottom:28vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .hero{height:100vh}.chapters{height:auto!important}
+  .cstage{position:relative;height:auto}.track{flex-direction:column;transform:none!important}
+  .ch{flex-basis:auto;min-height:80vh}
+  .ctext,.lines p:last-child{opacity:1;transform:none}
+  .enter{opacity:1;pointer-events:auto}
+}
+</style>
+</head>
+<body>
+<div class="note" id="note">Preview made by Corner Pixel for <b>Howards of Stratford</b>. This is not their official website. Products, prices and pictures are examples, and nothing can be bought here.</div>
+<header id="hdr">
+  <a class="brand" href="#top">Howards of Stratford<small>Stratford-upon-Avon</small></a>
+  <nav><a href="#shop">Shop</a><a href="#story">About</a><a href="#visit">Visit</a>
+  <button class="cartb" id="cartBtn" aria-label="Open basket"><span class="lbl">Basket</span><span class="n" id="count">0</span></button></nav>
+</header>
+
+<div class="hero" id="top">
+  <div class="stage bars" id="stage">
+    <div class="zoomer" id="zoomer"><svg class="scene" id="heroSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <p class="sell" id="sell">The cabinet, open online</p><div class="corner cl" id="cl">Stratford-upon-Avon</div><div class="stat" id="stat"></div><div class="lines" id="lines"></div>
+    <div class="hint" id="hint">Scroll slowly</div>
+    <div class="enter" id="enter"><button class="btn" id="go">View the collection</button></div>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<div class="chapters" id="chapters"><div class="cstage" id="cstage"><div class="track" id="track"></div><div class="cprog" id="cprog"></div></div></div>
+
+<section class="wrap" id="shop"><div class="inner">
+  <p class="kick">Shop online</p>
+  <h2 class="big disp">The cabinet, open online</h2>
+  <p class="lead">Customers see pieces with prices, reserve or buy, and collect from Wood Street. On the real site, your own stock and prices would be here.</p>
+  <div class="tools" id="chips"><label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search" aria-label="Search products"></label></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="wrap" id="story" style="background:var(--card2)"><div class="inner story">
+  <div><p class="kick">Our story</p><h2 class="big disp">Jewellers in Stratford-upon-Avon</h2><p class="lead">Howards of Stratford buys, sells and sources antique, vintage and contemporary jewels, silverware and collectables at 44a Wood Street. Members of the British Antique Dealers&#x27; Association. This preview shows pieces online with prices.</p></div>
+  <div class="pic" id="storyPic"></div>
+</div></section>
+
+<section class="wrap" id="visit"><div class="inner">
+  <p class="kick">Visit</p><h2 class="big disp">Visit the shop</h2>
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<footer>Howards of Stratford · Preview made by <a href="https://cornerpixel.pages.dev">Corner Pixel</a>. This is not the official website of Howards of Stratford.</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Basket">
+  <div class="dh"><h2>Your basket</h2><button class="x" id="close" aria-label="Close basket">×</button></div>
+  <div class="lines-c" id="cartLines"></div>
+  <div class="df">
+    <div class="opt" id="opt"></div>
+    <div class="row"><span>Subtotal</span><span id="sub">£0.00</span></div>
+    <div class="row"><span id="dlbl">Delivery</span><span id="del">£0.00</span></div>
+    <div class="row tot"><span>Total</span><span id="tot">£0.00</span></div>
+    <button class="btn full" id="checkout">Checkout</button>
+  </div>
+</aside>
+<div class="modal" id="modal" hidden><div><h3>This is a preview</h3><p>On the real site this is where customers would pay securely. Nothing can be bought from this preview.</p><button class="btn" id="mok">Got it</button></div></div>
+
+<script>
+const C = {"slug": "howards", "name": "Howards of Stratford", "dispFont": "Cormorant", "dw": 700, "heroWord": "HOWARDS", "hero": {"sky": ["#142424", "#2e4a46", "#c8b07a"], "glow": "#ffe9b8", "far": "#2a3e3a", "near": "#141f1d", "word": "#f3efe7", "sunX": 1220, "pa": "#b89b5e", "pb": "#f3efe7", "props": [["ring", 260, 700, 1.3, "#b89b5e", "#e6e0d3"], ["vase", 440, 700, 1.1, "#c8ccd0", "#b89b5e"], ["gem", 1250, 700, 1.1, "#7ab0a0", "#e8f6f0"], ["clock", 1430, 700, 1.1, "#b89b5e", "#f3efe7"]]}, "lines": ["Antique, vintage and contemporary jewels.", "Silverware and unusual collectables.", "Now with prices, online."], "chapters": [{"title": "Antique jewellery", "text": "Rings, brooches and necklaces from past centuries.", "bg": "#e6e0d3", "fg": "#1f3a3a", "ink": "#1c1a17", "a": "#1f3a3a", "b": "#b89b5e", "icons": ["ring", "gem", "earring", "charm"]}, {"title": "Silverware", "text": "Superior quality silver, period and modern.", "bg": "#1f3a3a", "fg": "#b89b5e", "ink": "#fff", "a": "#c8ccd0", "b": "#b89b5e", "icons": ["vase", "bottle", "clock", "vase"]}, {"title": "Collectables", "text": "Unusual pieces you will not find elsewhere.", "bg": "#f0e6d2", "fg": "#8a6a2a", "ink": "#1c1a17", "a": "#8a6a2a", "b": "#fff", "icons": ["clock", "gift", "vase", "gem"]}, {"title": "Buying and sourcing", "text": "Buying, selling, sourcing and creating.", "bg": "#1c1a17", "fg": "#b89b5e", "ink": "#f3efe7", "a": "#b89b5e", "b": "#f3efe7", "icons": ["store", "ring", "gem", "box"]}], "cats": [["rings", "Rings"], ["brooch", "Brooches"], ["silver", "Silver"], ["collect", "Collectables"]], "products": [{"id": "r1", "name": "Georgian diamond ring", "desc": "Example listing.", "price": 1850, "cat": "rings", "icon": "ring", "tint": "#eef0f6", "a": "#c9d8f0", "b": "#b89b5e", "tag": "Antique"}, {"id": "r2", "name": "Edwardian sapphire ring", "desc": "Example listing.", "price": 1250, "cat": "rings", "icon": "ring", "tint": "#e8eef8", "a": "#3a5ad0", "b": "#b89b5e", "tag": ""}, {"id": "b1", "name": "Victorian brooch", "desc": "Example listing.", "price": 480, "cat": "brooch", "icon": "gem", "tint": "#efe4ea", "a": "#9e2a42", "b": "#b89b5e", "tag": ""}, {"id": "b2", "name": "Art Deco brooch", "desc": "Example listing.", "price": 620, "cat": "brooch", "icon": "gem", "tint": "#eef2f2", "a": "#e8e8e8", "b": "#1f3a3a", "tag": ""}, {"id": "s1", "name": "Silver cream jug", "desc": "Example listing.", "price": 340, "cat": "silver", "icon": "vase", "tint": "#eef0f2", "a": "#c8ccd0", "b": "#8a8a8a", "tag": ""}, {"id": "c1", "name": "Carriage clock", "desc": "Example listing.", "price": 560, "cat": "collect", "icon": "clock", "tint": "#f3ecdc", "a": "#b89b5e", "b": "#1c1a17", "tag": "", "from": true}], "modes": [["collect", "Collect from Wood Street", 0], ["deliver", "Insured UK delivery", 12]], "freeOver": 500, "facts": [["Address", "44a Wood Street, Stratford-upon-Avon CV37 6JG"], ["Phone", "01789 205404"], ["Member", "British Antique Dealers' Association"]]};
+const $ = id => document.getElementById(id);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const money = n => "£" + n.toFixed(2);
+
+/* ---------- icon set (viewBox 0 0 100 100) ---------- */
+const I = {
+ plant:(a,b)=>`<path d="M30 62h40l-5 30H35z" fill="${b}"/><rect x="27" y="56" width="46" height="9" rx="3" fill="${b}"/><path d="M50 56V34" stroke="${a}" stroke-width="4"/><path d="M50 44c-14 0-22-8-24-20 14 0 22 7 24 20zM50 38c2-14 10-22 24-24-1 14-9 22-24 24z" fill="${a}"/>`,
+ flower:(a,b)=>`<path d="M50 92V48" stroke="#5c7d45" stroke-width="4"/><path d="M50 72c-10-2-16-8-18-16 10 1 16 7 18 16z" fill="#5c7d45"/>${[0,72,144,216,288].map(d=>`<ellipse cx="50" cy="26" rx="10" ry="15" fill="${a}" transform="rotate(${d} 50 40)"/>`).join("")}<circle cx="50" cy="40" r="8" fill="${b}"/>`,
+ can:(a,b)=>`<path d="M26 44h40v40H26z" fill="${a}"/><path d="M66 52l22-18 4 5-22 22z" fill="${a}"/><path d="M34 44c0-12 24-12 24 0" fill="none" stroke="${b}" stroke-width="5"/><circle cx="93" cy="34" r="3" fill="${b}"/>`,
+ seed:(a,b)=>`<rect x="26" y="14" width="48" height="72" rx="4" fill="${b}"/><circle cx="50" cy="44" r="14" fill="${a}"/><rect x="34" y="66" width="32" height="5" rx="2" fill="${a}" opacity=".6"/>`,
+ tree:(a,b)=>`<rect x="46" y="60" width="8" height="30" fill="${b}"/><path d="M50 10L22 62h56z" fill="${a}"/><path d="M50 28L30 66h40z" fill="${a}" opacity=".8"/>`,
+ ring:(a,b)=>`<circle cx="50" cy="60" r="24" fill="none" stroke="${a}" stroke-width="7"/><path d="M38 34l12-16 12 16-12 10z" fill="${b}"/><path d="M38 34h24" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+ charm:(a,b)=>`<path d="M14 40c16 30 56 30 72 0" fill="none" stroke="${a}" stroke-width="4"/>${[22,36,50,64,78].map((x,i)=>`<circle cx="${x}" cy="${44+Math.sin(i/4*Math.PI)*14}" r="6" fill="${i%2?b:a}"/>`).join("")}<path d="M50 62v8" stroke="${a}" stroke-width="3"/><path d="M50 70c-8-8-14 2-8 8l8 8 8-8c6-6 0-16-8-8z" fill="${b}"/>`,
+ gem:(a,b)=>`<path d="M20 38l14-18h32l14 18-30 44z" fill="${a}"/><path d="M20 38h60M34 20l16 18 16-18M50 38v44" stroke="${b}" stroke-width="2" fill="none" opacity=".8"/>`,
+ earring:(a,b)=>`<path d="M38 18c0-8 12-8 12 0v14" fill="none" stroke="${a}" stroke-width="3"/><circle cx="50" cy="44" r="7" fill="${a}"/><path d="M50 51l-12 30h24z" fill="${b}"/>`,
+ gift:(a,b)=>`<rect x="20" y="40" width="60" height="46" fill="${a}"/><rect x="16" y="30" width="68" height="14" fill="${a}"/><rect x="46" y="30" width="8" height="56" fill="${b}"/><path d="M50 30c-14-14-24-4-14 0zM50 30c14-14 24-4 14 0z" fill="${b}"/>`,
+ steak:(a,b)=>`<path d="M22 46c0-18 24-26 42-20s24 22 14 36-30 22-44 14S22 60 22 46z" fill="${a}"/><path d="M60 40c6 2 10 8 8 14" fill="none" stroke="${b}" stroke-width="6" stroke-linecap="round"/><circle cx="64" cy="52" r="5" fill="${b}"/>`,
+ sausage:(a,b)=>`${[0,1,2].map(i=>`<rect x="${14+i*24}" y="40" width="26" height="20" rx="10" fill="${a}"/>`).join("")}<path d="M38 50h4M62 50h4" stroke="${b}" stroke-width="4"/>`,
+ box:(a,b)=>`<path d="M14 40l36-14 36 14v38l-36 14-36-14z" fill="${a}"/><path d="M14 40l36 14 36-14M50 54v38" fill="none" stroke="${b}" stroke-width="3"/><path d="M30 34l36 14" stroke="${b}" stroke-width="5" opacity=".6"/>`,
+ bird:(a,b)=>`<path d="M20 60c0-18 18-30 36-26 12 2 20 12 24 20l10 2-10 6c-6 16-26 22-42 14-12-4-18-10-18-16z" fill="${a}"/><circle cx="68" cy="46" r="3" fill="${b}"/><path d="M40 92V74M52 92V74" stroke="${b}" stroke-width="3"/>`,
+ paw:(a,b)=>`<ellipse cx="50" cy="64" rx="18" ry="15" fill="${a}"/>${[[28,44],[42,30],[58,30],[72,44]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${a}"/>`).join("")}`,
+ bowl:(a,b)=>`<path d="M14 50h72c-2 22-16 32-36 32S16 72 14 50z" fill="${a}"/>${[30,42,54,66].map(x=>`<circle cx="${x}" cy="46" r="6" fill="${b}"/>`).join("")}`,
+ bag:(a,b)=>`<path d="M28 20h44l6 70H22z" fill="${a}"/><path d="M28 20l4 10h36l4-10" fill="${b}"/><ellipse cx="50" cy="58" rx="12" ry="10" fill="${b}"/><path d="M44 50l3-6M56 50l-3-6" stroke="${b}" stroke-width="4"/>`,
+ bone:(a,b)=>`<path d="M26 40a8 8 0 1 1 8-10l32 0a8 8 0 1 1 8 10v0a8 8 0 1 1-8 10H34a8 8 0 1 1-8-10z" fill="${a}" transform="rotate(-20 50 45)"/>`,
+ fish:(a,b)=>`<path d="M16 50c16-22 44-22 60 0-16 22-44 22-60 0z" fill="${a}"/><path d="M74 50l14-14v28z" fill="${a}"/><circle cx="32" cy="46" r="3" fill="${b}"/>`,
+ vase:(a,b)=>`<path d="M40 12h20v10c14 10 18 26 12 44-4 14-8 22-22 24-14-2-18-10-22-24-6-18-2-34 12-44z" fill="${a}"/><path d="M30 54h40" stroke="${b}" stroke-width="4"/>`,
+ clock:(a,b)=>`<rect x="30" y="10" width="40" height="80" rx="20" fill="${a}"/><circle cx="50" cy="34" r="14" fill="${b}"/><path d="M50 26v8l6 4" stroke="${a}" stroke-width="3" fill="none"/><path d="M50 52v24" stroke="${b}" stroke-width="2"/><circle cx="50" cy="76" r="5" fill="${b}"/>`,
+ lamp:(a,b)=>`<path d="M32 18h36l10 32H22z" fill="${a}"/><path d="M50 50v30" stroke="${b}" stroke-width="5"/><path d="M34 88h32l-4-8H38z" fill="${b}"/>`,
+ chair:(a,b)=>`<path d="M30 12h40v40H30z" fill="${a}"/><path d="M26 52h48v10H26z" fill="${b}"/><path d="M30 62v28M70 62v28" stroke="${a}" stroke-width="6"/>`,
+ record:(a,b)=>`<circle cx="50" cy="50" r="36" fill="${a}"/><circle cx="50" cy="50" r="26" fill="none" stroke="${b}" stroke-width="1" opacity=".5"/><circle cx="50" cy="50" r="11" fill="${b}"/><circle cx="50" cy="50" r="2.5" fill="${a}"/>`,
+ gear:(a,b)=>`<g fill="${a}">${[...Array(8)].map((_,i)=>`<rect x="44" y="10" width="12" height="16" rx="2" transform="rotate(${i*45} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="28"/></g><circle cx="50" cy="50" r="11" fill="${b}"/>`,
+ piston:(a,b)=>`<rect x="30" y="14" width="40" height="34" rx="4" fill="${a}"/><path d="M30 24h40M30 32h40" stroke="${b}" stroke-width="3"/><path d="M50 48l-6 28" stroke="${a}" stroke-width="8"/><circle cx="44" cy="80" r="9" fill="none" stroke="${a}" stroke-width="5"/>`,
+ pipe:(a,b)=>`<path d="M12 70c14 0 18-30 34-30h26c10 0 16 6 16 14v6" fill="none" stroke="${a}" stroke-width="12" stroke-linecap="round"/><path d="M60 40c0-8 16-8 16 0" fill="none" stroke="${b}" stroke-width="4"/>`,
+ wheel:(a,b)=>`<circle cx="50" cy="50" r="36" fill="none" stroke="${a}" stroke-width="9"/><circle cx="50" cy="50" r="7" fill="${b}"/>${[...Array(6)].map((_,i)=>`<path d="M50 50L50 18" stroke="${b}" stroke-width="2" transform="rotate(${i*60} 50 50)"/>`).join("")}`,
+ spanner:(a,b)=>`<path d="M30 20a16 16 0 0 0 18 22l26 26a7 7 0 0 0 10-10L58 32A16 16 0 0 0 36 14l10 10-4 10-10 4z" fill="${a}"/>`,
+ jar:(a,b)=>`<rect x="30" y="18" width="40" height="12" rx="3" fill="${b}"/><rect x="26" y="30" width="48" height="58" rx="10" fill="${a}"/><rect x="32" y="48" width="36" height="22" rx="3" fill="${b}" opacity=".85"/>`,
+ bottle:(a,b)=>`<rect x="40" y="10" width="20" height="12" rx="3" fill="${b}"/><path d="M38 22h24v10c8 4 10 10 10 18v36c0 4-2 6-6 6H34c-4 0-6-2-6-6V50c0-8 2-14 10-18z" fill="${a}"/><rect x="32" y="52" width="36" height="20" rx="3" fill="${b}" opacity=".85"/>`,
+ leaf:(a,b)=>`<path d="M20 80C20 40 46 18 84 16c-2 40-26 64-64 64z" fill="${a}"/><path d="M20 80L68 32" stroke="${b}" stroke-width="3"/>`,
+ grain:(a,b)=>`<path d="M50 92V20" stroke="${a}" stroke-width="3"/>${[0,1,2,3].map(i=>`<ellipse cx="42" cy="${30+i*12}" rx="6" ry="10" fill="${a}" transform="rotate(-30 42 ${30+i*12})"/><ellipse cx="58" cy="${30+i*12}" rx="6" ry="10" fill="${a}" transform="rotate(30 58 ${30+i*12})"/>`).join("")}`,
+ cake:(a,b)=>`<rect x="20" y="50" width="60" height="34" rx="4" fill="${a}"/><path d="M20 58c10 6 20-6 30 0s20 6 30 0" fill="none" stroke="${b}" stroke-width="5"/><rect x="47" y="30" width="6" height="20" fill="${b}"/><path d="M50 20c-5 6 0 10 0 10s5-4 0-10z" fill="#f2a93b"/>`,
+ egg:(a,b)=>`<path d="M14 60h72c0 16-16 26-36 26S14 76 14 60z" fill="${b}"/>${[30,50,70].map(x=>`<ellipse cx="${x}" cy="50" rx="10" ry="13" fill="${a}"/>`).join("")}`,
+ bed:(a,b)=>`<rect x="10" y="50" width="80" height="22" rx="4" fill="${a}"/><rect x="10" y="30" width="12" height="50" rx="3" fill="${b}"/><rect x="26" y="40" width="22" height="12" rx="5" fill="${b}"/><path d="M14 80v8M86 72v16" stroke="${b}" stroke-width="5"/>`,
+ sofa:(a,b)=>`<rect x="18" y="34" width="64" height="26" rx="8" fill="${a}"/><rect x="10" y="48" width="80" height="24" rx="8" fill="${a}"/><rect x="10" y="44" width="14" height="30" rx="6" fill="${b}"/><rect x="76" y="44" width="14" height="30" rx="6" fill="${b}"/><path d="M18 74v10M82 74v10" stroke="${b}" stroke-width="5"/>`,
+ pram:(a,b)=>`<path d="M20 30h20v26h44c0 14-12 22-32 22s-32-8-32-22z" fill="${a}"/><path d="M40 30c20 0 36 12 44 26H40z" fill="${b}"/><circle cx="32" cy="86" r="8" fill="none" stroke="${a}" stroke-width="4"/><circle cx="72" cy="86" r="8" fill="none" stroke="${a}" stroke-width="4"/><path d="M84 56l8-20" stroke="${a}" stroke-width="4"/>`,
+ handle:(a,b)=>`<rect x="40" y="12" width="20" height="76" rx="6" fill="${b}"/><path d="M50 40h34a6 6 0 0 1 0 12H50z" fill="${a}"/><circle cx="50" cy="68" r="5" fill="${a}"/>`,
+ screw:(a,b)=>`<path d="M30 14h40l-6 14H36z" fill="${a}"/><rect x="44" y="28" width="12" height="54" fill="${a}"/>${[34,44,54,64,74].map(y=>`<path d="M40 ${y}l20 6" stroke="${b}" stroke-width="3"/>`).join("")}<path d="M44 82l6 10 6-10z" fill="${a}"/>`,
+ teddy:(a,b)=>`<circle cx="30" cy="24" r="10" fill="${a}"/><circle cx="70" cy="24" r="10" fill="${a}"/><circle cx="50" cy="38" r="22" fill="${a}"/><ellipse cx="50" cy="74" rx="26" ry="20" fill="${a}"/><circle cx="42" cy="34" r="3" fill="${b}"/><circle cx="58" cy="34" r="3" fill="${b}"/><ellipse cx="50" cy="44" rx="7" ry="5" fill="${b}"/>`,
+ store:(a,b)=>`<rect x="16" y="40" width="68" height="48" fill="${a}"/><path d="M12 40l8-20h60l8 20z" fill="${b}"/><rect x="42" y="60" width="16" height="28" fill="${b}"/><rect x="22" y="52" width="14" height="14" fill="${b}" opacity=".7"/><rect x="64" y="52" width="14" height="14" fill="${b}" opacity=".7"/>`,
+};
+const icon = (k,a,b) => `<svg viewBox="0 0 100 100" aria-hidden="true">${(I[k]||I.store)(a,b)}</svg>`;
+
+/* ---------- hero scene ---------- */
+(function hero(){
+  const s = $("heroSvg"), H = C.hero;
+  const rnd = (i)=>{ const x = Math.sin(i*99.13)*43758.5; return x-Math.floor(x); };
+  let g = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H.sky[0]}"/><stop offset=".62" stop-color="${H.sky[1]}"/><stop offset="1" stop-color="${H.sky[2]}"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${H.glow}" stop-opacity=".9"/><stop offset="1" stop-color="${H.glow}" stop-opacity="0"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <rect width="1600" height="900" fill="${H.sky[1]}"/>
+  <g id="sun"><circle cx="${H.sunX}" cy="300" r="70" fill="${H.glow}" opacity=".85"/></g>
+  <g id="specks">${[...Array(40)].map((_,i)=>`<circle cx="${(rnd(i)*1600).toFixed(0)}" cy="${(rnd(i+50)*520).toFixed(0)}" r="${(1+rnd(i+9)*2.4).toFixed(1)}" fill="#fff" opacity="${(.2+rnd(i+3)*.5).toFixed(2)}"/>`).join("")}</g>
+  <path id="far" d="M0 560 C200 500 380 540 560 510 S920 470 1100 520 1420 490 1600 530 V900 H0Z" fill="${H.far}"/>
+  <text id="word" x="800" y="560" text-anchor="middle" font-family="${C.dispFont}" font-weight="${C.dw||700}" font-size="290" fill="${H.word}" letter-spacing="-4">${C.heroWord}</text>
+  <g id="refl" transform="translate(0 1304) scale(1 -1)" opacity=".28" filter="url(#blur)"><text id="wordR" x="800" y="560" text-anchor="middle" font-family="${C.dispFont}" font-weight="${C.dw||700}" font-size="290" fill="${H.word}" letter-spacing="-4">${C.heroWord}</text></g>
+  <g id="near"><path d="M0 680 C260 640 520 700 800 668 S1300 630 1600 676 V900 H0Z" fill="${H.near}"/>`;
+  H.props.forEach((p,i)=>{ g += `<g class="prop" data-x="${p[1]}" data-y="${p[2]}" data-s="${p[3]}" transform="translate(${p[1]} ${p[2]}) scale(${p[3]})"><g transform="translate(-50 -100)">${(I[p[0]]||I.store)(p[4]||H.pa,p[5]||H.pb)}</g></g>`; });
+  g += `</g><rect id="shade" width="1600" height="900" fill="#000" opacity="0"/>`;
+  s.innerHTML = g;
+  $("stat").innerHTML = `<b>${C.name}</b>` + C.facts.map(f=>`<div><span>${f[0]}</span><span>${f[1]}</span></div>`).join("");
+  document.documentElement.style.setProperty("--hw", H.lightSky ? H.word : "#fff");
+  const lines = $("lines"); lines.innerHTML = C.lines.map(t=>`<p>${t}</p>`).join("");
+})();
+
+/* ---------- chapters ---------- */
+(function chapters(){
+  const tr = $("track"), pr = $("cprog");
+  tr.innerHTML = C.chapters.map((c,i)=>{
+    let art = `<rect width="1600" height="900" fill="${c.bg}"/><circle cx="1180" cy="330" r="300" fill="${c.fg}" opacity=".12" class="ly" data-d=".3"/>`;
+    c.icons.forEach((k,j)=>{ const x = [1180,300,1380,180][j]||800, y=[480,250,760,700][j]||450, sc=[3.6,1.4,1.2,1][j]||1;
+      art += `<g class="ly" data-d="${[.55,.2,.75,.35][j]}"><g class="pos" data-j="${j}" transform="translate(${x} ${y}) scale(${sc})"><g transform="translate(-50 -50)">${(I[k]||I.store)(c.a,c.b)}</g></g></g>`; });
+    return `<div class="ch" style="color:${c.ink}"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art}</svg><div class="ctext"><h2 class="disp">${c.title}</h2><p>${c.text}</p></div></div>`;
+  }).join("");
+  pr.innerHTML = C.chapters.map(()=>"<span></span>").join("");
+  $("chapters").style.height = (C.chapters.length * 110 + 100) + "vh";
+})();
+
+/* ---------- scroll ---------- */
+const hdr = $("hdr"), hero = $("top"), stage = $("stage"), hint = $("hint"), enter = $("enter");
+const lineEls = [...document.querySelectorAll("#lines p")];
+const chs = $("chapters"), track = $("track"), cts = [...document.querySelectorAll(".ctext")], dots = [...document.querySelectorAll("#cprog span")], lys = [...document.querySelectorAll(".ch")].map(c=>[...c.querySelectorAll(".ly")]);
+const word = $("word"), wordR = $("wordR"), far = $("far"), near = $("near"), sun = $("sun"), shade = $("shade");
+function fitWord(){
+  const W = innerWidth, Hh = innerHeight, s = Math.max(W/1600, Hh/900), visW = W/s;
+  word.setAttribute("font-size",290); const len = word.getComputedTextLength() || 1600;
+  const fs = Math.min(290, 290*visW*.8/len);
+  const k = Math.min(1, visW/1500);
+  document.querySelectorAll(".prop").forEach(g=>{ const x = 800 + (+g.dataset.x - 800)*k*.95, sc = +g.dataset.s*(k<1?Math.max(.75,k*1.6):1); g.setAttribute("transform",`translate(${x.toFixed(0)} ${g.dataset.y}) scale(${sc.toFixed(2)})`); });
+  const narrow = visW < 1000, h0 = 450, half = visW/2;
+  document.querySelectorAll(".pos").forEach(g=>{ const j=+g.dataset.j;
+    const P = narrow ? [[800,690,2.0],[800-half*.62,190,1.0],[800+half*.62,250,.9],[800-half*.6,780,.8]][j] : [[1180,480,3.6],[300,250,1.4],[1380,760,1.2],[180,700,1]][j];
+    if (P) g.setAttribute("transform",`translate(${P[0].toFixed(0)} ${P[1]}) scale(${P[2]})`); });
+  document.documentElement.style.setProperty("--nh", document.getElementById("note").offsetHeight + "px");
+  [word,wordR].forEach(w=>{ w.setAttribute("font-size",fs.toFixed(0)); w.setAttribute("y",(560).toFixed(0)); });
+}
+function onScroll(){
+  const y = scrollY, vh = innerHeight;
+  const hp = Math.min(1, Math.max(0, y / (hero.offsetHeight - vh)));
+  hdr.classList.toggle("solid", y > hero.offsetHeight - vh*1.1);
+  hdr.classList.toggle("light", y <= hero.offsetHeight - vh*1.1);
+  if (!still){
+    stage.style.setProperty("--bars", Math.min(1, hp*2.2).toFixed(3));
+    word.setAttribute("transform", `translate(800 ${(560-hp*70).toFixed(1)}) scale(${(1+hp*.06).toFixed(3)}) translate(-800 -560)`);
+    far.setAttribute("transform", `translate(0 ${(-hp*40).toFixed(1)})`);
+    near.setAttribute("transform", `translate(800 ${(-hp*120).toFixed(1)}) scale(${(1+hp*.18).toFixed(3)}) translate(-800 0)`);
+    sun.setAttribute("transform", `translate(0 ${(hp*120).toFixed(1)})`);
+    shade.setAttribute("opacity", (hp*.25).toFixed(3));
+    const n = lineEls.length, idx = Math.min(n-1, Math.floor(hp*n*1.02));
+    lineEls.forEach((l,i)=>l.classList.toggle("on", i===idx && hp>.07));
+    hint.style.opacity = hp > .05 ? 0 : .85;
+    $("sell").style.opacity = hp > .06 ? 0 : 1; $("stat").style.opacity = hp > .06 ? 0 : 1;
+    enter.classList.toggle("on", hp > .78);
+  }
+  /* chapters: 70% travel, 30% hold */
+  if (!still){
+    const r = chs.getBoundingClientRect(), span = chs.offsetHeight - vh, N = C.chapters.length;
+    const p = Math.min(1, Math.max(0, -r.top/span)) * N;
+    const k = Math.floor(p), t = p - k;
+    const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+    const c = Math.min(N-1, k + (t<.3 ? 0 : ease((t-.3)/.7)));
+    track.style.transform = `translate3d(${(-c*100).toFixed(3)}vw,0,0)`;
+    const W = innerWidth, s = Math.max(W/1600, vh/900);
+    lys.forEach((arr,i)=>{ const off = c - i; arr.forEach(l=>{ const d = +l.dataset.d; l.setAttribute("transform", `translate(${(off*W*(1-d)/s*.6).toFixed(1)} 0)`); }); });
+    cts.forEach((el,i)=>el.classList.toggle("on", Math.abs(c-i)<.05));
+    dots.forEach((d,i)=>d.classList.toggle("on", Math.round(c)===i));
+  }
+}
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("resize", ()=>{ fitWord(); onScroll(); });
+if (document.fonts) document.fonts.ready.then(()=>{ fitWord(); onScroll(); });
+fitWord(); onScroll();
+if (still) cts.forEach(c=>c.classList.add("on"));
+
+$("go").addEventListener("click", ()=>{
+  if (still){ $("shop").scrollIntoView(); return; }
+  hero.classList.add("go"); $("flash").classList.add("on");
+  setTimeout(()=>{ $("shop").scrollIntoView({behavior:"instant"}); hero.classList.remove("go"); setTimeout(()=>$("flash").classList.remove("on"), 80); }, 950);
+});
+
+/* ---------- story / visit ---------- */
+$("storyPic").innerHTML = `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="${C.hero.sky[1]}"/><circle cx="300" cy="120" r="70" fill="${C.hero.glow}" opacity=".8"/><path d="M0 330 C120 300 260 350 400 320 V500 H0Z" fill="${C.hero.near}"/><g transform="translate(200 300) scale(2.3)"><g transform="translate(-50 -80)">${I.store(C.hero.pa,C.hero.pb)}</g></g></svg>`;
+$("facts").innerHTML = C.facts.map(f=>`<div class="fact"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
+
+/* ---------- shop ---------- */
+let filter="all", query="", cart={}, mode=C.modes[0][0];
+const KEY = "cp_prev_"+C.slug;
+try{ const s=JSON.parse(localStorage.getItem(KEY)||"{}"); cart=s.cart||{}; mode=s.mode||mode; }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify({cart,mode})); }catch(e){} };
+const byId = id => C.products.find(p=>p.id===id);
+$("chips").insertAdjacentHTML("afterbegin", [["all","All"],...C.cats].map(([k,l])=>`<button class="chip${k==="all"?" on":""}" data-f="${k}">${l}</button>`).join(""));
+function grid(){
+  const list = C.products.filter(p=>(filter==="all"||p.cat===filter) && (!query || (p.name+" "+p.desc).toLowerCase().includes(query)));
+  $("grid").innerHTML = list.length ? list.map(p=>`<article class="prod"><div class="pimg" style="--tint:${p.tint}">${p.tag?`<span class="tag">${p.tag}</span>`:""}${icon(p.icon,p.a,p.b)}</div><div class="pbody"><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="prow"><span class="price"${p.sold?' style="text-decoration:line-through;opacity:.5"':""}>${p.from?"<small>from </small>":""}${money(p.price)}</span>${p.sold?`<button class="add" disabled style="opacity:.45;cursor:default">Sold</button>`:`<button class="add" data-add="${p.id}">Add to basket</button>`}</div></div></article>`).join("") : `<p class="none">Nothing matches "${query}". Try another word.</p>`;
+}
+document.addEventListener("click", e=>{
+  const f = e.target.closest("[data-f]"); if (f){ filter=f.dataset.f; document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===f)); grid(); }
+  const a = e.target.closest("[data-add]"); if (a){ cart[a.dataset.add]=(cart[a.dataset.add]||0)+1; render(); const b=$("cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+  const q = e.target.closest("[data-q]"); if (q){ const [id,d]=q.dataset.q.split(","); cart[id]=(cart[id]||0)+(+d); if(cart[id]<=0) delete cart[id]; render(); }
+  const m = e.target.closest("[data-m]"); if (m){ mode=m.dataset.m; render(); }
+});
+$("q").addEventListener("input", e=>{ query=e.target.value.trim().toLowerCase(); grid(); });
+function render(){
+  let n=0, sub=0; for (const k in cart){ const p=byId(k); if(!p){delete cart[k];continue;} n+=cart[k]; sub+=p.price*cart[k]; }
+  const md = C.modes.find(x=>x[0]===mode)||C.modes[0];
+  const del = n===0 ? 0 : (md[2] && sub < (C.freeOver||1e9) ? md[2] : 0);
+  $("count").textContent=n;
+  $("cartLines").innerHTML = n ? Object.keys(cart).map(k=>{const p=byId(k); return `<div class="li"><span class="nm">${p.name}</span><span>${money(p.price*cart[k])}</span><span class="qty"><button data-q="${k},-1" aria-label="One less">−</button>${cart[k]}<button data-q="${k},1" aria-label="One more">+</button></span></div>`;}).join("") : `<p class="empty">Your basket is empty. Add something from the shop.</p>`;
+  $("opt").innerHTML = C.modes.map(x=>`<button data-m="${x[0]}" class="${x[0]===mode?"on":""}">${x[1]}</button>`).join("");
+  $("dlbl").textContent = md[1]; $("sub").textContent=money(sub); $("del").textContent = del?money(del):"Free"; $("tot").textContent=money(sub+del);
+  save();
+}
+const open = v=>{ $("drawer").classList.toggle("on",v); $("scrim").classList.toggle("on",v); };
+$("cartBtn").onclick=()=>open(true); $("close").onclick=()=>open(false); $("scrim").onclick=()=>open(false);
+$("checkout").onclick=()=>{ $("modal").hidden=false; }; $("mok").onclick=()=>{ $("modal").hidden=true; };
+addEventListener("keydown", e=>{ if(e.key==="Escape"){ open(false); $("modal").hidden=true; } });
+grid(); render();
+</script>
+</body>
+</html>
