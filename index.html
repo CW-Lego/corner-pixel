@@ -249,6 +249,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .ads ul{list-style:none;margin:28px 0;padding:0}
 .ads li{padding:16px 0;border-top:1px solid var(--line);color:var(--mute)}
 .ads li b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.ads .cost{margin:0 0 24px;color:var(--mute)}.ads .cost b{display:block;font:400 32px/1.15 "Archivo Black",sans-serif;color:var(--ink);margin-bottom:4px}
 .ads .film{position:relative;width:100%;max-width:340px;justify-self:center;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#e8b95e}
 .ads .film video{width:100%;height:100%;display:block;object-fit:cover}
 .ads .film button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:rgba(11,11,12,.8);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
@@ -263,6 +264,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <li><b>Your real products</b>Your own photos, names and prices, so people get what they saw.</li>
 <li><b>Yours to keep</b>I send you the finished video and you post it wherever you like.</li>
 </ul>
+<p class="cost"><b>£50 a video</b>Or three for £100 when you buy an online shop.</p>
 <a class="btn" href="#contact">Ask about a product ad</a>
 <p class="note">The video is a demo for Oddwick, a shop I made up. I make the video; I don't run paid ad campaigns.</p>
 </div>
@@ -305,7 +307,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <li><span>Google listing care<small>Details kept right, two posts a month, a reply written for each new review for you to approve, and a monthly email with your views and clicks. With or without a website from me. Cancel any time.</small></span><b>£40/mo</b></li>
 <li><span>AI shopping assistant for your shop</span><b>£99 + £15/mo</b></li>
 <li><span>3D showpiece, like the one at the top</span><b>from £100</b></li>
-<li><span>Product ad video<small>About 15 seconds, made from your own photos. Tell me what you sell and I'll send a price first.</small></span><b>Ask me</b></li>
+<li><span>Product ad video<small>About 15 seconds, made from your own photos. Buying an online shop too? Three videos for £100.</small></span><b>£50</b></li>
 <li><span>Booking calendar setup</span><b>£40</b></li>
 <li><span>Extra page</span><b>£30</b></li>
 <li><span>10 more shop products</span><b>£30</b></li>
@@ -381,7 +383,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <label>Shop name<input name="shop" required></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Type of business<select name="type"><option>Shop selling products</option><option>Barber or hair salon</option><option>Café or restaurant</option><option>Nails or beauty</option><option>Florist</option><option>Other</option></select></label>
-<label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Google listing care (£40 a month)</option><option>Product ad video</option><option>Not sure yet</option></select></label>
+<label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Google listing care (£40 a month)</option><option>Product ad video (£50)</option><option>Not sure yet</option></select></label>
 <label class="full">Who recommended Corner Pixel? <span style="font-weight:400;color:var(--mute)">(optional)</span><input name="referrer" placeholder="Friend's name, if someone told you about us"></label>
 <label class="full">Anything else?<textarea name="message" rows="3" placeholder="For example: we already have a website but it doesn't work on phones"></textarea></label>
 <div class="full"><button class="btn" type="submit">Send</button><p style="font-size:13px;color:var(--mute);margin:8px 0 0">I only use your details to reply to you. The form is delivered by FormSubmit.</p><p id="formmsg" role="status" style="margin:10px 0 0;font-weight:600"></p></div>
