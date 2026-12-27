@@ -138,9 +138,12 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .aim .shot a{display:block;border-radius:20px;overflow:hidden;border:1px solid #3a3352;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 90px rgba(124,77,255,.22);transform:rotateX(var(--rx,0deg)) scale(var(--sc,1));transform-origin:50% 100%;will-change:transform}
 .aim .shot img{width:100%;height:auto}
 .aim .shot p{font-size:14px;color:#a8a29e;margin:14px 0 0}
-.aim .cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.aim .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center}
+.aim .reel{position:relative;max-width:380px;width:100%;justify-self:center;border-radius:24px;overflow:hidden;border:1px solid #3a3352;aspect-ratio:9/16;background:#08080a}
+.aim .reel video{width:100%;height:100%;display:block;object-fit:cover}
+.aim .reel button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:rgba(11,11,12,.8);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
 .aim .cols p{font-size:19px;margin:0 0 16px;color:#d9d4cf;max-width:34em}
-.aim ul{list-style:none;margin:0;padding:0}
+.aim ul{list-style:none;margin:30px 0 0;padding:0}
 .aim li{padding:18px 0;border-top:1px solid #2e2e33;font-size:17px;color:#d9d4cf}
 .aim li b{display:block;color:#fff;font-size:19px;margin-bottom:2px}
 .aim .cols .sig{font-weight:700;color:#fff;margin-top:22px}
@@ -151,16 +154,17 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <h2 id="aimline">A good website shouldn't be a <em>luxury</em>.</h2>
 <div class="shot" id="aimshot"><a href="homeware/"><img src="homeware-shot.jpg" alt="Oddwick, an example online shop selling colourful mugs, vases and candles"></a><p>Oddwick, a demo online shop. Tap it to place a pretend order.</p></div>
 <div class="cols">
+<div class="reel"><video id="reel" src="reel.mp4" poster="reel-poster.jpg" muted loop playsinline preload="none" aria-label="A 24 second film: one orange pixel builds a small shop, then its online shop"></video><button type="button" id="reelsound">Sound on</button></div>
 <div>
 <p>Chains have whole teams making their websites. Many independent shops have a Facebook page, an old site, or nothing at all, so people who want to buy online end up at the big brands instead.</p>
 <p>I don't think your budget should decide whether customers can find you. So I started Corner Pixel, to give small shops a website as good as the big brands', at a price they can afford.</p>
 <p class="sig">Legolas, founder of Corner Pixel</p>
-</div>
 <ul>
 <li><b>Easy to buy from</b>Customers can find you, trust you and order online.</li>
 <li><b>Fair from the start</b>You see your site free before you pay a penny.</li>
 <li><b>Big-shop tools</b>AI helps a one-person shop answer customers like a big one.</li>
 </ul>
+</div>
 </div>
 </div></section>
 
@@ -383,6 +387,16 @@ document.getElementById("enquiry").addEventListener("submit",function(e){
 
 <footer><div class="wrap"><span>© Corner Pixel</span><span>Online shops and websites for independent businesses · cornerpixel.sites@gmail.com</span><a href="https://www.instagram.com/cornerpixel.uk/" target="_blank" rel="noopener">Instagram @cornerpixel.uk</a></div></footer>
 
+<script>
+(function(){
+  var v=document.getElementById("reel"),b=document.getElementById("reelsound"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(){var p=v.play();if(p)p.catch(function(){v.controls=true})}
+  if(still){v.controls=true}
+  else if("IntersectionObserver" in window){new IntersectionObserver(function(e){e[0].isIntersecting?play():v.pause()},{threshold:.35}).observe(v)}
+  else v.controls=true;
+  b.addEventListener("click",function(){v.muted=!v.muted;b.textContent=v.muted?"Sound on":"Sound off";if(!v.muted){v.currentTime=0;play()}});
+})();
+</script>
 <script>
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
