@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Online order preview for Willetts Butchers, by Corner Pixel</title>
+<style>
+@font-face{font-family:Shippori;src:url(shippori-mincho-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:ShipporiJP;src:url(shippori-jp.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Zen;src:url(zen-kaku-gothic-new-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Zen;src:url(zen-kaku-gothic-new-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Zen;src:url(zen-kaku-gothic-new-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ox:#4a1318;--ox2:#360c10;--steel:#d9dfe1;--pale:#eef1f2;--ink:#2a0f12;--mid:#6a4a4c;--fat:#f6e6dc;--brass:#d9b25c;--beef:#a8262d;--head:Shippori,ShipporiJP,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--pale)}
+body{font:400 17px/1.6 Zen,system-ui,sans-serif;color:var(--ink);background:var(--pale);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.jp{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+section{scroll-margin-top:0}
+.note{position:sticky;top:0;z-index:30;background:var(--ox2);color:#f0dcd3;text-align:center;font-size:14.5px;line-height:1.4;padding:9px 18px}.note a{color:var(--brass)}
+header{position:sticky;top:var(--nh,40px);z-index:20;height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(18px,4vw,56px);color:var(--fat);transition:background .35s}
+.solid .bar{background:var(--ox)}
+.brand{text-decoration:none;font:700 27px/1 var(--head)}.brand span{display:block;font:500 13.5px/1.3 Zen,sans-serif;opacity:.85;margin-top:4px}
+.bar nav{display:flex;gap:28px}.bar nav a{text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}.bar nav a:hover{border-color:var(--brass)}
+.bk{border:1.5px solid rgba(246,230,220,.55);border-radius:4px;padding:9px 16px;font-weight:700;white-space:nowrap}.bk:hover{background:var(--fat);color:var(--ox)}
+.bcount{display:inline-block;min-width:1.2em;margin-left:6px;color:var(--brass)}.bk:hover .bcount{color:var(--beef)}
+
+#cuts{height:680vh;background:var(--ox)}
+.stage{position:sticky;top:var(--nh,40px);height:calc(100vh - var(--nh,40px));height:calc(100svh - var(--nh,40px));overflow:hidden;color:var(--fat)}
+#scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#scene.ready{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(54,12,16,.9) 0,rgba(54,12,16,.75) 90px,rgba(54,12,16,0) 210px),linear-gradient(90deg,rgba(54,12,16,.93) 0,rgba(54,12,16,.72) 30%,rgba(54,12,16,0) 54%)}
+.cap{position:absolute;left:clamp(20px,6vw,96px);top:53%;width:min(38vw,520px);transform:translateY(-50%);opacity:0;visibility:hidden}
+.cap h1{font-size:min(clamp(40px,4.7vw,74px),11vh)}.cap h2{font-size:clamp(38px,4.6vw,70px)}
+.cap .jp{font-size:clamp(20px,2vw,30px);color:var(--brass);margin-bottom:10px;letter-spacing:.06em}
+.cap p{margin-top:18px;font-size:clamp(17px,1.35vw,20px);max-width:34ch;color:#f3dfd6}
+.btn{display:inline-block;margin-top:26px;background:var(--brass);color:var(--ox2);font-weight:700;padding:13px 24px;border-radius:4px;text-decoration:none;transition:background .2s}.btn:hover{background:#ecca7f}
+.gauge{position:absolute;right:clamp(14px,3vw,44px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.gauge button{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:44px;font-weight:500;font-size:15px;color:var(--ink)}
+.gauge span{background:rgba(238,241,242,.9);border-radius:3px;padding:1px 8px;opacity:0;transform:translateX(6px);transition:.25s}.gauge button:hover span,.gauge button:focus-visible span,.gauge [aria-current=true] span{opacity:1;transform:none}
+.gauge i{display:block;width:44px;background:#5d2023;border-radius:2px;transition:.3s}.gauge [aria-current=true] i{background:var(--beef);width:66px}
+.nogl #cuts{height:auto}.nogl .stage{position:relative;height:auto;padding:130px 0 60px;background:var(--ox) url(beef-suki.webp) right 8% center/46% no-repeat}.nogl .shade,.nogl .veil{display:none}.nogl #scene,.nogl .gauge{display:none}.nogl .cap{position:static;transform:none;opacity:1!important;visibility:visible!important;margin:0 6vw 48px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+#shop{padding:clamp(70px,9vw,130px) 0 clamp(60px,8vw,110px)}
+#shop h2,.split h2,.why h2{font-size:clamp(34px,4vw,56px)}
+.lead{margin-top:14px;max-width:56ch;color:var(--mid);font-size:18px}
+.filter{display:flex;flex-wrap:wrap;gap:4px 26px;margin:34px 0 26px;border-bottom:1px solid #c0c8cb}
+.filter button{padding:10px 0;font-weight:500;color:var(--mid);border-bottom:3px solid transparent;margin-bottom:-1px}.filter [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--beef)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 24px}
+.item{display:flex;flex-direction:column}.item[hidden]{display:none}
+.item img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:3px;background:#d9d9d5}
+.item h3{font-size:22px;margin-top:16px;line-height:1.2}.item p{color:var(--mid);font-size:16px;line-height:1.45;margin-top:5px;flex:1}
+.w{display:flex;margin:14px 0 12px;border:0}.w legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.w label{flex:1;position:relative;cursor:pointer}.w input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.w span{display:block;text-align:center;padding:9px 2px;font-size:15px;font-weight:500;border:1px solid #aab4b8;margin-left:-1px}.w input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.w input:focus-visible+span{outline:3px solid var(--brass);outline-offset:2px;position:relative}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px}.buy b{font:700 25px/1 var(--head);font-variant-numeric:tabular-nums}
+.buy button{background:var(--beef);color:#fff;font-weight:700;padding:11px 16px;border-radius:4px;font-size:16px}.buy button:hover{background:#8b1b22}
+
+.split{background:var(--steel);padding:clamp(64px,8vw,120px) 0}
+.split .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,7vw,110px);align-items:start}
+.facts{list-style:none}.facts li{padding:20px 0;border-top:1px solid #aeb8bc}.facts li:last-child{border-bottom:1px solid #aeb8bc}.facts strong{display:block;font:700 23px/1.25 var(--head)}.facts span{color:#54393b}
+.why{background:var(--ox);color:var(--fat);padding:clamp(64px,8vw,120px) 0}
+.why .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,7vw,110px)}.why p{margin-top:16px;max-width:52ch;color:#f0dcd3}.why address{font-style:normal;margin-top:22px}
+.hours{width:100%;border-collapse:collapse;align-self:center}.hours td{padding:9px 0;border-bottom:1px solid rgba(246,230,220,.22)}.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+footer{background:var(--ox2);color:#e9d2c8;padding:44px 0 90px;font-size:15.5px}footer .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}footer a{color:var(--brass)}footer strong{display:block;font:700 21px/1.3 var(--head);color:var(--fat);margin-bottom:6px}
+
+dialog{margin:0 0 0 auto;width:min(480px,100vw);max-width:none;height:100dvh;max-height:none;border:0;background:var(--pale);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(42,10,13,.6)}dialog[open]{animation:in .38s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateX(60px);opacity:0}}
+.dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:var(--pale);border-bottom:1px solid #c0c8cb}.dh h2{font-size:26px}.dh button{font-weight:700;padding:8px;text-decoration:underline;text-underline-offset:3px}
+#bbody{padding:8px 24px 40px}.lines{list-style:none}.lines li{display:grid;grid-template-columns:76px 1fr auto;gap:4px 14px;align-items:center;padding:16px 0;border-bottom:1px solid #ccd4d7}.lines img{border-radius:3px;object-fit:cover;grid-row:span 2}.lines strong{display:block;line-height:1.25}.lines span{color:var(--mid);font-size:15px}.lp{font-variant-numeric:tabular-nums}.lines li>div:nth-of-type(1){grid-column:2}.qty{grid-column:2;display:flex;align-items:center;gap:4px}.qty button{width:40px;height:36px;border:1px solid #aab4b8;border-radius:3px;font-size:19px;line-height:1}.qty b{min-width:30px;text-align:center}.lp{grid-column:3;grid-row:1}
+fieldset{border:0;margin-top:24px}legend{font:700 19px/1.3 var(--head);margin-bottom:10px}
+.modes label{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ccd4d7;cursor:pointer}.modes input{margin-top:6px;accent-color:var(--beef);width:18px;height:18px}.modes b{display:block}.modes span{color:var(--mid)}.modes b{color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.days legend{display:contents}.days .lg{grid-column:1/-1;display:block;text-align:left;border:0;padding:0;font:700 19px/1.3 var(--head)}.days label{position:relative}.days input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.days label span{display:block;text-align:center;padding:11px 4px;border:1px solid #aab4b8;border-radius:3px;font-weight:500;font-size:15.5px}.days input:checked+span{background:var(--ink);color:#fff}.days input:focus-visible+span{outline:3px solid var(--brass)}
+.sum{margin-top:24px}.sum div{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}.sum .tot{font:700 24px/1.5 var(--head)}
+.hint{color:var(--beef);font-weight:700;min-height:1.6em}.wide{width:100%;margin-top:4px}.empty,.done{padding:34px 0}.done h3{font-size:30px}.done p{margin-top:12px}
+#live{position:absolute;left:-9999px}
+.mb{display:none}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+ .note{font-size:13px;padding:7px 14px}section{scroll-margin-top:70px}.bar{padding:12px 18px}.bar nav{display:none}.brand{font-size:23px}
+ .shade{background:linear-gradient(180deg,rgba(54,12,16,.9) 0,rgba(54,12,16,.75) 90px,rgba(54,12,16,0) 190px),linear-gradient(0deg,rgba(54,12,16,.97) 0,rgba(54,12,16,.88) 30%,rgba(54,12,16,0) 52%)}
+ .cap{top:auto;bottom:clamp(26px,5svh,54px);left:20px;right:20px;width:auto;transform:none}.cap h1{font-size:clamp(34px,10vw,44px)}.cap h2{font-size:38px}.cap .jp{font-size:19px;margin-bottom:4px}.cap p{margin-top:10px;font-size:17px}.btn{margin-top:16px}
+ .gauge{top:24%;right:10px;transform:none;gap:0}.gauge span{display:none}.gauge i{width:26px}.gauge [aria-current=true] i{width:38px}
+ .split .wrap,.why .wrap,footer .wrap{grid-template-columns:1fr}
+ .has-items .mb{display:flex;position:fixed;z-index:15;left:14px;right:14px;bottom:14px;justify-content:space-between;background:var(--beef);color:#fff;font-weight:700;padding:15px 20px;border-radius:5px;box-shadow:0 10px 30px rgba(42,10,13,.35)}.mb .bcount{color:#fff}}
+@media(max-width:480px){.grid{gap:36px 16px}.item h3{font-size:19px}.item p{font-size:15px}.w span{font-size:14px;padding:9px 0}.buy{flex-direction:column;align-items:stretch}.buy b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="note"><b>Preview made by Corner Pixel for Willetts Butchers.</b> This is not their official website. Products and prices are examples. <a href="#about-preview">About this preview</a></p>
+<header id="top"><div class="bar"><a class="brand" href="#cuts">Willetts<span>Family butchers since 1933</span></a>
+<nav aria-label="Main"><a href="#cuts">The cuts</a><a href="#shop">Order</a><a href="#delivery">Delivery</a><a href="#visit">Visit</a></nav>
+<button class="bk" data-open-basket>Basket<span class="bcount">0</span></button></div></header>
+
+<main>
+<section id="cuts" aria-label="Our four cuts">
+ <div class="stage"><canvas id="scene" role="img" aria-label="A block of marbled beef being sliced by hand into four thicknesses"></canvas><div class="shade"></div>
+  <div class="cap" data-c="-1"><h1>Sliced by hand in Carshalton, delivered cold</h1><p>Traditional Japanese cuts of beef and pork, from the thinnest shabu shabu to thick yakiniku.</p><a class="btn" href="#shop">Order your meat</a></div>
+  <div class="cap" data-c="0"><p class="jp" lang="ja">しゃぶしゃぶ</p><h2>Shabu shabu</h2><p>Our thinnest cut. It needs only a few seconds in hot broth.</p><a class="btn" href="#shop" data-go="shabu">Order shabu shabu</a></div>
+  <div class="cap" data-c="1"><p class="jp" lang="ja">すき焼き</p><h2>Sukiyaki</h2><p>A little thicker, so it holds together as it simmers in the pan.</p><a class="btn" href="#shop" data-go="suki">Order sukiyaki</a></div>
+  <div class="cap" data-c="2"><p class="jp" lang="ja">生姜焼き</p><h2>Shogayaki</h2><p>Made for ginger pork. Thick enough to brown, thin enough to cook fast.</p><a class="btn" href="#shop" data-go="shoga">Order shogayaki</a></div>
+  <div class="cap" data-c="3"><p class="jp" lang="ja">焼肉</p><h2>Yakiniku</h2><p>The thickest of the four, cut to go straight on the grill.</p><a class="btn" href="#shop" data-go="yaki">Order yakiniku</a></div>
+  <div class="gauge" role="group" aria-label="Jump to a cut"><button data-j="0"><span>Shabu shabu</span><i style="height:2px"></i></button><button data-j="1"><span>Sukiyaki</span><i style="height:5px"></i></button><button data-j="2"><span>Shogayaki</span><i style="height:10px"></i></button><button data-j="3"><span>Yakiniku</span><i style="height:18px"></i></button></div>
+ </div>
+</section>
+
+<section id="shop"><div class="wrap"><h2>Choose your cut and weight</h2><p class="lead">We slice each order by hand, then pack it cold. Pick a weight and the price changes as you go.</p>
+<div class="filter" role="group" aria-label="Filter by cut"></div><div class="grid"></div></div></section>
+
+<section class="split" id="delivery"><div class="wrap"><div><h2>It arrives cold, on the day you choose</h2><p class="lead">Pick your delivery day at the checkout, or collect from the shop in Carshalton Beeches.</p></div>
+<ul class="facts"><li><strong>Wednesday, Thursday or Friday</strong><span>Delivered by 4pm to the UK mainland. Some London orders come with our own driver.</span></li><li><strong>Kept below eight degrees</strong><span>Foam-lined boxes with ice sheets keep your meat cold for over 24 hours.</span></li><li><strong>Free over your area's minimum</strong><span>Otherwise delivery is £9.99. This preview uses £60 as an example.</span></li><li><strong>A break after mid-December</strong><span>Deliveries start again in the first full working week of January.</span></li></ul></div></section>
+
+<section class="why" id="visit"><div class="wrap"><div><h2>On Banstead Road since 1933</h2><p>We're a family butchers in Carshalton Beeches. Our Japanese slicing was taught to us by a former colleague who learned the craft in Japan.</p><p>Come in for English cuts, handmade sausages and burgers too.</p><address>87 Banstead Road, Carshalton Beeches, Surrey SM5 3NP<br><a href="tel:+442086424239">020 8642 4239</a></address></div>
+<table class="hours"><caption class="jp" style="text-align:left;font-size:23px;margin-bottom:10px">Opening hours</caption><tr><td>Monday</td><td>Closed</td></tr><tr><td>Tuesday to Friday</td><td>8am to 1pm, 2pm to 5pm</td></tr><tr><td>Saturday</td><td>8am to 3pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div></section>
+</main>
+<footer id="about-preview"><div class="wrap"><div><strong>About this preview</strong><p>I'm Legolas from <a href="https://cornerpixel.pages.dev">Corner Pixel</a>. I made this to show how ordering could work without downloading a form. Facts about the shop come from the current Willetts website. The pictures are computer-drawn, and the real site would use your own photos, products and prices.</p></div><p>Nothing can be bought here and no details are collected. If you're from Willetts and would like this taken down, email <a href="mailto:cornerpixel.sites@gmail.com">cornerpixel.sites@gmail.com</a>.</p></div></footer>
+
+<button class="mb" data-open-basket><span>View basket (<span class="bcount">0</span>)</span><span class="btotal"></span></button>
+<dialog id="basket" aria-labelledby="bt"><div class="dh"><h2 id="bt">Your order</h2><button data-a="close">Close</button></div><div id="bbody"></div></dialog><div id="live" aria-live="polite"></div>
+<script src="basket.js"></script>
+<script>
+const W=[{l:'250g',m:.5},{l:'500g',m:1},{l:'1kg',m:2}];
+const ITEMS=[
+ {id:'bsh',cut:'shabu',name:'Beef shabu shabu',d:'Scottish sirloin, our thinnest slice.',price:19,img:'beef-shabu.webp'},
+ {id:'bsu',cut:'suki',name:'Beef sukiyaki',d:'Scottish sirloin, a little thicker for the pan.',price:19,img:'beef-suki.webp'},
+ {id:'bya',cut:'yaki',name:'Beef yakiniku',d:'Scottish sirloin, sliced thick for the grill.',price:19.5,img:'beef-yaki.webp'},
+ {id:'psh',cut:'shabu',name:'Pork shabu shabu',d:'English pork loin, sliced very thin.',price:9,img:'pork-shabu.webp'},
+ {id:'pgi',cut:'shoga',name:'Pork shogayaki',d:'English pork loin, ready for ginger and soy.',price:9,img:'pork-shoga.webp'},
+ {id:'kak',cut:'other',name:'Kakuni',d:'Diced pork belly for slow braising.',price:8.5,img:'dice.webp'},
+ {id:'cha',cut:'other',name:'Chashu block',d:'Pork shoulder in one piece, to roll and roast.',price:8.5,img:'chashu.webp'},
+ {id:'dor',cut:'other',name:'Dorayaki',d:'Red bean pancakes, added to your meat order.',price:6,size:'Pack of 3',img:'dorayaki.webp',one:true}];
+const gbp=n=>'£'+n.toFixed(2),grid=document.querySelector('.grid');
+grid.innerHTML=ITEMS.map(i=>`<article class="item" data-cut="${i.cut}" data-id="${i.id}"><img src="${i.img}" alt="" width="760" height="608" loading="lazy"><h3>${i.name}</h3><p>${i.d}</p><fieldset class="w"><legend>Weight for ${i.name}</legend>${(i.one?[{l:i.size}]:W).map((w,n)=>`<label><input type="radio" name="w-${i.id}" value="${n}" ${n===(i.one?0:1)?'checked':''}><span>${w.l}</span></label>`).join('')}</fieldset><div class="buy"><b>${gbp(i.price)}</b><button aria-label="Add ${i.name} to basket">Add to basket</button></div></article>`).join('');
+function days(){const out=[],d=new Date();d.setDate(d.getDate()+3);const jan=y=>{const m=new Date(y,0,1);while(m.getDay()!==1)m.setDate(m.getDate()+1);return m};
+ while(out.length<3){const w=d.getDay(),shut=(d.getMonth()===11&&d.getDate()>14)||(d.getMonth()===0&&d<jan(d.getFullYear()));if(w>=3&&w<=5&&!shut)out.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}));d.setDate(d.getDate()+1)}return out}
+const B=Basket({empty:'Your order is empty. Start with a cut, then choose a weight.',days,daysLabel:'Choose your day',
+ modes:[{id:'d',label:'Deliver it cold',note:'£9.99, or free over £60 in this example',fee:9.99,free:60,sumLabel:'Delivery',cta:'Go to payment'},{id:'c',label:'Collect from the shop',note:'87 Banstead Road, Carshalton Beeches',fee:0,sumLabel:'Collection',cta:'Go to payment'}],
+ doneTitle:"That's the whole order",doneText:(m,d)=>m.id==='d'?`We'd slice it by hand and deliver it cold on ${d}.`:`We'd slice it by hand and have it ready on ${d}.`});
+grid.addEventListener('change',e=>{const a=e.target.closest('.item'),i=ITEMS.find(x=>x.id===a.dataset.id);a.querySelector('.buy b').textContent=gbp(i.price*W[+e.target.value].m)});
+grid.addEventListener('click',e=>{const b=e.target.closest('.buy button');if(!b)return;const a=b.closest('.item'),i=ITEMS.find(x=>x.id===a.dataset.id);B.add(i,i.one?null:W[+a.querySelector('input:checked').value]);b.textContent='Added';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Add to basket',1400)});
+const F=[['all','Everything'],['shabu','Shabu shabu'],['suki','Sukiyaki'],['shoga','Shogayaki'],['yaki','Yakiniku'],['other','Braising and sweets']],fl=document.querySelector('.filter');
+fl.innerHTML=F.map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('');
+function filter(k){fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));grid.querySelectorAll('.item').forEach(a=>a.hidden=k!=='all'&&a.dataset.cut!==k)}filter('all');
+fl.addEventListener('click',e=>e.target.dataset.f&&filter(e.target.dataset.f));document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>filter(a.dataset.go)));
+/* captions follow the knife */
+const caps=[...document.querySelectorAll('.cap')],gs=[...document.querySelectorAll('.gauge button')],mob=matchMedia('(max-width:820px)');
+window.onScene=(p,u)=>{const c=Math.min(3,Math.floor(u/3)),f=u/3-c;caps.forEach(el=>{const k=+el.dataset.c;let o=k<0?1-Math.max(0,(p-.045)/.05):p<=.10?0:k===c?Math.min(1,f/.10)*(c<3?Math.min(1,(1-f)/.07):1):0;o=Math.max(0,Math.min(1,o));if(k===0&&p>.09&&c===0)o=Math.min(o,(p-.09)/.03);el.style.opacity=o;el.style.visibility=o>.02?'visible':'hidden';el.style.transform=(mob.matches?'':'translateY(-50%) ')+`translateY(${(1-o)*18}px)`});gs.forEach((g,i)=>g.setAttribute('aria-current',p>.1&&i===c))};
+gs.forEach(g=>g.addEventListener('click',()=>{const s=document.getElementById('cuts'),r=s.offsetHeight-innerHeight;scrollTo({top:s.offsetTop+r*(.10+.2175*(+g.dataset.j)+.17),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
+const nt=document.querySelector('.note'),nh=()=>document.documentElement.style.setProperty('--nh',nt.offsetHeight+'px');nh();addEventListener('resize',nh);
+const hd=document.getElementById('top'),cs=document.getElementById('cuts');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>cs.offsetTop+cs.offsetHeight-80),{passive:true});
+</script>
+<script src="scene.js" defer></script>
+</body></html>

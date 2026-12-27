@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Online shop preview for Health Zone Wimbledon, by Corner Pixel</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--night:#0a2e33;--teal:#0b6f73;--wall:#7fc4bf;--mist:#e3f1ee;--white:#fbfefd;--ink:#0f3034;--mid:#456467;--or:#c94f0c;--sun:#ffb765;--wood:#b98452}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;background:var(--mist)}
+body{font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.note{position:sticky;top:0;z-index:30;background:var(--night);color:#d5ebe8;text-align:center;font-size:14.5px;line-height:1.4;padding:9px 18px}.note a{color:var(--sun)}
+header{position:sticky;top:var(--nh,40px);z-index:20;height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px clamp(18px,4vw,56px);transition:background .35s,color .5s}
+.dark .bar{color:#eafaf7}.solid .bar{background:var(--mist);color:var(--ink)}
+.brand{text-decoration:none;font-weight:800;font-size:25px;letter-spacing:-.04em;line-height:1.1}.brand span{display:block;font-weight:500;font-size:14px;letter-spacing:0}
+.bar nav{display:flex;gap:28px}.bar nav a{text-decoration:none;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}.bar nav a:hover{border-color:currentColor}
+.bk{background:var(--or);color:#fff;border-radius:99px;padding:10px 20px;font-weight:700}.bk:hover{background:#a83f06}.bcount{display:inline-block;min-width:1.1em;margin-left:7px}
+
+#day{height:520vh;background:var(--wall)}.stage{position:sticky;top:var(--nh,40px);height:calc(100vh - var(--nh,40px));height:calc(100svh - var(--nh,40px));overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#scene.ready{opacity:1}
+.cap{position:absolute;left:clamp(20px,5vw,84px);top:53%;width:min(36vw,520px);transform:translateY(-50%);opacity:0;visibility:hidden}
+.cap h1,.cap h2{font-size:min(clamp(42px,5.6vw,88px),11.5vh)}.cap p{margin-top:20px;font-size:clamp(17px,1.4vw,20px);max-width:32ch;font-weight:500}
+.cap.n{color:#f0fbf9}
+.btn{display:inline-block;margin-top:26px;background:var(--or);color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;text-decoration:none}.btn:hover{background:#a83f06}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--v,#7fc4bf) 40px,transparent 170px),linear-gradient(90deg,var(--v,#7fc4bf) 16%,transparent 47%)}
+.nogl #day{height:auto}.nogl .stage{position:relative;height:auto;padding:130px 0 60px}.nogl .shade,.nogl .veil{display:none}.nogl #scene{display:none}.nogl .cap{position:static;transform:none;opacity:1!important;visibility:visible!important;margin:0 6vw 48px;color:var(--ink)}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}section{scroll-margin-top:60px}
+#shop{padding:clamp(70px,9vw,130px) 0 clamp(50px,7vw,100px)}#shop h2,.how h2,.in h2{font-size:clamp(38px,4.8vw,70px)}
+.lead{margin-top:16px;max-width:54ch;color:var(--mid);font-size:18.5px}
+.shelf{margin-top:64px}.shelf>h3{font-size:25px;letter-spacing:-.02em}
+.row{display:grid;grid-template-columns:repeat(4,1fr);position:relative}.row.t{grid-template-columns:repeat(3,1fr) 1fr}
+.item{display:grid;grid-template-rows:250px auto 1fr auto;padding-right:22px}
+.pic{display:flex;align-items:flex-end;justify-content:center;border-bottom:15px solid var(--wood);margin-right:-22px;position:relative;width:calc(100% + 22px)}
+.pic:after{content:'';position:absolute;left:0;right:0;bottom:-27px;height:12px;background:linear-gradient(rgba(15,48,52,.2),transparent)}
+.row .item:last-child{padding-right:0}.row .item:last-child .pic{margin-right:0;width:100%}
+.pic button{display:block;height:100%;width:100%;overflow:hidden;position:relative}.pic img{position:absolute;bottom:0;left:50%;height:236px;width:auto;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}.pic button:hover img{transform:translateX(-50%) rotate(-3deg) scale(1.04)}
+.item h4{font-size:20px;font-weight:700;line-height:1.2;margin-top:22px;letter-spacing:-.015em}.item p{color:var(--mid);font-size:16px;line-height:1.45;margin-top:4px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.buy b{font-size:23px;font-weight:700;font-variant-numeric:normal;letter-spacing:-.02em}.buy button{background:var(--teal);color:#fff;font-weight:700;font-size:16px;padding:11px 18px;border-radius:99px}.buy button:hover{background:#07575a}
+.how{background:var(--night);color:#e8f7f4;padding:clamp(70px,9vw,130px) 0}.how ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px);margin-top:54px;counter-reset:s}.how li{counter-increment:s;border-top:3px solid var(--sun);padding-top:18px}.how li strong{display:block;font-size:24px;line-height:1.2;letter-spacing:-.02em}.how li strong:before{content:counter(s) ". ";color:var(--sun)}.how li span{display:block;margin-top:8px;color:#bfdcd8}
+.in{padding:clamp(64px,8vw,120px) 0}.in .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,7vw,110px);align-items:end}.in p{margin-top:16px;max-width:50ch;color:var(--mid);font-size:18.5px}.in address{font-style:normal;font-size:clamp(21px,2vw,28px);font-weight:600;line-height:1.4;letter-spacing:-.02em}
+footer{background:#cfe5e1;padding:44px 0 90px;font-size:15.5px}footer .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}footer strong{display:block;font-size:20px}
+dialog{margin:0 0 0 auto;width:min(480px,100vw);max-width:none;height:100dvh;max-height:none;border:0;background:var(--white);color:var(--ink);overscroll-behavior:contain}dialog::backdrop{background:rgba(10,46,51,.6)}dialog[open]{animation:in .38s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateX(60px);opacity:0}}
+.dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:var(--white);border-bottom:1px solid #cfe0dd}.dh h2{font-size:27px}.dh button{font-weight:700;padding:8px;text-decoration:underline;text-underline-offset:3px}
+#bbody{padding:8px 24px 40px}.lines{list-style:none}.lines li{display:grid;grid-template-columns:76px 1fr auto;gap:4px 14px;align-items:center;padding:16px 0;border-bottom:1px solid #cfe0dd}.lines img{object-fit:contain;object-position:50% 100%;height:78px;grid-row:span 2}.lines strong{display:block;line-height:1.25}.lines span{color:var(--mid);font-size:15px}.lines li>div:nth-of-type(1){grid-column:2}.qty{grid-column:2;display:flex;align-items:center;gap:4px}.qty button{width:40px;height:36px;border:1px solid #a9c4c0;border-radius:9px;font-size:19px;line-height:1}.qty b{min-width:30px;text-align:center}.lp{grid-column:3;grid-row:1;font-variant-numeric:normal}
+fieldset{border:0;margin-top:24px}legend{font-weight:700;font-size:19px;margin-bottom:6px}.modes label{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #cfe0dd;cursor:pointer}.modes input{margin-top:5px;accent-color:var(--or);width:18px;height:18px}.modes b{display:block;color:var(--ink)}.modes span{color:var(--mid)}
+.sum{margin-top:24px}.sum div{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:normal}.sum .tot{font-weight:800;font-size:23px}.hint{color:var(--or);font-weight:700;min-height:.6em}.wide{width:100%;margin-top:4px}.empty,.done{padding:34px 0}.done h3{font-size:32px}.done p{margin-top:12px}
+#live{position:absolute;left:-9999px}.mb{display:none}
+@media(max-width:1020px){.row,.row.t{grid-template-columns:1fr 1fr;row-gap:44px}.row .item:nth-child(2n){padding-right:0}.row .item:nth-child(2n) .pic{margin-right:0;width:100%}}
+@media(max-width:820px){.note{font-size:13px;padding:7px 14px}section{scroll-margin-top:90px}.bar{padding:12px 18px}.bar nav{display:none}.brand{font-size:22px}
+ .cap{top:auto;bottom:clamp(26px,5svh,54px);left:20px;right:20px;width:auto;transform:none}.cap h1,.cap h2{font-size:min(clamp(38px,11vw,50px),8vh)}.cap p{margin-top:12px;font-size:17px}.btn{margin-top:18px}
+ .veil{background:linear-gradient(180deg,var(--v,#7fc4bf) 100px,transparent 190px),linear-gradient(0deg,var(--v,#7fc4bf) 24%,transparent 54%)}
+ .how ol,.in .wrap,footer .wrap{grid-template-columns:1fr}
+ .has-items .mb{display:flex;position:fixed;z-index:15;left:14px;right:14px;bottom:14px;justify-content:space-between;background:var(--or);color:#fff;font-weight:700;padding:15px 22px;border-radius:99px;box-shadow:0 10px 30px rgba(10,46,51,.35)}}
+@media(max-width:480px){.item{grid-template-rows:190px auto 1fr auto;padding-right:14px}.pic{margin-right:-14px;width:calc(100% + 14px)}.pic img{height:178px}.item h4{font-size:18px}.item p{font-size:15px}.buy{flex-direction:column;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="note"><b>Preview made by Corner Pixel for Health Zone.</b> This is not their official website. Products and prices are examples. <a href="#about-preview">About this preview</a></p>
+<header id="top"><div class="bar"><a class="brand" href="#day">Health Zone<span>Shop in Wimbledon</span></a>
+<nav aria-label="Main"><a href="#shop">Shop</a><a href="#how">Collect or deliver</a><a href="#visit">Visit us</a></nav><button class="bk" data-open-basket>Basket<span class="bcount">0</span></button></div></header>
+<main>
+<section id="day" aria-label="Open day and night"><div class="stage"><canvas id="scene" role="img" aria-label="Shelves of vitamins, body care, tea and honey, as daylight turns to evening"></canvas><div class="veil"></div>
+ <div class="cap" data-a="-1" data-b=".22"><h1>Your local health shop, any hour</h1><p>Vitamins, body care and good things for the cupboard, from Wimbledon Hill Road.</p><a class="btn" href="#shop">Shop the shelves</a></div>
+ <div class="cap n" data-a=".34" data-b=".60"><h2>We've gone home. The shelves are still open.</h2><p>Order at ten at night and pay online, without needing to phone.</p></div>
+ <div class="cap n" data-a=".80" data-b="2"><h2>Packed and waiting for you</h2><p>Collect from the shop, or have it delivered free over £19.</p><a class="btn" href="#shop">Fill your bag</a></div>
+</div></section>
+<section id="shop"><div class="wrap"><h2>Take a look along the shelves</h2><p class="lead">Choose something and it goes straight in your bag. If you'd like advice first, call us on <a href="tel:+442089441133">020 8944 1133</a>.</p><div id="shelves"></div></div></section>
+<section class="how" id="how"><div class="wrap"><h2>Order tonight, collect in Wimbledon</h2><ol><li><strong>Fill your bag</strong><span>Shop at any time, on your phone or computer.</span></li><li><strong>Pay online</strong><span>Pay by card, then choose collection or delivery.</span></li><li><strong>We'll have it ready</strong><span>Pick it up at 30 Wimbledon Hill Road, or wait for the courier.</span></li></ol></div></section>
+<section class="in" id="visit"><div class="wrap"><div><h2>Come in and ask us</h2><p>Health Zone is a shop and clinic in the heart of Wimbledon. Our team can help you find what you're looking for.</p></div><address>30 Wimbledon Hill Road<br>Wimbledon SW19 7PA<br><a href="tel:+442089441133">020 8944 1133</a></address></div></section>
+</main>
+<footer id="about-preview"><div class="wrap"><div><strong>About this preview</strong><p>I'm Legolas from <a href="https://cornerpixel.pages.dev">Corner Pixel</a>. I made this to show how a small online shop could take payments while the current website can't. Facts about the shop come from the Health Zone website. The pictures are computer-drawn, and the real site would use your own photos, products and prices.</p></div><p>Nothing can be bought here and no details are collected. If you're from Health Zone and would like this taken down, email <a href="mailto:cornerpixel.sites@gmail.com">cornerpixel.sites@gmail.com</a>.</p></div></footer>
+<button class="mb" data-open-basket><span>View bag (<span class="bcount">0</span>)</span><span class="btotal"></span></button>
+<dialog id="basket" aria-labelledby="bt"><div class="dh"><h2 id="bt">Your bag</h2><button data-a="close">Close</button></div><div id="bbody"></div></dialog><div id="live" aria-live="polite"></div>
+<script src="basket.js"></script>
+<script>
+const S=[['Vitamins and minerals',[['vitc','Vitamin C tablets','60 tablets',8.99],['d3','Vitamin D3 drops','15 ml bottle',11.5],['mag','Magnesium tablets','90 tablets',12.99]]],
+ ['Skin and body',[['oil','Body oil','250 ml, with a pump',14],['cream','Hand cream','75 ml tube',7.5],['shea','Shea butter','200 g jar',9.25],['soap','Soap bars','Set of three',6.75]]],
+ ['For the cupboard',[['tea','Chamomile tea','40 bags in a tin',5.95],['honey','Raw honey','340 g jar',8.5],['oats','Porridge oats','500 g bag',3.2]]]];
+const all={},gbp=n=>'£'+n.toFixed(2);
+document.getElementById('shelves').innerHTML=S.map(([t,l])=>`<div class="shelf"><h3>${t}</h3><div class="row ${l.length===3?'t':''}">${l.map(([id,n,s,p])=>{all[id]={id,name:n,size:s,price:p,img:id+'.webp'};return`<article class="item" data-id="${id}"><div class="pic"><button tabindex="-1" aria-hidden="true"><img src="${id}.webp" alt="" loading="lazy"></button></div><h4>${n}</h4><p>${s}</p><div class="buy"><b>${gbp(p)}</b><button class="add" aria-label="Add ${n} to bag">Add to bag</button></div></article>`}).join('')}${l.length===3?'<div class="item gap" aria-hidden="true"><div class="pic"></div></div>':''}</div></div>`).join('');
+const B=Basket({empty:'Your bag is empty. Pick something from the shelves.',modes:[{id:'c',label:'Collect from the shop',note:'30 Wimbledon Hill Road, free',fee:0,nodays:true,sumLabel:'Collection',cta:'Go to payment'},{id:'d',label:'Deliver to me',note:'Free over £19, or £2.95 in this example',fee:2.95,free:19,nodays:true,sumLabel:'Delivery',cta:'Go to payment'}],
+ doneTitle:"That's the whole order",doneText:m=>m.id==='c'?"We'd pack your bag and email you when it's ready to collect.":"We'd pack your order and email you when it's on the way."});
+document.getElementById('shelves').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.closest('.item');B.add(all[a.dataset.id]);const im=a.querySelector('img');matchMedia('(prefers-reduced-motion:reduce)').matches||im.animate([{transform:'translateX(-50%)'},{transform:'translateX(-50%) translateY(-34px) rotate(-7deg)'},{transform:'translateX(-50%)'}],{duration:520,easing:'cubic-bezier(.3,.8,.4,1)'});const t=a.querySelector('.add');t.textContent='Added';clearTimeout(t.t);t.t=setTimeout(()=>t.textContent='Add to bag',1400)});
+const caps=[...document.querySelectorAll('.cap')],mob=matchMedia('(max-width:820px)'),hd=document.getElementById('top'),st=document.querySelector('.stage'),ds=document.getElementById('day');
+const mix=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t))+')';
+window.onScene=(p,n)=>{caps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b,o=Math.max(0,Math.min(1,Math.min((p-a)/.06,(b-p)/.06)));c.style.opacity=o;c.style.visibility=o>.02?'visible':'hidden';c.style.transform=(mob.matches?'':'translateY(-50%) ')+`translateY(${(1-o)*18}px)`});st.style.setProperty('--v',mix([127,196,191],[10,46,51],Math.min(1,Math.max(0,(p-.22)/.12))));hd.classList.toggle('dark',p>.34)};
+const nt=document.querySelector('.note'),nh=()=>document.documentElement.style.setProperty('--nh',nt.offsetHeight+'px');nh();addEventListener('resize',nh);
+addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>ds.offsetTop+ds.offsetHeight-100),{passive:true});
+</script>
+<script src="scene.js" defer></script>
+</body></html>
