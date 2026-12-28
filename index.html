@@ -245,30 +245,35 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 
 <style>
 .ads{background:var(--soft)}
-.ads .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,6vw,88px);align-items:center}
-.ads ul{list-style:none;margin:28px 0;padding:0}
-.ads li{padding:16px 0;border-top:1px solid var(--line);color:var(--mute)}
-.ads li b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
-.ads .cost{margin:0 0 24px;color:var(--mute)}.ads .cost b{display:block;font:400 32px/1.15 "Archivo Black",sans-serif;color:var(--ink);margin-bottom:4px}
-.ads .film{position:relative;width:100%;max-width:340px;justify-self:center;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#e8b95e}
+.ads .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:44px}
+.ads .film{position:relative;width:100%;max-width:400px;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#0b0b0c}
 .ads .film video{width:100%;height:100%;display:block;object-fit:cover}
 .ads .film button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:rgba(11,11,12,.8);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
-@media(max-width:760px){.ads .wrap{grid-template-columns:minmax(0,1fr)}}
+.ads h3{margin:24px 0 4px}
+.ads .cost{margin:0 0 12px;font:400 32px/1.15 "Archivo Black",sans-serif;color:var(--ink)}
+.ads .two p:not(.cost){max-width:44ch;color:var(--mute)}
+.ads .end{margin-top:40px}
+@media(max-width:760px){.ads .two{grid-template-columns:minmax(0,1fr);gap:56px}}
 </style>
 <section class="band ads" id="ads"><div class="wrap">
-<div>
 <h2>Your products, in a 15-second ad</h2>
-<p class="lead">Once your shop is online, people need a reason to visit it. I turn your product photos into a short video you can post or use as an ad.</p>
-<ul>
-<li><b>Made for phones</b>Tall video for Instagram Reels, TikTok and YouTube Shorts.</li>
-<li><b>Your real products</b>Your own photos, names and prices, so people get what they saw.</li>
-<li><b>Yours to keep</b>I send you the finished video and you post it wherever you like.</li>
-</ul>
-<p class="cost"><b>£50 a video</b>Or three for £100 when you buy an online shop.</p>
-<a class="btn" href="#contact">Ask about a product ad</a>
-<p class="note">The video is a demo for Oddwick, a shop I made up. I make the video; I don't run paid ad campaigns.</p>
+<p class="lead">Once your shop is online, people need a reason to visit it. I make short, tall videos for Instagram Reels, TikTok and YouTube Shorts. You keep the file and post it wherever you like.</p>
+<div class="two">
+<div>
+<div class="film"><video id="adfilm3d" src="ad-oddwick-3d.mp4" poster="ad-oddwick-3d-poster.jpg" muted loop playsinline preload="none" aria-label="A 15 second 3D demo ad: a candle lights in the dark, the camera circles a vase and flies through a mug handle, then the lights come up on the whole Oddwick range"></video><button type="button" id="adsound3d">Sound on</button></div>
+<h3>Cinematic 3D ad</h3>
+<p class="cost">From £150</p>
+<p>I build your product as a 3D model, then light and film it like a movie. You check the model before I start filming. Best for simple, solid shapes such as mugs, vases, candles, bottles and boxes.</p>
 </div>
+<div>
 <div class="film"><video id="adfilm" src="ad-oddwick.mp4" poster="ad-oddwick-poster.jpg" muted loop playsinline preload="none" aria-label="A 15 second demo ad: a colourful product for each day of the week, ending with the Oddwick shop name"></video><button type="button" id="adsound">Sound on</button></div>
+<h3>Photo ad</h3>
+<p class="cost">£50</p>
+<p>Your own product photos, brought to life with movement, colour and sound. Works for almost anything you have a clear photo of. Three for £100 when you buy an online shop.</p>
+</div>
+</div>
+<div class="end"><a class="btn" href="#contact">Ask about a product ad</a>
+<p class="note">Both videos are demos for Oddwick, a shop I made up. I make the video; I don't run paid ad campaigns.</p></div>
 </div></section>
 
 <style>
@@ -307,7 +312,8 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <li><span>Google listing care<small>Details kept right, two posts a month, a reply written for each new review for you to approve, and a monthly email with your views and clicks. With or without a website from me. Cancel any time.</small></span><b>£40/mo</b></li>
 <li><span>AI shopping assistant for your shop</span><b>£99 + £15/mo</b></li>
 <li><span>3D showpiece, like the one at the top</span><b>from £100</b></li>
-<li><span>Product ad video<small>About 15 seconds, made from your own photos. Buying an online shop too? Three videos for £100.</small></span><b>£50</b></li>
+<li><span>Photo ad<small>About 15 seconds, made from your own photos. Buying an online shop too? Three for £100.</small></span><b>£50</b></li>
+<li><span>Cinematic 3D ad<small>About 15 seconds, with your product built in 3D. I'll confirm the price before you pay.</small></span><b>From £150</b></li>
 <li><span>Booking calendar setup</span><b>£40</b></li>
 <li><span>Extra page</span><b>£30</b></li>
 <li><span>10 more shop products</span><b>£30</b></li>
@@ -357,7 +363,7 @@ details p{margin:10px 0 0;color:var(--mute)}
 <details><summary>What if the AI gets something wrong?</summary><p>It's told to say when it isn't sure and pass the question to you. You see every enquiry it sends, with the full chat attached, and I can update what it knows by message any time.</p></details>
 <details><summary>Why is there a monthly fee for the AI?</summary><p>The AI costs a little to run each time a customer chats. The £15 a month covers that, plus updates when your prices or hours change. Cancel any time and the rest of your website keeps working.</p></details>
 <details><summary>Do you need my password for Google listing care?</summary><p>No, never share it. You add me as a manager on your Google Business Profile, and you can remove me whenever you like. You stay the owner. I can't promise a particular spot on Google, but a complete, up-to-date listing makes it easier for people nearby to choose you.</p></details>
-<details><summary>What do you need to make a product ad?</summary><p>Clear photos of the products you want to show, with their names and prices. The video is made from your photos, so sharp, well-lit ones work best. If a photo won't work, I'll tell you before I start.</p></details>
+<details><summary>What do you need to make a product ad?</summary><p>Clear photos of the products you want to show, with their names and prices. The video is made from your photos, so sharp, well-lit ones work best. If a photo won't work, I'll tell you before I start.</p><p>For a cinematic 3D ad, I also need photos of each product from the front, back, sides and top, plus its measurements. Soft or very detailed things, like clothes and soft toys, are hard to copy well in 3D, so I'll suggest a photo ad for those.</p></details>
 <details><summary>Can I ask for changes to my product ad?</summary><p>Yes. Two rounds of changes are included with each video.</p></details>
 <details><summary>Do you run my ads for me?</summary><p>No. I make the video and send you the file. You post it yourself, or use it if you set up a paid ad. I can't promise how many sales it brings.</p></details>
 <details><summary>What do I need to send you?</summary><p>Your logo if you have one, a few photos, your prices and your opening hours. I'll do the rest.</p></details>
@@ -385,7 +391,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <label>Shop name<input name="shop" required></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Type of business<select name="type"><option>Shop selling products</option><option>Barber or hair salon</option><option>Café or restaurant</option><option>Nails or beauty</option><option>Florist</option><option>Other</option></select></label>
-<label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Google listing care (£40 a month)</option><option>Product ad video (£50)</option><option>Not sure yet</option></select></label>
+<label class="full">I'm interested in<select name="interest"><option>Online shop (£499)</option><option>Website + AI assistant (£399)</option><option>Full site (£300)</option><option>One-page site (£150)</option><option>Google listing care (£40 a month)</option><option>Photo ad (£50)</option><option>Cinematic 3D ad (from £150)</option><option>Not sure yet</option></select></label>
 <label class="full">Who recommended Corner Pixel? <span style="font-weight:400;color:var(--mute)">(optional)</span><input name="referrer" placeholder="Friend's name, if someone told you about us"></label>
 <label class="full">Anything else?<textarea name="message" rows="3" placeholder="For example: we already have a website but it doesn't work on phones"></textarea></label>
 <div class="full"><button class="btn" type="submit">Send</button><p style="font-size:13px;color:var(--mute);margin:8px 0 0">I only use your details to reply to you. The form is delivered by FormSubmit.</p><p id="formmsg" role="status" style="margin:10px 0 0;font-weight:600"></p></div>
@@ -420,7 +426,7 @@ document.getElementById("enquiry").addEventListener("submit",function(e){
 <footer><div class="wrap"><span>© Corner Pixel</span><span>Online shops and websites for independent businesses · cornerpixel.sites@gmail.com</span><a href="https://www.instagram.com/cornerpixel.uk/" target="_blank" rel="noopener">Instagram @cornerpixel.uk</a></div></footer>
 
 <script>
-[["reel","reelsound"],["adfilm","adsound"]].forEach(function(x){(function(id,sound){
+[["reel","reelsound"],["adfilm","adsound"],["adfilm3d","adsound3d"]].forEach(function(x){(function(id,sound){
   var v=document.getElementById(id),b=document.getElementById(sound),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function play(){var p=v.play();if(p)p.catch(function(){v.controls=true})}
   if(still){v.controls=true}
