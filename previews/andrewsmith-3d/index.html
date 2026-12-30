@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Andrew Smith Jewellers · Preview by Corner Pixel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--velvet:#1a1220;--velvet2:#241829;--gold:#d6b16a;--ivory:#f4eee4;--mauve:#9a879f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--velvet);color:var(--ivory);font:400 17px/1.6 'Jost',system-ui,sans-serif;overflow-x:hidden}
+.note{position:fixed;top:0;left:0;right:0;z-index:50;background:#0d0910;color:#e9e2ea;font-size:13px;text-align:center;padding:7px 14px;line-height:1.4}
+.note b{color:var(--gold)}
+nav{position:fixed;top:34px;left:0;right:0;z-index:40;background:rgba(26,18,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:14px 4vw}
+nav .brand{font:600 22px 'Cormorant Garamond',serif;letter-spacing:.02em}
+nav .links{display:flex;gap:26px;align-items:center;font-size:15px}
+nav a{color:var(--ivory);text-decoration:none}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bag{background:var(--gold);color:var(--velvet);border:0;border-radius:999px;padding:9px 16px;font:500 14px 'Jost';cursor:pointer}
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none}
+#word{position:fixed;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#word span{font:500 clamp(90px,19vw,330px)/.85 'Cormorant Garamond',serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(214,177,106,.35);white-space:nowrap;transform:translateY(var(--wy,0px))}
+.story{position:relative;z-index:2}
+.panel{min-height:100vh;display:flex;align-items:flex-end;padding:0 6vw 14vh}
+.panel.right{justify-content:flex-end;text-align:right}
+.panel .inner{max-width:420px}
+.kick{font-size:14px;color:var(--gold);letter-spacing:.04em;margin-bottom:10px}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02}
+h1{font-size:clamp(44px,6.2vw,88px)}
+h2{font-size:clamp(38px,5vw,68px)}
+.panel p{color:#d9cfdc;margin-top:14px}
+.cta{display:inline-block;margin-top:22px;color:var(--velvet);background:var(--gold);padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:500}
+.solid{position:relative;z-index:3;background:var(--ivory);color:var(--velvet)}
+.shop{padding:110px 6vw 90px;max-width:1240px;margin:0 auto}
+.shop .kick{color:#8a6a2a}
+.shop h2{margin-bottom:10px}
+.lead{max-width:640px;color:#4a3d4e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:44px}
+.card{background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a2840,#1a1220 72%)}
+.pic svg{width:46%;height:auto}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body h3{font:600 21px/1.2 'Cormorant Garamond',serif}
+.body small{color:#7a6a7e}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.price{font-weight:500}
+.add{background:var(--velvet);color:var(--ivory);border:0;border-radius:999px;padding:9px 16px;font:500 14px 'Jost';cursor:pointer}
+.visit{background:var(--velvet2);color:var(--ivory);padding:90px 6vw}
+.visit .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:50px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;align-content:start}
+.visit dt{color:var(--gold)}
+footer{background:#0d0910;color:#bfb2c3;text-align:center;font-size:14px;padding:26px 6vw}
+footer a{color:var(--gold)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(160px);background:var(--velvet);color:var(--ivory);padding:12px 20px;border-radius:14px;width:max-content;max-width:calc(100vw - 32px);text-align:center;z-index:60;transition:transform .35s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.fallback #word span{color:rgba(214,177,106,.25)}
+@media (max-width:760px){
+ nav .links a{display:none}
+ .note{font-size:11.5px;padding:6px 10px}
+ .panel{padding-bottom:10vh}
+ .panel.right{justify-content:flex-start;text-align:left}
+ .visit .wrap{grid-template-columns:1fr}
+ #word span{font-size:26vw}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Preview made by Corner Pixel for <b>Andrew Smith Jewellers</b>. This is not their official website. Products, prices and pictures are examples, and nothing can be bought here.</div>
+<nav><span class="brand">Andrew Smith</span><span class="links"><a href="#shop">Shop</a><a href="#visit">Visit</a><button class="bag" id="bag">Basket <span id="n">0</span></button></span></nav>
+
+<div id="word"><span>Andrew Smith</span></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main class="story">
+ <section class="panel"><div class="inner"><p class="kick">89 High Street, West Malling</p><h1>Family jewellers since 1989</h1><p>Antique, vintage and pre-owned jewellery, now on show online.</p><a class="cta" href="#shop">Browse the jewellery</a></div></section>
+ <section class="panel right"><div class="inner"><p class="kick">Antique</p><h2>Pieces with a past</h2><p>Chosen one by one, and each one different.</p></div></section>
+ <section class="panel"><div class="inner"><p class="kick">Vintage and pre-owned</p><h2>Signed and period jewellery</h2><p>From across the decades, ready to wear again.</p></div></section>
+ <section class="panel right"><div class="inner"><p class="kick">Repairs and buying</p><h2>Brought back to life on the High Street</h2><p>Repairs in the shop, and pieces you no longer wear bought in.</p></div></section>
+</main>
+
+<div class="solid">
+ <section class="shop" id="shop">
+  <p class="kick">Shop online</p>
+  <h2>The shop window, open after hours</h2>
+  <p class="lead">Customers browse pieces, reserve or buy, and collect from the High Street. On the real site, your own stock and prices would be here.</p>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section class="visit" id="visit"><div class="wrap">
+  <div><p class="kick">Visit the shop</p><h2>A family of jewellers since 1989</h2><p style="margin-top:14px;color:#d9cfdc">Andrew Smith Jewellers sells antique, vintage and pre-owned jewellery from 89 High Street, West Malling. This preview shows the pieces online, so customers can choose before they visit or buy from home.</p></div>
+  <dl><dt>Address</dt><dd>89 High Street, West Malling, Kent ME19 6NA</dd><dt>Opening hours</dt><dd>Mon–Sat 9am–5.30pm</dd><dt>Phone</dt><dd>01732 843087</dd></dl>
+ </div></section>
+ <footer>Andrew Smith Jewellers · Preview made by <a href="https://cornerpixel.pages.dev">Corner Pixel</a>. This is not the official website of Andrew Smith Jewellers.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// Shop grid (example listings)
+const P=[["Victorian garnet ring","Antique",395,"ring","#9e2a42"],["Diamond solitaire, pre-owned","Pre-owned",950,"ring","#dfe9f7"],["Diamond clover earrings","Example listing",450,"ear","#f2f2f2"],["Pearl drop earrings","Example listing",180,"ear","#f4efe6"],["Art Deco pendant","Vintage",320,"pend","#6a8fc0"],["Sapphire cluster ring","Example listing",680,"ring","#2f4fa8"]];
+const ico={ring:c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="62" r="26" fill="none" stroke="#d6b16a" stroke-width="7"/><path d="M40 34 50 18 60 34 50 44Z" fill="${c}" stroke="#fff" stroke-width="1.5"/></svg>`,
+ear:c=>`<svg viewBox="0 0 100 100"><path d="M34 14v18M66 14v18" stroke="#d6b16a" stroke-width="4"/><circle cx="34" cy="48" r="13" fill="${c}"/><circle cx="66" cy="48" r="13" fill="${c}"/></svg>`,
+pend:c=>`<svg viewBox="0 0 100 100"><path d="M18 10Q50 52 82 10" fill="none" stroke="#d6b16a" stroke-width="3"/><path d="M50 40 64 62 50 86 36 62Z" fill="${c}" stroke="#d6b16a" stroke-width="3"/></svg>`};
+const g=document.getElementById('grid');
+g.innerHTML=P.map(([n,t,p,k,c],i)=>`<article class="card"><div class="pic">${ico[k](c)}</div><div class="body"><h3>${n}</h3><small>${t}. Example listing.</small><div class="row"><span class="price">£${p.toFixed(2)}</span><button class="add" data-i="${i}">Add to basket</button></div></div></article>`).join('');
+const fixNav=()=>{document.querySelector('nav').style.top=document.querySelector('.note').offsetHeight+'px'};addEventListener('resize',fixNav);fixNav();
+let n=0;const nEl=document.getElementById('n'),toast=document.getElementById('toast');
+g.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;n++;nEl.textContent=n;toast.textContent=P[b.dataset.i][0]+' added. This is a preview, so nothing is charged.';toast.classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>toast.classList.remove('on'),2600)});
+document.getElementById('bag').addEventListener('click',()=>{toast.textContent=n?`${n} in your basket. Checkout would open here on the real site.`:'Your basket is empty.';toast.classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>toast.classList.remove('on'),2600)});
+</script>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './js/RoomEnvironment.js';
+const canvas=document.getElementById('stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){document.body.classList.add('fallback');throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,0.1,100);cam.position.set(0,0.25,7.2);
+
+// Studio lighting: warm key, cool rim, soft fill
+const key=new THREE.SpotLight(0xfff1d6,60,30,0.5,0.6);key.position.set(3,5,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0xc8d8ff,2.2);rim.position.set(-4,2,-3);scene.add(rim);
+scene.add(new THREE.AmbientLight(0x6a5070,0.4));
+
+// The ring
+const ring=new THREE.Group();scene.add(ring);
+const gold=new THREE.MeshPhysicalMaterial({color:0xe6c47c,metalness:1,roughness:0.16,clearcoat:0.4,clearcoatRoughness:0.2});
+const band=new THREE.Mesh(new THREE.TorusGeometry(1,0.13,48,160),gold);ring.add(band);
+// head and prongs
+const head=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.12,0.22,24),gold);head.position.y=1.16;ring.add(head);
+for(let i=0;i<4;i++){const a=i/4*Math.PI*2+Math.PI/4;const pr=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.03,0.42,10),gold);pr.position.set(Math.cos(a)*0.22,1.38,Math.sin(a)*0.22);pr.rotation.z=-Math.cos(a)*0.25;pr.rotation.x=Math.sin(a)*0.25;ring.add(pr);}
+// brilliant-cut diamond from a lathe profile
+const prof=[new THREE.Vector2(0.001,-0.32),new THREE.Vector2(0.34,0.0),new THREE.Vector2(0.36,0.04),new THREE.Vector2(0.22,0.2),new THREE.Vector2(0.001,0.2)];
+const gemGeo=new THREE.LatheGeometry(prof,16);gemGeo.computeVertexNormals();
+const diamond=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:0.6,ior:2.42,dispersion:5,envMapIntensity:2.2,specularIntensity:1,flatShading:true});
+const gem=new THREE.Mesh(gemGeo,diamond);gem.position.y=1.5;ring.add(gem);
+ring.rotation.set(0.35,0,0);
+
+// soft floor glow
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(214,177,106,0.45)');gr.addColorStop(1,'rgba(214,177,106,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.6;scene.add(floor);
+
+// sparkles
+const sp=new THREE.BufferGeometry();const N=120,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*9;pos[i*3+1]=(Math.random()-.5)*6;pos[i*3+2]=(Math.random()-.5)*4-1}
+sp.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dots=new THREE.Points(sp,new THREE.PointsMaterial({color:0xf4dca6,size:0.025,transparent:true,opacity:0.7}));scene.add(dots);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',size);size();
+
+// Scroll choreography over the four story panels
+const word=document.getElementById('word');
+let target=0,cur=0;
+function onScroll(){const story=document.querySelector('.story');const total=story.offsetHeight-innerHeight;target=Math.min(1,Math.max(0,scrollY/total));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mobile=()=>innerWidth<760;
+const keys=[{x:1.0,y:-0.3,s:0.74,ry:0},{x:-1.15,y:-0.3,s:0.8,ry:Math.PI*0.8},{x:1.15,y:-0.35,s:0.86,ry:Math.PI*1.6},{x:-1.05,y:-0.3,s:0.8,ry:Math.PI*2.4}];
+const lerp=(a,b,t)=>a+(b-a)*t;
+let t0=performance.now();
+window.__ringFrame=(tt)=>{t0=tt};
+function frame(now){
+ cur+= (target-cur)*(reduce?1:0.08);
+ const f=cur*(keys.length-1),i=Math.min(keys.length-2,Math.floor(f)),k=f-i,e=k*k*(3-2*k);
+ const A=keys[i],B=keys[i+1];
+ const mx=mobile()?0.35:1;
+ ring.position.x=lerp(A.x,B.x,e)*mx;ring.position.y=lerp(A.y,B.y,e)+(mobile()?0.75:0);
+ const s=lerp(A.s,B.s,e)*(mobile()?0.62:1);ring.scale.setScalar(s);
+ const idle=reduce?0:(now-t0)*0.00015;
+ ring.rotation.y=lerp(A.ry,B.ry,e)+idle;
+ floor.position.x=ring.position.x;
+ dots.rotation.y=idle*0.3;
+ key.position.x=3+Math.sin(cur*Math.PI*2)*1.5;
+ word.style.setProperty('--wy',(-cur*120)+'px');
+ // fade the stage out as the solid shop section arrives
+ const shopTop=document.querySelector('.solid').getBoundingClientRect().top;
+ canvas.style.opacity=Math.max(0,Math.min(1,shopTop/innerHeight*1.4));
+ word.style.opacity=canvas.style.opacity;
+ renderer.render(scene,cam);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__ready=true;
+</script>
+</body>
+</html>
