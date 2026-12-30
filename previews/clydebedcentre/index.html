@@ -399,5 +399,7 @@ $("checkout").onclick=()=>{ $("modal").hidden=false; }; $("mok").onclick=()=>{ $
 addEventListener("keydown", e=>{ if(e.key==="Escape"){ open(false); $("modal").hidden=true; } });
 grid(); render();
 </script>
+
+<!--hero3d--><style>.has3d .prop{display:none}</style><script type="importmap">{"imports":{"three":"../_3d/three.module.min.js"}}</script><script type="module">import {mount} from "../_3d/hero3d.js"; mount({"kind": "bed"});</script><!--/hero3d-->
 </body>
 </html>
