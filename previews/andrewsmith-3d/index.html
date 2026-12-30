@@ -21,7 +21,7 @@ nav .links{display:flex;gap:26px;align-items:center;font-size:15px}
 nav a{color:var(--ivory);text-decoration:none}
 nav a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .bag{background:var(--gold);color:var(--velvet);border:0;border-radius:999px;padding:9px 16px;font:500 14px 'Jost';cursor:pointer}
-#stage{position:fixed;inset:0;z-index:1;pointer-events:none}
+#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
 #word{position:fixed;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #word span{font:500 clamp(90px,19vw,330px)/.85 'Cormorant Garamond',serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(214,177,106,.35);white-space:nowrap;transform:translateY(var(--wy,0px))}
 .story{position:relative;z-index:2}
@@ -155,7 +155,7 @@ sp.setAttribute('position',new THREE.BufferAttribute(pos,3));
 const dots=new THREE.Points(sp,new THREE.PointsMaterial({color:0xf4dca6,size:0.025,transparent:true,opacity:0.7}));scene.add(dots);
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
 addEventListener('resize',size);size();
 
 // Scroll choreography over the four story panels
