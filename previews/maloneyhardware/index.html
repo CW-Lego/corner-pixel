@@ -309,10 +309,10 @@ function fitWord(){
   word.setAttribute("font-size",290); const len = word.getComputedTextLength() || 1600;
   const fs = Math.min(290, 290*visW*.8/len);
   const k = Math.min(1, visW/1500);
-  document.querySelectorAll(".prop").forEach(g=>{ const x = 800 + (+g.dataset.x - 800)*k*.95, sc = +g.dataset.s*(k<1?Math.max(.75,k*1.6):1); g.setAttribute("transform",`translate(${x.toFixed(0)} ${g.dataset.y}) scale(${sc.toFixed(2)})`); });
+  document.querySelectorAll(".prop").forEach(g=>{ const x = 800 + (+g.dataset.x - 800)*k*.95, sc = +g.dataset.s*(k<1?Math.max(.75,k*1.6):1); let bb={y:0}; try{bb=g.getBBox()}catch(e){} const py=Math.max(+g.dataset.y, 572 - sc*bb.y); g.setAttribute("transform",`translate(${x.toFixed(0)} ${py.toFixed(0)}) scale(${sc.toFixed(2)})`); });
   const narrow = visW < 1000, h0 = 450, half = visW/2;
   document.querySelectorAll(".pos").forEach(g=>{ const j=+g.dataset.j;
-    const P = narrow ? [[800,690,2.0],[800-half*.62,190,1.0],[800+half*.62,250,.9],[800-half*.6,780,.8]][j] : [[1180,480,3.6],[300,250,1.4],[1380,760,1.2],[180,700,1]][j];
+    const km = Math.min(1, visW/1500); const P = narrow ? [[800,690,2.0],[800-half*.62,190,1.0],[800+half*.62,250,.9],[800-half*.6,780,.8]][j] : [[800+half*.7,720,3.6*km],[800-half*.74,220,1.2],[800+half*.74,200,1.0*km],[800-half*.76,760,.9]][j];
     if (P) g.setAttribute("transform",`translate(${P[0].toFixed(0)} ${P[1]}) scale(${P[2]})`); });
   document.documentElement.style.setProperty("--nh", document.getElementById("note").offsetHeight + "px");
   [word,wordR].forEach(w=>{ w.setAttribute("font-size",fs.toFixed(0)); w.setAttribute("y",(560).toFixed(0)); });

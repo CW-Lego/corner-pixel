@@ -208,23 +208,34 @@ export function mount(opt = {}) {
   // soft studio pool of light under the object
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gr.addColorStop(0, 'rgba(255,240,210,.55)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+  gr.addColorStop(0, 'rgba(255,240,210,.32)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false}));
   pool.rotation.x = -Math.PI / 2; scene.add(pool);
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let narrow = false, baseX = 0;
+  const box = new THREE.Box3().setFromObject(built.obj), bmin = box.min.y, bmax = box.max.y;
   function size() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
     narrow = w / h < 1;
-    const halfW = Math.tan(15 * Math.PI / 180) * 9 * cam.aspect;
-    const s = (narrow ? 1.2 : 1.6) / built.size; holder.scale.setScalar(s);
-    baseX = narrow ? 0 : Math.min(2.4, halfW * .56);
-    holder.position.y = narrow ? 1.0 : .15;
-    pool.position.y = holder.position.y - 1.25 * s * (built.size / 2.4) - .05; pool.scale.setScalar(s * 1.2);
+    const halfH = Math.tan(15 * Math.PI / 180) * 9, halfW = halfH * cam.aspect;
+    const sr = stage.getBoundingClientRect(), word = document.getElementById('word');
+    let wordTop = h * .5;
+    if (word) { const r = word.getBoundingClientRect(); if (r.height) wordTop = r.top - sr.top + r.height * .1; }
+    const hdr = document.querySelector('header'); const hb = hdr ? Math.max(0, hdr.getBoundingClientRect().bottom - sr.top) : h * .12;
+    const topLimit = hb + h * (narrow ? .09 : .05), bottomLimit = wordTop - h * .045;
+    const avail = Math.max(.2, (bottomLimit - topLimit) / h * 2 * halfH) * .9;
+    let s = (narrow ? 1.2 : 1.35) / built.size;
+    s = Math.min(s, avail / (bmax - bmin));
+    holder.scale.setScalar(s);
+    const rad = s * Math.max(box.max.x, -box.min.x, box.max.z, -box.min.z);
+    baseX = narrow ? 0 : Math.max(0, Math.min(2.6, halfW * .6, halfW * .94 - rad));
+    const worldBottom = (1 - 2 * bottomLimit / h) * halfH + cam.position.y;
+    holder.position.y = worldBottom - s * bmin;
+    pool.position.y = holder.position.y + s * bmin - .05; pool.scale.setScalar(s * 1.2);
   }
-  addEventListener('resize', size); size();
+  addEventListener('resize', () => setTimeout(size, 60)); size(); setTimeout(size, 400); setTimeout(size, 1500); if (document.fonts) document.fonts.ready.then(() => setTimeout(size, 50));
   let visible = true;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   const t0 = performance.now();
