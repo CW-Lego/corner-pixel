@@ -25,6 +25,17 @@ MAP = {
     "higginsons": {"kind": "pie"},
     "gradans": {"kind": "handle"},
     "dockerills": {"kind": "key"},
+    "celebrationsturriff": {"kind": "bed"},
+    "cobhamfurniture": {"kind": "sofa"},
+    "greensofthame": {"kind": "bed"},
+    "webbhouse": {"kind": "sofa"},
+    "davidsalmon": {"kind": "bed"},
+    "killips": {"kind": "bed"},
+    "jdlister": {"kind": "sofa"},
+    "molloys": {"kind": "sofa"},
+    "wickantiques": {"kind": "sofa", "single": True, "a": "#6b3a26", "b": "#c49a5a"},
+    "gloucesterantiques": {"kind": "sofa", "single": True, "a": "#5a3a28", "b": "#a8884a"},
+    "lichfieldantiques": {"kind": "sofa", "single": True, "a": "#6a2a2e", "b": "#c0924a"},
 }
 MARK = "<!--hero3d-->"
 
